@@ -1,4 +1,4 @@
-# Portfolio y CV de [Tu nombre]
+# Portfolio y CV de Samuel San José Faulín
 Estudiante de Ingeniería Informática (FIB-UPC). Objetivo: conseguir prácticas. Responde siempre en castellano.
 
 ## Stack y comandos
