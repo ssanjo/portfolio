@@ -1,5 +1,5 @@
 # Portfolio y CV de Samuel San José Faulín
-Estudiante de Ingeniería Informática (FIB-UPC). Objetivo: conseguir prácticas. Responde siempre en castellano.
+Estudiante de último curso de Ingeniería Informática en la Universidad de Valladolid (UVa), de intercambio SICUE en la FIB-UPC. Objetivo: conseguir prácticas por el programa de empresas de la FIB; el acuerdo académico se firma con la UVa. Responde siempre en castellano.
 
 ## Stack y comandos
 - React + Vite + TypeScript. index.html = web de una sola página con secciones; cv.html = CV imprimible. CSS Modules, sin librerías de UI salvo que se indique. Node LTS.
