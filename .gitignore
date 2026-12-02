@@ -27,3 +27,8 @@ dist-ssr
 REPOS.md
 cv.pdf
 screenshots/
+
+# Diseño: capturas de webs ajenas e imágenes de inspiración, solo en local
+design/referencias/*/
+design/inspiracion/
+design/**/*.png
