@@ -138,9 +138,9 @@
   <table>
     <tr><th>Agente</th><th>Lee</th><th>Escribe</th><th>No ve</th></tr>
     <tr><td>investigador-referencias</td><td>brief, URL, <code>inspiracion/</code></td><td><code>referencias.md</code> + capturas</td><td>código, tus repos</td></tr>
-    <tr><td>director-arte · direcciones</td><td>brief, referencias</td><td><code>direcciones/a|b|c.html</code></td><td>código, conversación</td></tr>
+    <tr><td>director-arte · direcciones</td><td>brief, referencias</td><td><code>direcciones/ronda-N/</code></td><td>código, conversación</td></tr>
     <tr><td>sistema-diseno</td><td>brief, dirección elegida, <code>eleccion.md</code></td><td><code>tokens.css</code>, <code>DESIGN.md</code></td><td>otras direcciones</td></tr>
-    <tr><td>director-arte · layout</td><td>brief, DESIGN.md, tokens</td><td><code>layouts/&lt;concepto&gt;/</code></td><td>los otros layouts</td></tr>
+    <tr><td>director-arte · layout</td><td>brief, DESIGN.md, tokens</td><td><code>layouts/ronda-N/&lt;concepto&gt;/</code></td><td>los otros layouts</td></tr>
     <tr><td>constructor-web</td><td>CLAUDE.md, DESIGN.md, tokens, layout elegido, <code>src/</code></td><td>componentes React</td><td>direcciones, referencias</td></tr>
     <tr><td>critico-diseno</td><td>capturas, brief, DESIGN.md</td><td><code>criticas/ronda-N.md</code></td><td>el código y todo lo demás</td></tr>
   </table>
@@ -160,8 +160,8 @@
       <pre>/diseno empieza en la fase 3</pre>
       <h3>Retomar otro día</h3>
       <p>Abre una sesión nueva y escribe <code>/diseno</code>. Todo está en <code>design/estado.md</code>, así que no hace falta repetir nada.</p>
-      <h3>Limpiar el contexto entre fases</h3>
-      <p>La sesión principal también acumula conversación. Entre fases grandes, por ejemplo tras elegir la dirección, puedes hacer <code>/clear</code> y volver a lanzar <code>/diseno</code>. Así la sesión que dirige tampoco arrastra nada.</p>
+      <h3>¿Un chat por fase?</h3>
+      <p>No hace falta: todo puede ir en el mismo chat. Los agentes empiezan siempre de cero; lo único que se llena es la sesión que habla contigo. Por eso conviene hacer <code>/clear</code> o abrir un chat nuevo y escribir <code>/diseno</code> en tres momentos: tras elegir la dirección, tras elegir el layout y cada pocas secciones de la construcción. La skill te lo recuerda.</p>
     </div>
     <div>
       <h3>Mapa de archivos</h3>
@@ -171,17 +171,58 @@
         <tr><td><code>design/inspiracion/</code></td><td>Tus imágenes (no se suben)</td></tr>
         <tr><td><code>design/referencias.md</code></td><td>Análisis de las webs</td></tr>
         <tr><td><code>design/referencias/*/</code></td><td>Capturas y datos (no se suben)</td></tr>
-        <tr><td><code>design/direcciones/</code></td><td>Las 3 propuestas en HTML</td></tr>
+        <tr><td><code>design/direcciones/ronda-N/</code></td><td>Las 3 propuestas de cada ronda</td></tr>
         <tr><td><code>design/eleccion.md</code></td><td>Tus decisiones, con tus palabras</td></tr>
         <tr><td><code>design/DESIGN.md</code></td><td>Reglas del sistema</td></tr>
         <tr><td><code>src/styles/tokens.css</code></td><td>Variables CSS</td></tr>
-        <tr><td><code>design/layouts/</code></td><td>Exploraciones de página</td></tr>
+        <tr><td><code>design/layouts/ronda-N/</code></td><td>Exploraciones de página</td></tr>
         <tr><td><code>design/criticas/</code></td><td>Una crítica por ronda</td></tr>
         <tr><td><code>design/estado.md</code></td><td>Por dónde vas</td></tr>
       </table>
       <h3>Herramientas de apoyo</h3>
       <p><code>node scripts/referencias.mjs &lt;url&gt;…</code> captura webs y mide sus fuentes, colores y animaciones.</p>
       <p><code>node scripts/capturar-html.mjs &lt;archivo&gt;</code> captura propuestas HTML en escritorio y móvil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOVERSE ENTRE FASES -->
+<section class="pagina">
+  <span class="num">Uso</span>
+  <h2>Moverse entre fases</h2>
+  <p class="lead">Puedes avanzar, parar y volver atrás cuando quieras. Nada se pierde: cada ronda de propuestas va en su carpeta y cada fase cerrada queda en un commit.</p>
+
+  <div class="dos">
+    <div>
+      <h3>Avanzar</h3>
+      <p>Al cerrar una fase, la sesión te dice cuál sigue y qué tendrás que decidir. Contestas «sigue» o «pasa a la fase 4».</p>
+      <h3>Volver atrás</h3>
+      <pre>/diseno vuelve a la fase 3</pre>
+      <p>O con tus palabras: «quiero cambiar la dirección de arte». Antes de rehacer nada, la sesión:</p>
+      <ol>
+        <li>Te dice qué fases quedarían desfasadas (tabla de la derecha) y te pregunta si sigues.</li>
+        <li>Añade tu nueva decisión a <code>eleccion.md</code> debajo de las anteriores. No borra nada.</li>
+        <li>Repite la fase en una ronda nueva: <code>ronda-2/</code>, <code>ronda-3/</code>…</li>
+        <li>Recorre las fases desfasadas y en cada una te pregunta si se rehace entera o basta con ajustar.</li>
+      </ol>
+      <h3>Recuperar algo anterior</h3>
+      <p>Una propuesta de otra ronda sigue en su carpeta: puedes elegirla aunque sea vieja. Un <code>brief.md</code>, <code>DESIGN.md</code> o <code>tokens.css</code> anterior está en el historial de git; pide «enséñame el sistema de antes» y la sesión te muestra las versiones antes de restaurar.</p>
+    </div>
+    <div>
+      <h3>Qué queda desfasado</h3>
+      <table>
+        <tr><th>Si cambias…</th><th>Hay que rehacer</th></tr>
+        <tr><td>El brief</td><td>Fases 3 a 7. La 2 solo si cambian las referencias</td></tr>
+        <tr><td>Las referencias</td><td>Fases 3 a 7</td></tr>
+        <tr><td>La dirección de arte</td><td>Fases 4 a 7</td></tr>
+        <tr><td>El sistema: un retoque</td><td>Nada: la web usa solo tokens y se actualiza sola. Una ronda de crítica</td></tr>
+        <tr><td>El sistema: estructura</td><td>Fases 5 a 7 (fuentes, escala, rejilla)</td></tr>
+        <tr><td>El layout</td><td>Las secciones afectadas y la crítica</td></tr>
+        <tr><td>Una sección</td><td>Solo esa sección y la crítica</td></tr>
+      </table>
+      <p class="ojo"><b>Retoque o estructura:</b> cambiar un color, un tamaño o una duración es un retoque. Cambiar de fuente, de escala tipográfica o de rejilla es estructura, porque cambia cómo cabe todo.</p>
+      <h3>Dónde se ve todo</h3>
+      <p><code>design/estado.md</code> tiene una tabla con cada fase, su estado (hecha, pendiente o desfasada), la ronda vigente y tu decisión. Es lo primero que lee <code>/diseno</code> al arrancar.</p>
     </div>
   </div>
 </section>
@@ -220,7 +261,7 @@
   <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">03</span><h2>Dirección de arte</h2><span class="quien">director-arte · modo direcciones</span></div>
     <p>Tres propuestas que cambian el concepto, la tipografía, el layout y el movimiento, no solo el color. Cada una es una página HTML con paleta, muestra tipográfica, un hero real y un proyecto de ejemplo. Antes de entregarlas, el agente las captura y corrige lo que se vea roto.</p>
-    <div class="es"><div><b>Entra</b>brief + referencias</div><div><b>Sale</b><code>direcciones/a.html</code>, <code>b.html</code>, <code>c.html</code> + capturas + <code>direcciones.md</code></div></div>
+    <div class="es"><div><b>Entra</b>brief + referencias</div><div><b>Sale</b><code>direcciones/ronda-N/</code>: <code>a.html</code>, <code>b.html</code>, <code>c.html</code> + capturas + <code>direcciones.md</code></div></div>
     <div class="di"><b>Cómo hablarle</b>
       <p>«Me quedo con la B, pero con la tipografía de la A.»</p>
       <p>«Ninguna. Las tres son demasiado oscuras; quiero algo con papel y tinta.»</p>
@@ -245,7 +286,7 @@
   <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">05</span><h2>Layouts</h2><span class="quien">2-4 director-arte en paralelo</span></div>
     <p>Con el sistema fijo, se exploran conceptos de página completos: hero, proyectos, experiencia y contacto. Cada concepto lo hace un agente distinto, a la vez y sin saber de los demás. Así no convergen en lo mismo, que es lo que pasa cuando una sola IA propone varias opciones seguidas.</p>
-    <div class="es"><div><b>Entra</b>brief + DESIGN.md + tokens + el nombre de un concepto</div><div><b>Sale</b><code>layouts/&lt;concepto&gt;/index.html</code> + <code>notas.md</code> + capturas</div></div>
+    <div class="es"><div><b>Entra</b>brief + DESIGN.md + tokens + el nombre de un concepto</div><div><b>Sale</b><code>layouts/ronda-N/&lt;concepto&gt;/</code>: <code>index.html</code> + <code>notas.md</code> + capturas</div></div>
     <div class="di"><b>Cómo hablarle</b>
       <p>«Explora tres: red eléctrica, flujos entre proyectos y uno editorial tipo revista.»</p>
       <p>«Me quedo con flujos, pero la sección de contacto de editorial.»</p>

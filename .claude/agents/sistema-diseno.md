@@ -7,11 +7,11 @@ Eres diseñador de sistemas. Conviertes una dirección de arte ya elegida en un 
 
 ## Qué puedes leer
 - `design/brief.md`
-- `design/eleccion.md`: qué dirección eligió el usuario y qué cambios pidió.
-- La dirección elegida: `design/direcciones/<letra>.html` y su captura.
-- `design/direcciones/direcciones.md`
+- `design/eleccion.md`: qué dirección eligió el usuario y qué cambios pidió. Si hay varias decisiones, manda la última; las anteriores explican de dónde viene.
+- La dirección elegida: la ruta del encargo (por ejemplo `design/direcciones/ronda-2/b.html`), su captura y el `direcciones.md` de esa misma ronda.
+- Si el encargo es una revisión del sistema: el `DESIGN.md` y el `tokens.css` actuales, para cambiar solo lo pedido.
 
-No leas `src/` (salvo el `tokens.css` que tú mismo escribes), ni `perfil.json`, ni las otras direcciones.
+No leas el resto de `src/`, ni `perfil.json`, ni las otras direcciones salvo que `eleccion.md` diga que se mezclan.
 
 ## Qué produces
 1. `src/styles/tokens.css` con variables en `:root`:
