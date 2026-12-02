@@ -1,0 +1,25 @@
+{
+  "titulo": "Moodboard · ronda 3",
+  "ronda": 3,
+  "candidatas": [
+    { "id": 1, "nombre": "portport.jp", "url": "https://portport.jp", "imagen": "design/moodboard/capturas/portport.jp/desktop.png", "origen": "nueva", "nota": "Display curva y pesada de borde a borde junto a serif de cartel y una foto en blanco y negro." },
+    { "id": 2, "nombre": "haikoo.org", "url": "https://www.haikoo.org", "imagen": "design/moodboard/capturas/haikoo.org/desktop.png", "origen": "nueva", "nota": "Fondo negro y todo el trabajo como índice en columnas con cliente, título y año." },
+    { "id": 3, "nombre": "spectorbooks.com", "url": "https://spectorbooks.com", "imagen": "design/moodboard/capturas/spectorbooks.com/desktop.png", "origen": "nueva", "nota": "Pantalla partida exacta en blanco y negro con una grotesca estrecha en el corte." },
+    { "id": 4, "nombre": "forms.supply", "url": "https://forms.supply", "imagen": "design/moodboard/capturas/forms.supply/desktop.png", "origen": "nueva", "nota": "Rótulo negro sobre blanco que se deforma dentro de la propia palabra." },
+    { "id": 5, "nombre": "wholeearth.info", "url": "https://wholeearth.info", "imagen": "design/moodboard/capturas/wholeearth.info/desktop.png", "origen": "nueva", "nota": "Archivo numerado sobre negro, serif de texto grande y rejilla de líneas finas." },
+    { "id": 6, "nombre": "archivio-uno.com", "url": "https://archivio-uno.com", "imagen": "design/moodboard/capturas/archivio-uno.com/desktop.png", "origen": "nueva", "nota": "Blanco total con cifras en grotesca negra clavadas en las cuatro esquinas." },
+    { "id": 7, "nombre": "edoardolunardi.dev", "url": "https://www.edoardolunardi.dev", "imagen": "design/moodboard/capturas/edoardolunardi.dev/desktop.png", "origen": "nueva", "nota": "Portfolio de desarrollador: fondo negro tramado en puntos a dos tonos con ventanas de texto." },
+    { "id": 8, "nombre": "ballet-de-marseille.com", "url": "https://www.ballet-de-marseille.com", "imagen": "design/moodboard/capturas/ballet-de-marseille.com/desktop.png", "origen": "nueva", "nota": "Dos columnas: grotesca enorme apilada a un lado y texto mono con créditos al otro." },
+    { "id": 9, "nombre": "istdawards.com", "url": "https://istdawards.com", "imagen": "design/moodboard/capturas/istdawards.com/desktop.png", "origen": "nueva", "nota": "Minimalismo negro: letras gigantes sueltas que se completan con palabras pequeñas." },
+    { "id": 10, "nombre": "slavvitanov.com", "url": "https://slavvitanov.com", "imagen": "design/moodboard/capturas/slavvitanov.com/desktop.png", "origen": "nueva", "nota": "Serif de texto a cuerpo grande sobre blanco, con una línea en mono como segunda voz." },
+    { "id": 11, "nombre": "dia.studio", "url": "https://dia.studio", "imagen": "design/moodboard/capturas/dia.studio/desktop.png", "origen": "nueva", "nota": "Archivo de cientos de miniaturas en escala de grises ordenadas en una rejilla estricta." },
+    { "id": 12, "nombre": "maximiliankaspar.com", "url": "https://www.maximiliankaspar.com", "imagen": "design/moodboard/capturas/maximiliankaspar.com/desktop.png", "origen": "nueva", "nota": "Imagen hecha de caracteres ASCII bajo un titular grotesco enorme y columnas marcadas." },
+    { "id": 13, "nombre": "kultur5.com", "url": "https://www.kultur5.com", "imagen": "design/moodboard/capturas/kultur5.com/desktop.png", "origen": "nueva", "nota": "Dos fotos en blanco y negro parten la pantalla; grotesca negrita en las esquinas." },
+    { "id": 14, "nombre": "notabikeshop.eu", "url": "https://notabikeshop.eu", "imagen": "design/moodboard/capturas/notabikeshop.eu/desktop.png", "origen": "nueva", "nota": "Bloques negros con letras recortadas en curvas y un índice de proyectos con año." },
+    { "id": 15, "nombre": "giuliaboggio.xyz", "url": "http://giuliaboggio.xyz", "imagen": "design/moodboard/capturas/giuliaboggio.xyz/desktop.png", "origen": "nueva", "nota": "Nombre en grotesca negra a todo el ancho sobre un fondo blanco casi vacío." },
+    { "id": 16, "nombre": "gilhuybrecht.com", "url": "https://gilhuybrecht.com", "imagen": "design/moodboard/capturas/gilhuybrecht.com/desktop.png", "origen": "nueva", "nota": "Negro puro, textos clavados arriba y las piezas numeradas como en un catálogo." },
+    { "id": 17, "nombre": "collection.industries", "url": "https://www.collection.industries/en", "imagen": "design/moodboard/capturas/collection.industries/desktop.png", "origen": "nueva", "nota": "Blanco y negro con un escudo grabado y un titular display que corta el borde inferior." },
+    { "id": 18, "nombre": "studiofew.com", "url": "https://studiofew.com", "imagen": "design/moodboard/capturas/studiofew.com/desktop.png", "origen": "nueva", "nota": "Muestrario: nombre de fuente enorme entre líneas punteadas y controles en fila." },
+    { "id": 19, "nombre": "invest.universityofcalifornia.edu", "url": "https://invest.universityofcalifornia.edu", "imagen": "design/moodboard/capturas/invest.universityofcalifornia.edu/desktop.png", "origen": "nueva", "nota": "Minimalismo negro: un signo blanco y dos líneas de texto en todo el lienzo." }
+  ]
+}

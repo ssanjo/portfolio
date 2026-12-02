@@ -1,0 +1,99 @@
+{
+  "titulo": "Moodboard · familias",
+  "familias": [
+    {
+      "id": "A",
+      "nombre": "Rótulo como imagen",
+      "frase": "Una sola palabra en display negra, pesada y curva, ocupa todo el ancho sobre blanco o gris claro, y el resto de la página se queda en una grotesca neutra y pequeña.",
+      "paleta": [
+        { "hex": "#ffffff", "papel": "fondo (portport, forms.supply, giuliaboggio, fonderie)" },
+        { "hex": "#000000", "papel": "rótulo y texto" },
+        { "hex": "#c4c4c4", "papel": "fondo alterno gris (uncut.wtf)" },
+        { "hex": "#f5f5f5", "papel": "superficie y bloques (notabikeshop)" },
+        { "hex": "#999999", "papel": "texto secundario (forms.supply)" },
+        { "hex": "#231815", "papel": "negro cálido alternativo (portport)" }
+      ],
+      "tipografias": [
+        "Display pesada y curva para el rótulo: UncutSansWeb (uncut.wtf), Credible y Zara (fonderie.download), MPS Sans Expressive (forms.supply)",
+        "Grotesca neutra para todo lo demás: Helvetica Now Display (portport), Ufficio (giuliaboggio), Acumin Pro (notabikeshop), PP Neue Montreal (noth.in), Suisse Int'l (forms.supply)",
+        "Variante: la misma palabra en pesos crecientes (cctimeline, cctype.com)"
+      ],
+      "palabras": ["rótulo", "curva", "masa negra", "borde a borde", "vacío"],
+      "imagenes": [
+        { "id": 1, "imagen": "design/moodboard/capturas/uncut.wtf/desktop.png", "nombre": "uncut.wtf" },
+        { "id": 2, "imagen": "design/moodboard/capturas/fonderie.download/desktop.png", "nombre": "fonderie.download" },
+        { "id": 3, "imagen": "design/moodboard/capturas/portport.jp/desktop.png", "nombre": "portport.jp" },
+        { "id": 4, "imagen": "design/moodboard/capturas/forms.supply/desktop.png", "nombre": "forms.supply" },
+        { "id": 5, "imagen": "design/moodboard/capturas/notabikeshop.eu/desktop.png", "nombre": "notabikeshop.eu" },
+        { "id": 6, "imagen": "design/moodboard/capturas/giuliaboggio.xyz/desktop.png", "nombre": "giuliaboggio.xyz" },
+        { "id": 7, "imagen": "design/referencias/noth.in/desktop.png", "nombre": "noth.in (tuya)" },
+        { "id": 8, "imagen": "design/moodboard/capturas/cctype.com/desktop.png", "nombre": "cctype.com" },
+        { "id": 9, "imagen": "design/moodboard/capturas/henry.codes/desktop.png", "nombre": "henry.codes" }
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Archivo en negro",
+      "frase": "Fondo negro, pantalla partida en columnas y el contenido como índice numerado: una grotesca condensada para los nombres y una serif o una mono de texto grande para leer.",
+      "paleta": [
+        { "hex": "#000000", "papel": "fondo (under10archive, wholeearth, mschf, martinfoucaut)" },
+        { "hex": "#fdfdfd", "papel": "texto sobre negro (under10archive)" },
+        { "hex": "#f1f1f1", "papel": "columna invertida clara (under10archive)" },
+        { "hex": "#242424", "papel": "celdas y paneles (martinfoucaut)" },
+        { "hex": "#84898e", "papel": "texto secundario e índice (mschf)" }
+      ],
+      "tipografias": [
+        "Grotesca condensada pesada para nombres y titulares: ABC Bingo (under10archive)",
+        "Serif de texto a cuerpo grande: HAL Colant Text (under10archive), Whole Earth Modern (wholeearth.info), Lyon Display (invest.universityofcalifornia.edu)",
+        "Mono para índices y metadatos: MSCHFSansMono (mschf), Courier Std (experimentaljetset)",
+        "Grotesca de sistema para la rejilla: Helvetica Neue / Arial (experimentaljetset, martinfoucaut)"
+      ],
+      "palabras": ["archivo", "índice", "pantalla partida", "negro", "catálogo"],
+      "imagenes": [
+        { "id": 10, "imagen": "design/moodboard/capturas/under10archive.com/desktop.png", "nombre": "under10archive.com" },
+        { "id": 11, "imagen": "design/moodboard/capturas/wholeearth.info/desktop.png", "nombre": "wholeearth.info" },
+        { "id": 12, "imagen": "design/moodboard/capturas/martinfoucaut.com/desktop.png", "nombre": "martinfoucaut.com" },
+        { "id": 13, "imagen": "design/moodboard/capturas/experimentaljetset.nl/desktop.png", "nombre": "experimentaljetset.nl" },
+        { "id": 14, "imagen": "design/moodboard/capturas/tiger.exposed/desktop.png", "nombre": "tiger.exposed" },
+        { "id": 15, "imagen": "design/moodboard/capturas/mschf.com/desktop.png", "nombre": "mschf.com" },
+        { "id": 16, "imagen": "design/moodboard/capturas/invest.universityofcalifornia.edu/desktop.png", "nombre": "invest.universityofcalifornia.edu" }
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Grano y caracteres",
+      "frase": "La imagen y a veces la propia letra están hechas de grano de fotocopia, umbral a dos tonos o caracteres ASCII, sobre blanco o negro, con una grotesca fina y una mono encima.",
+      "paleta": [
+        { "hex": "#ffffff", "papel": "fondo (maximiliankaspar, softlabor)" },
+        { "hex": "#000000", "papel": "texto y grano; fondo en la variante oscura (ertdfgcvb)" },
+        { "hex": "#f7f7f7", "papel": "superficie de la imagen ASCII (softglossary)" },
+        { "hex": "#808080", "papel": "líneas de la rejilla (maximiliankaspar)" },
+        { "hex": "#bebebe", "papel": "caracteres claros (ertdfgcvb)" },
+        { "hex": "#5a5a5a", "papel": "caracteres apagados (ertdfgcvb)" }
+      ],
+      "tipografias": [
+        "Grotesca fina y grande para el titular: Neue Montreal (maximiliankaspar, henry.codes), Favorit (softglossary)",
+        "Mono para rótulos e imagen de caracteres: Neue Montreal Mono (maximiliankaspar), Favorit Mono (softglossary), Simple Console (ertdfgcvb), Marfa Semi Mono (threezerofive)",
+        "Contrapunto en serif o cursiva fina: Saol (softglossary), Times Seven (softlabor), Louize Display (henry.codes)"
+      ],
+      "palabras": ["grano", "ASCII", "umbral", "fotocopia", "código"],
+      "imagenes": [
+        { "id": 17, "imagen": "design/moodboard/capturas/maximiliankaspar.com/desktop.png", "nombre": "maximiliankaspar.com" },
+        { "id": 18, "imagen": "design/moodboard/capturas/softglossary.space/desktop.png", "nombre": "softglossary.space" },
+        { "id": 19, "imagen": "design/moodboard/capturas/ertdfgcvb.xyz/desktop.png", "nombre": "ertdfgcvb.xyz" },
+        { "id": 20, "imagen": "design/moodboard/capturas/softlabor.biz/desktop.png", "nombre": "softlabor.biz" },
+        { "id": 21, "imagen": "design/moodboard/capturas/threezerofive.studio/desktop.png", "nombre": "threezerofive.studio" },
+        { "id": 22, "imagen": "design/moodboard/capturas/counter-forms.com/desktop.png", "nombre": "counter-forms.com" },
+        { "id": 23, "imagen": "design/inspiracion/abhir-ultraswan-portada.jpg", "nombre": "ULTRASWAN · portada (tuya)" },
+        { "id": 24, "imagen": "design/inspiracion/abhir-ultraswan-portada-girada-180.jpg", "nombre": "ULTRASWAN · girada 180° (tuya)" },
+        { "id": 25, "imagen": "design/inspiracion/abhir-single-plie-releve.jpg", "nombre": "Plié relevé (tuya)" },
+        { "id": 9, "imagen": "design/moodboard/capturas/henry.codes/desktop.png", "nombre": "henry.codes" }
+      ]
+    }
+  ],
+  "sin_familia": [
+    { "id": 26, "imagen": "design/referencias/laurent.fyi/desktop.png", "nombre": "laurent.fyi (tuya)", "nota": "Collage de capturas a todo color: choca con el blanco y negro que pediste. Lo que se puede salvar es la idea de recorrer el trabajo jugando, no el aspecto." },
+    { "id": 27, "imagen": "design/inspiracion/agusfortnite-stiffy-perdiendo-rasgos-adolescentes-portada.jpg", "nombre": "Perdiendo rasgos adolescentes (tuya)", "nota": "Collage kitsch saturado: contradice el minimalismo negro. Su actitud de capas puede vivir como detalle (un easter egg), no como base." },
+    { "id": 28, "imagen": "design/inspiracion/stiffy-agus-single-buscando.jpg", "nombre": "Buscando (tuya)", "nota": "WordArt cromado y círculo rosa: mismo choque de color. El rótulo deformado conecta con la familia A, pero el color no." }
+  ]
+}

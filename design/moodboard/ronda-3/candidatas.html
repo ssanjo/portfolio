@@ -1,0 +1,312 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard · ronda 3</title><style>
+  :root { --fondo:#161615; --panel:#20201e; --linea:#3a3935; --texto:#f2efe8; --suave:#a8a49b;
+          --si:#e8c547; --no:#d0583c; --top:#7fc8a9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:28px 32px 8px; }
+  h1 { margin:0; font-size:28px; font-weight:600; letter-spacing:-0.01em; }
+  header p { margin:6px 0 0; color:var(--suave); max-width:75ch; }
+  main { padding:24px 32px 140px; }
+  h2.grupo { font-size:18px; margin:28px 0 12px; color:var(--suave); font-weight:600; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:20px; }
+  figure { margin:0; background:var(--panel); border:2px solid transparent; border-radius:6px; overflow:hidden; }
+  figure.si { border-color:var(--si); } figure.top { border-color:var(--top); }
+  figure.no { opacity:.35; }
+  figure img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; background:#000; }
+  figcaption { padding:10px 12px 12px; }
+  .cab { display:flex; gap:8px; align-items:baseline; }
+  .num { font:600 13px ui-monospace, monospace; color:var(--si); }
+  .nombre { font-weight:600; } .nombre a { color:inherit; }
+  .origen { margin-left:auto; font:12px ui-monospace, monospace; color:var(--suave); }
+  .nota { margin:4px 0 10px; color:var(--suave); font-size:13px; }
+  .aviso { margin:4px 0 10px; color:var(--si); font-size:13px; }
+  .botones { display:flex; gap:8px; flex-wrap:wrap; }
+  button { font:inherit; font-size:13px; padding:6px 12px; border-radius:4px; border:1px solid var(--linea); background:transparent; color:var(--texto); cursor:pointer; }
+  button:focus-visible { outline:2px solid var(--si); outline-offset:2px; }
+  button[aria-pressed="true"].b-si { background:var(--si); color:#161615; border-color:var(--si); }
+  button[aria-pressed="true"].b-top { background:var(--top); color:#161615; border-color:var(--top); }
+  button[aria-pressed="true"].b-no { background:var(--no); color:#fff; border-color:var(--no); }
+  .barra { position:fixed; inset:auto 0 0 0; background:var(--panel); border-top:1px solid var(--linea); padding:14px 32px; display:flex; gap:14px; align-items:center; }
+  .barra textarea { flex:1; min-height:44px; background:var(--fondo); color:var(--texto); border:1px solid var(--linea); border-radius:4px; padding:8px; font:inherit; }
+  .barra .copiar { background:var(--si); color:#161615; border-color:var(--si); font-weight:600; padding:10px 18px; }
+  .resumen { font:13px ui-monospace, monospace; color:var(--suave); min-width:18ch; }
+  .resumen.fuera-rango { color:var(--si); }
+  .familia { background:var(--panel); border-radius:8px; padding:24px; margin-bottom:28px; }
+  .familia h2 { margin:0; font-size:24px; } .familia h2 span { color:var(--si); margin-right:10px; }
+  .frase { color:var(--suave); margin:4px 0 16px; }
+  .paleta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .muestra { width:92px; } .muestra div { height:56px; border-radius:4px; border:1px solid var(--linea); }
+  .muestra small { display:block; font:12px ui-monospace, monospace; color:var(--suave); margin-top:4px; }
+  .etiquetas { color:var(--suave); font-size:13px; margin-bottom:16px; }
+  .mosaico { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+  .mosaico figure { background:transparent; border:0; }
+  .mosaico img { border-radius:4px; }
+  .mosaico figcaption { padding:4px 0 0; font-size:12px; color:var(--suave); }
+  @media (max-width: 600px) { header, main { padding-left:16px; padding-right:16px; } .barra { flex-wrap:wrap; padding:12px 16px; } }
+</style></head><body>
+<header><h1>Moodboard · ronda 3</h1><p>Marca lo que te gusta y lo que sobra. Deja sin marcar lo que te da igual. Al terminar, pulsa «Copiar selección» y pégala en el chat.</p></header>
+<main><div class="rejilla">
+    <figure data-id="1" data-defecto="">
+      <img src="../capturas/portport.jp/desktop.png" alt="Captura de portport.jp" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">1</span><span class="nombre"><a href="https://portport.jp" target="_blank" rel="noopener">portport.jp</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Display curva y pesada de borde a borde junto a serif de cartel y una foto en blanco y negro.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="2" data-defecto="">
+      <img src="../capturas/haikoo.org/desktop.png" alt="Captura de haikoo.org" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">2</span><span class="nombre"><a href="https://www.haikoo.org" target="_blank" rel="noopener">haikoo.org</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Fondo negro y todo el trabajo como índice en columnas con cliente, título y año.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="3" data-defecto="">
+      <img src="../capturas/spectorbooks.com/desktop.png" alt="Captura de spectorbooks.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">3</span><span class="nombre"><a href="https://spectorbooks.com" target="_blank" rel="noopener">spectorbooks.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Pantalla partida exacta en blanco y negro con una grotesca estrecha en el corte.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="4" data-defecto="">
+      <img src="../capturas/forms.supply/desktop.png" alt="Captura de forms.supply" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">4</span><span class="nombre"><a href="https://forms.supply" target="_blank" rel="noopener">forms.supply</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Rótulo negro sobre blanco que se deforma dentro de la propia palabra.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="5" data-defecto="">
+      <img src="../capturas/wholeearth.info/desktop.png" alt="Captura de wholeearth.info" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">5</span><span class="nombre"><a href="https://wholeearth.info" target="_blank" rel="noopener">wholeearth.info</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Archivo numerado sobre negro, serif de texto grande y rejilla de líneas finas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="6" data-defecto="">
+      <img src="../capturas/archivio-uno.com/desktop.png" alt="Captura de archivio-uno.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">6</span><span class="nombre"><a href="https://archivio-uno.com" target="_blank" rel="noopener">archivio-uno.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Blanco total con cifras en grotesca negra clavadas en las cuatro esquinas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="7" data-defecto="">
+      <img src="../capturas/edoardolunardi.dev/desktop.png" alt="Captura de edoardolunardi.dev" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">7</span><span class="nombre"><a href="https://www.edoardolunardi.dev" target="_blank" rel="noopener">edoardolunardi.dev</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Portfolio de desarrollador: fondo negro tramado en puntos a dos tonos con ventanas de texto.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="8" data-defecto="">
+      <img src="../capturas/ballet-de-marseille.com/desktop.png" alt="Captura de ballet-de-marseille.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">8</span><span class="nombre"><a href="https://www.ballet-de-marseille.com" target="_blank" rel="noopener">ballet-de-marseille.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Dos columnas: grotesca enorme apilada a un lado y texto mono con créditos al otro.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="9" data-defecto="">
+      <img src="../capturas/istdawards.com/desktop.png" alt="Captura de istdawards.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">9</span><span class="nombre"><a href="https://istdawards.com" target="_blank" rel="noopener">istdawards.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Minimalismo negro: letras gigantes sueltas que se completan con palabras pequeñas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="10" data-defecto="">
+      <img src="../capturas/slavvitanov.com/desktop.png" alt="Captura de slavvitanov.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">10</span><span class="nombre"><a href="https://slavvitanov.com" target="_blank" rel="noopener">slavvitanov.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Serif de texto a cuerpo grande sobre blanco, con una línea en mono como segunda voz.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="11" data-defecto="">
+      <img src="../capturas/dia.studio/desktop.png" alt="Captura de dia.studio" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">11</span><span class="nombre"><a href="https://dia.studio" target="_blank" rel="noopener">dia.studio</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Archivo de cientos de miniaturas en escala de grises ordenadas en una rejilla estricta.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="12" data-defecto="">
+      <img src="../capturas/maximiliankaspar.com/desktop.png" alt="Captura de maximiliankaspar.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">12</span><span class="nombre"><a href="https://www.maximiliankaspar.com" target="_blank" rel="noopener">maximiliankaspar.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Imagen hecha de caracteres ASCII bajo un titular grotesco enorme y columnas marcadas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="13" data-defecto="">
+      <img src="../capturas/kultur5.com/desktop.png" alt="Captura de kultur5.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">13</span><span class="nombre"><a href="https://www.kultur5.com" target="_blank" rel="noopener">kultur5.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Dos fotos en blanco y negro parten la pantalla; grotesca negrita en las esquinas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="14" data-defecto="">
+      <img src="../capturas/notabikeshop.eu/desktop.png" alt="Captura de notabikeshop.eu" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">14</span><span class="nombre"><a href="https://notabikeshop.eu" target="_blank" rel="noopener">notabikeshop.eu</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Bloques negros con letras recortadas en curvas y un índice de proyectos con año.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="15" data-defecto="">
+      <img src="../capturas/giuliaboggio.xyz/desktop.png" alt="Captura de giuliaboggio.xyz" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">15</span><span class="nombre"><a href="http://giuliaboggio.xyz" target="_blank" rel="noopener">giuliaboggio.xyz</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Nombre en grotesca negra a todo el ancho sobre un fondo blanco casi vacío.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="16" data-defecto="">
+      <img src="../capturas/gilhuybrecht.com/desktop.png" alt="Captura de gilhuybrecht.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">16</span><span class="nombre"><a href="https://gilhuybrecht.com" target="_blank" rel="noopener">gilhuybrecht.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Negro puro, textos clavados arriba y las piezas numeradas como en un catálogo.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="17" data-defecto="">
+      <img src="../capturas/collection.industries/desktop.png" alt="Captura de collection.industries" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">17</span><span class="nombre"><a href="https://www.collection.industries/en" target="_blank" rel="noopener">collection.industries</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Blanco y negro con un escudo grabado y un titular display que corta el borde inferior.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="18" data-defecto="">
+      <img src="../capturas/studiofew.com/desktop.png" alt="Captura de studiofew.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">18</span><span class="nombre"><a href="https://studiofew.com" target="_blank" rel="noopener">studiofew.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Muestrario: nombre de fuente enorme entre líneas punteadas y controles en fila.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="19" data-defecto="">
+      <img src="../capturas/invest.universityofcalifornia.edu/desktop.png" alt="Captura de invest.universityofcalifornia.edu" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">19</span><span class="nombre"><a href="https://invest.universityofcalifornia.edu" target="_blank" rel="noopener">invest.universityofcalifornia.edu</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Minimalismo negro: un signo blanco y dos líneas de texto en todo el lienzo.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure></div></main>
+<div class="barra">
+  <span class="resumen" aria-live="polite"></span>
+  <textarea aria-label="Comentarios" placeholder="Comentarios: qué te atrae, qué buscas que no está…"></textarea>
+  <button class="copiar">Copiar selección</button>
+</div><script>
+  const estado = {"1":"","2":"","3":"","4":"","5":"","6":"","7":"","8":"","9":"","10":"","11":"","12":"","13":"","14":"","15":"","16":"","17":"","18":"","19":""}
+  const resumenEl = document.querySelector('.resumen')
+  const ids = (v) => Object.keys(estado).filter((k) => estado[k] === v)
+  const pinta = () => {
+    document.querySelectorAll('figure[data-id]').forEach((f) => {
+      const v = estado[f.dataset.id]
+      f.classList.toggle('si', v === 'si' || v === 'vale' || v === 'anadida')
+      f.classList.toggle('top', v === 'top')
+      f.classList.toggle('no', v === 'no' || v === 'fuera')
+      f.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(v === b.dataset.voto)))
+    })
+    resumenEl.textContent = ids('si').length + ' me gustan · ' + ids('no').length + ' fuera'
+  }
+  document.querySelectorAll('figure[data-id]').forEach((f) => {
+    f.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const id = f.dataset.id
+      estado[id] = estado[id] === b.dataset.voto ? f.dataset.defecto : b.dataset.voto
+      pinta()
+    }))
+  })
+  document.querySelector('.copiar').addEventListener('click', async (e) => {
+    const comentarios = document.querySelector('textarea').value.trim() || '—'
+    const texto = 'Ronda 3 · Me gustan: ' + (ids('si').join(', ') || 'ninguna') + ' · Fuera: ' + (ids('no').join(', ') || 'ninguna') + ' · Comentarios: ' + comentarios
+    try { await navigator.clipboard.writeText(texto); e.target.textContent = 'Copiado' }
+    catch { prompt('Copia este texto:', texto) }
+    setTimeout(() => (e.target.textContent = 'Copiar selección'), 1500)
+  })
+  pinta()
+</script></body></html>

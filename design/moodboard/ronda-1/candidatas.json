@@ -1,0 +1,265 @@
+{
+  "titulo": "Moodboard · ronda 1",
+  "ronda": 1,
+  "candidatas": [
+    {
+      "id": 1,
+      "nombre": "tiger.exposed",
+      "url": "https://tiger.exposed",
+      "imagen": "design/moodboard/capturas/tiger.exposed/desktop.png",
+      "origen": "nueva",
+      "nota": "Collage de cientos de imágenes en el borde que enmarca una lista sobria de proyectos."
+    },
+    {
+      "id": 2,
+      "nombre": "uncut.wtf",
+      "url": "https://uncut.wtf",
+      "imagen": "design/moodboard/capturas/uncut.wtf/desktop.png",
+      "origen": "nueva",
+      "nota": "Wordmark negro de borde a borde con una display muy rara: tipografía como imagen."
+    },
+    {
+      "id": 3,
+      "nombre": "itsjosie.com",
+      "url": "https://itsjosie.com",
+      "imagen": "design/referencias/itsjosie.com/desktop.png",
+      "origen": "tuya",
+      "nota": "Tu referencia: paleta y nombre gigante con dos voces tipográficas."
+    },
+    {
+      "id": 4,
+      "nombre": "counter-forms.com",
+      "url": "https://counter-forms.com",
+      "imagen": "design/moodboard/capturas/counter-forms.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Collage tipográfico en blanco y negro con manchas de fotocopia y un acento rojo fino."
+    },
+    {
+      "id": 5,
+      "nombre": "andrewreff.com",
+      "url": "https://andrewreff.com",
+      "imagen": "design/moodboard/capturas/andrewreff.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Portfolio que se juega: el contenido se descubre interactuando con la escena."
+    },
+    {
+      "id": 6,
+      "nombre": "softlabor.biz",
+      "url": "https://softlabor.biz",
+      "imagen": "design/moodboard/capturas/softlabor.biz/desktop.png",
+      "origen": "nueva",
+      "nota": "Todo el texto en grano de umbral, como una fotocopia mala hecha a propósito."
+    },
+    {
+      "id": 7,
+      "nombre": "jesperlandberg.com",
+      "url": "https://jesperlandberg.com",
+      "imagen": "design/referencias/jesperlandberg.com/desktop.png",
+      "origen": "tuya",
+      "nota": "Tu referencia: animación curiosa, escena 3D sobre rejilla."
+    },
+    {
+      "id": 8,
+      "nombre": "whothefuckissarahsey.com",
+      "url": "https://whothefuckissarahsey.com",
+      "imagen": "design/moodboard/capturas/whothefuckissarahsey.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Letras cromadas y biseladas, espiral y suelo de ajedrez: kitsch 2000 con intención."
+    },
+    {
+      "id": 9,
+      "nombre": "typedarkroom.com",
+      "url": "https://typedarkroom.com",
+      "imagen": "design/moodboard/capturas/typedarkroom.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Tipografía programada en rayas y un único color saturado sobre casi negro."
+    },
+    {
+      "id": 10,
+      "nombre": "laurent.fyi",
+      "url": "https://laurent.fyi",
+      "imagen": "design/referencias/laurent.fyi/desktop.png",
+      "origen": "tuya",
+      "nota": "Tu referencia: collage interactivo que se recorre jugando."
+    },
+    {
+      "id": 11,
+      "nombre": "martinfoucaut.com",
+      "url": "https://martinfoucaut.com",
+      "imagen": "design/moodboard/capturas/martinfoucaut.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Rejilla de celdas negras con rótulos en los bordes: interfaz mínima, todo legible de un vistazo."
+    },
+    {
+      "id": 12,
+      "nombre": "softglossary.space",
+      "url": "https://softglossary.space",
+      "imagen": "design/moodboard/capturas/softglossary.space/desktop.png",
+      "origen": "nueva",
+      "nota": "Grotesca enorme mezclada con cursiva fina sobre una imagen en arte ASCII arrastrable."
+    },
+    {
+      "id": 13,
+      "nombre": "noth.in",
+      "url": "https://noth.in",
+      "imagen": "design/referencias/noth.in/desktop.png",
+      "origen": "tuya",
+      "nota": "Tu referencia: tipografía fuerte y blanco y negro."
+    },
+    {
+      "id": 14,
+      "nombre": "2022.madebynull.com",
+      "url": "https://2022.madebynull.com",
+      "imagen": "design/moodboard/capturas/2022.madebynull.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Capas sin miedo: mariposas, píxel, cursiva y grotesca encima de una base blanca."
+    },
+    {
+      "id": 15,
+      "nombre": "studio-office.fun",
+      "url": "https://studio-office.fun",
+      "imagen": "design/moodboard/capturas/studio-office.fun/desktop.png",
+      "origen": "nueva",
+      "nota": "Nombre de borde a borde con letras raras y una forma plana que se superpone."
+    },
+    {
+      "id": 16,
+      "nombre": "nathantrost.com",
+      "url": "https://nathantrost.com",
+      "imagen": "design/moodboard/capturas/nathantrost.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Collage de capturas de proyectos con glitch y desenfoque al moverse."
+    },
+    {
+      "id": 17,
+      "nombre": "rauno.me",
+      "url": "https://rauno.me",
+      "imagen": "design/referencias/rauno.me/desktop.png",
+      "origen": "tuya",
+      "nota": "Tu referencia: minimalismo."
+    },
+    {
+      "id": 18,
+      "nombre": "lonalih.com",
+      "url": "https://lonalih.com",
+      "imagen": "design/moodboard/capturas/lonalih.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Formas planas de un solo azul saturado encima de una imagen: acento como figura."
+    },
+    {
+      "id": 19,
+      "nombre": "xk.studio",
+      "url": "https://xk.studio",
+      "imagen": "design/moodboard/capturas/xk.studio/desktop.png",
+      "origen": "nueva",
+      "nota": "Interfaz en etiquetas mono diminutas en las esquinas y todo el centro para la imagen."
+    },
+    {
+      "id": 20,
+      "nombre": "ULTRASWAN · portada",
+      "imagen": "design/inspiracion/abhir-ultraswan-portada.jpg",
+      "origen": "tuya",
+      "nota": "Tu inspiración: umbral a dos tonos y doble lectura."
+    },
+    {
+      "id": 21,
+      "nombre": "callmelord.com",
+      "url": "https://callmelord.com",
+      "imagen": "design/moodboard/capturas/callmelord.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Titular negro gigante en dos líneas con una imagen colada entre ellas."
+    },
+    {
+      "id": 22,
+      "nombre": "robyn-lynch.kepler-interactive.com",
+      "url": "https://robyn-lynch.kepler-interactive.com",
+      "imagen": "design/moodboard/capturas/robyn-lynch.kepler-interactive.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Wordmark geométrico gigante y una barra de logros: la web como juego con niveles."
+    },
+    {
+      "id": 23,
+      "nombre": "krisztianeder.com",
+      "url": "https://krisztianeder.com",
+      "imagen": "design/moodboard/capturas/krisztianeder.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Collage disperso de imágenes sobre blanco con mucho vacío y rótulos en las esquinas."
+    },
+    {
+      "id": 24,
+      "nombre": "ULTRASWAN · girada 180°",
+      "imagen": "design/inspiracion/abhir-ultraswan-portada-girada-180.jpg",
+      "origen": "tuya",
+      "nota": "Tu inspiración: el cisne girado es un elefante."
+    },
+    {
+      "id": 25,
+      "nombre": "burnstudio.co",
+      "url": "https://burnstudio.co",
+      "imagen": "design/moodboard/capturas/burnstudio.co/desktop.png",
+      "origen": "nueva",
+      "nota": "Logotipo hecho de muchas piezas que se llenan de imágenes: figura formada por fragmentos."
+    },
+    {
+      "id": 26,
+      "nombre": "poolsuite.net",
+      "url": "https://poolsuite.net",
+      "imagen": "design/moodboard/capturas/poolsuite.net/desktop.png",
+      "origen": "nueva",
+      "nota": "Interfaz de sistema operativo retro con tramado: nostalgia de internet usada como concepto."
+    },
+    {
+      "id": 27,
+      "nombre": "Plié relevé",
+      "imagen": "design/inspiracion/abhir-single-plie-releve.jpg",
+      "origen": "tuya",
+      "nota": "Tu inspiración: grano de fotocopia y vacío enorme."
+    },
+    {
+      "id": 28,
+      "nombre": "cyberfeminismindex.com",
+      "url": "https://cyberfeminismindex.com",
+      "imagen": "design/moodboard/capturas/cyberfeminismindex.com/desktop.png",
+      "origen": "nueva",
+      "nota": "Estética web cruda de los 2000 con un verde saturado como único color (sale un aviso encima)."
+    },
+    {
+      "id": 29,
+      "nombre": "ertdfgcvb.xyz",
+      "url": "https://ertdfgcvb.xyz",
+      "imagen": "design/moodboard/capturas/ertdfgcvb.xyz/desktop.png",
+      "origen": "nueva",
+      "nota": "Todo en caracteres ASCII animados sobre negro: código convertido en textura."
+    },
+    {
+      "id": 30,
+      "nombre": "Perdiendo rasgos adolescentes",
+      "imagen": "design/inspiracion/agusfortnite-stiffy-perdiendo-rasgos-adolescentes-portada.jpg",
+      "origen": "tuya",
+      "nota": "Tu inspiración: collage saturado y kitsch."
+    },
+    {
+      "id": 31,
+      "nombre": "experimentaljetset.nl",
+      "url": "https://experimentaljetset.nl",
+      "imagen": "design/moodboard/capturas/experimentaljetset.nl/desktop.png",
+      "origen": "nueva",
+      "nota": "Blanco y negro puro, palabras sueltas enormes y una mono para la navegación."
+    },
+    {
+      "id": 32,
+      "nombre": "wodniack.dev",
+      "url": "https://wodniack.dev",
+      "imagen": "design/moodboard/capturas/wodniack.dev/desktop.png",
+      "origen": "nueva",
+      "nota": "Portfolio de desarrollador: rótulo condensado gigante, líneas que ondulan y botón para invertir el tema."
+    },
+    {
+      "id": 33,
+      "nombre": "Buscando",
+      "imagen": "design/inspiracion/stiffy-agus-single-buscando.jpg",
+      "origen": "tuya",
+      "nota": "Tu inspiración: WordArt cromado y círculo plano encima."
+    }
+  ]
+}

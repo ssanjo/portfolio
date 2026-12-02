@@ -1,0 +1,102 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard · familias</title><style>
+  :root { --fondo:#161615; --panel:#20201e; --linea:#3a3935; --texto:#f2efe8; --suave:#a8a49b;
+          --si:#e8c547; --no:#d0583c; --top:#7fc8a9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:28px 32px 8px; }
+  h1 { margin:0; font-size:28px; font-weight:600; letter-spacing:-0.01em; }
+  header p { margin:6px 0 0; color:var(--suave); max-width:75ch; }
+  main { padding:24px 32px 140px; }
+  h2.grupo { font-size:18px; margin:28px 0 12px; color:var(--suave); font-weight:600; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:20px; }
+  figure { margin:0; background:var(--panel); border:2px solid transparent; border-radius:6px; overflow:hidden; }
+  figure.si { border-color:var(--si); } figure.top { border-color:var(--top); }
+  figure.no { opacity:.35; } figure.sin-anadir { opacity:.6; }
+  figure img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; background:#000; }
+  figcaption { padding:10px 12px 12px; }
+  .cab { display:flex; gap:8px; align-items:baseline; }
+  .num { font:600 13px ui-monospace, monospace; color:var(--si); }
+  .nombre { font-weight:600; } .nombre a { color:inherit; }
+  .origen { margin-left:auto; font:12px ui-monospace, monospace; color:var(--suave); }
+  .nota { margin:4px 0 10px; color:var(--suave); font-size:13px; }
+  .aviso { margin:4px 0 10px; color:var(--si); font-size:13px; }
+  .botones { display:flex; gap:8px; flex-wrap:wrap; }
+  button { font:inherit; font-size:13px; padding:6px 12px; border-radius:4px; border:1px solid var(--linea); background:transparent; color:var(--texto); cursor:pointer; }
+  button:focus-visible { outline:2px solid var(--si); outline-offset:2px; }
+  button[aria-pressed="true"].b-si { background:var(--si); color:#161615; border-color:var(--si); }
+  button[aria-pressed="true"].b-top { background:var(--top); color:#161615; border-color:var(--top); }
+  button[aria-pressed="true"].b-no { background:var(--no); color:#fff; border-color:var(--no); }
+  .barra { position:fixed; inset:auto 0 0 0; background:var(--panel); border-top:1px solid var(--linea); padding:14px 32px; display:flex; gap:14px; align-items:center; }
+  .barra textarea { flex:1; min-height:44px; background:var(--fondo); color:var(--texto); border:1px solid var(--linea); border-radius:4px; padding:8px; font:inherit; }
+  .barra .copiar { background:var(--si); color:#161615; border-color:var(--si); font-weight:600; padding:10px 18px; }
+  .resumen { font:13px ui-monospace, monospace; color:var(--suave); min-width:18ch; }
+  .resumen.fuera-rango { color:var(--si); }
+  .familia { background:var(--panel); border-radius:8px; padding:24px; margin-bottom:28px; }
+  .familia h2 { margin:0; font-size:24px; } .familia h2 span { color:var(--si); margin-right:10px; }
+  .frase { color:var(--suave); margin:4px 0 16px; }
+  .paleta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .muestra { width:92px; } .muestra div { height:56px; border-radius:4px; border:1px solid var(--linea); }
+  .muestra small { display:block; font:12px ui-monospace, monospace; color:var(--suave); margin-top:4px; }
+  .etiquetas { color:var(--suave); font-size:13px; margin-bottom:16px; }
+  .mosaico { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+  .mosaico figure { background:transparent; border:0; }
+  .mosaico img { border-radius:4px; }
+  .mosaico figcaption { padding:4px 0 0; font-size:12px; color:var(--suave); }
+  @media (max-width: 600px) { header, main { padding-left:16px; padding-right:16px; } .barra { flex-wrap:wrap; padding:12px 16px; } }
+</style></head><body>
+<header><h1>Moodboard · familias</h1><p>Cada familia es una estética coherente sacada de lo que marcaste. Todas tus imágenes están en alguna familia o en «Sin familia». Elige una, o di qué mezclarías.</p></header>
+<main>
+  <section class="familia">
+    <h2><span>A</span>Rótulo como imagen</h2>
+    <p class="frase">Una sola palabra en display negra, pesada y curva, ocupa todo el ancho sobre blanco o gris claro, y el resto de la página se queda en una grotesca neutra y pequeña. · 9 imágenes</p>
+    <div class="paleta"><div class="muestra"><div style="background:#ffffff"></div><small>#ffffff<br>fondo (portport, forms.supply, giuliaboggio, fonderie)</small></div><div class="muestra"><div style="background:#000000"></div><small>#000000<br>rótulo y texto</small></div><div class="muestra"><div style="background:#c4c4c4"></div><small>#c4c4c4<br>fondo alterno gris (uncut.wtf)</small></div><div class="muestra"><div style="background:#f5f5f5"></div><small>#f5f5f5<br>superficie y bloques (notabikeshop)</small></div><div class="muestra"><div style="background:#999999"></div><small>#999999<br>texto secundario (forms.supply)</small></div><div class="muestra"><div style="background:#231815"></div><small>#231815<br>negro cálido alternativo (portport)</small></div></div>
+    <p class="etiquetas">Display pesada y curva para el rótulo: UncutSansWeb (uncut.wtf), Credible y Zara (fonderie.download), MPS Sans Expressive (forms.supply) · Grotesca neutra para todo lo demás: Helvetica Now Display (portport), Ufficio (giuliaboggio), Acumin Pro (notabikeshop), PP Neue Montreal (noth.in), Suisse Int'l (forms.supply) · Variante: la misma palabra en pesos crecientes (cctimeline, cctype.com) — rótulo, curva, masa negra, borde a borde, vacío</p>
+    <div class="mosaico"><figure><img src="capturas/uncut.wtf/desktop.png" alt="uncut.wtf" loading="lazy">
+      <figcaption>1 · uncut.wtf</figcaption></figure><figure><img src="capturas/fonderie.download/desktop.png" alt="fonderie.download" loading="lazy">
+      <figcaption>2 · fonderie.download</figcaption></figure><figure><img src="capturas/portport.jp/desktop.png" alt="portport.jp" loading="lazy">
+      <figcaption>3 · portport.jp</figcaption></figure><figure><img src="capturas/forms.supply/desktop.png" alt="forms.supply" loading="lazy">
+      <figcaption>4 · forms.supply</figcaption></figure><figure><img src="capturas/notabikeshop.eu/desktop.png" alt="notabikeshop.eu" loading="lazy">
+      <figcaption>5 · notabikeshop.eu</figcaption></figure><figure><img src="capturas/giuliaboggio.xyz/desktop.png" alt="giuliaboggio.xyz" loading="lazy">
+      <figcaption>6 · giuliaboggio.xyz</figcaption></figure><figure><img src="../referencias/noth.in/desktop.png" alt="noth.in (tuya)" loading="lazy">
+      <figcaption>7 · noth.in (tuya)</figcaption></figure><figure><img src="capturas/cctype.com/desktop.png" alt="cctype.com" loading="lazy">
+      <figcaption>8 · cctype.com</figcaption></figure><figure><img src="capturas/henry.codes/desktop.png" alt="henry.codes" loading="lazy">
+      <figcaption>9 · henry.codes</figcaption></figure></div>
+  </section>
+  <section class="familia">
+    <h2><span>B</span>Archivo en negro</h2>
+    <p class="frase">Fondo negro, pantalla partida en columnas y el contenido como índice numerado: una grotesca condensada para los nombres y una serif o una mono de texto grande para leer. · 7 imágenes</p>
+    <div class="paleta"><div class="muestra"><div style="background:#000000"></div><small>#000000<br>fondo (under10archive, wholeearth, mschf, martinfoucaut)</small></div><div class="muestra"><div style="background:#fdfdfd"></div><small>#fdfdfd<br>texto sobre negro (under10archive)</small></div><div class="muestra"><div style="background:#f1f1f1"></div><small>#f1f1f1<br>columna invertida clara (under10archive)</small></div><div class="muestra"><div style="background:#242424"></div><small>#242424<br>celdas y paneles (martinfoucaut)</small></div><div class="muestra"><div style="background:#84898e"></div><small>#84898e<br>texto secundario e índice (mschf)</small></div></div>
+    <p class="etiquetas">Grotesca condensada pesada para nombres y titulares: ABC Bingo (under10archive) · Serif de texto a cuerpo grande: HAL Colant Text (under10archive), Whole Earth Modern (wholeearth.info), Lyon Display (invest.universityofcalifornia.edu) · Mono para índices y metadatos: MSCHFSansMono (mschf), Courier Std (experimentaljetset) · Grotesca de sistema para la rejilla: Helvetica Neue / Arial (experimentaljetset, martinfoucaut) — archivo, índice, pantalla partida, negro, catálogo</p>
+    <div class="mosaico"><figure><img src="capturas/under10archive.com/desktop.png" alt="under10archive.com" loading="lazy">
+      <figcaption>10 · under10archive.com</figcaption></figure><figure><img src="capturas/wholeearth.info/desktop.png" alt="wholeearth.info" loading="lazy">
+      <figcaption>11 · wholeearth.info</figcaption></figure><figure><img src="capturas/martinfoucaut.com/desktop.png" alt="martinfoucaut.com" loading="lazy">
+      <figcaption>12 · martinfoucaut.com</figcaption></figure><figure><img src="capturas/experimentaljetset.nl/desktop.png" alt="experimentaljetset.nl" loading="lazy">
+      <figcaption>13 · experimentaljetset.nl</figcaption></figure><figure><img src="capturas/tiger.exposed/desktop.png" alt="tiger.exposed" loading="lazy">
+      <figcaption>14 · tiger.exposed</figcaption></figure><figure><img src="capturas/mschf.com/desktop.png" alt="mschf.com" loading="lazy">
+      <figcaption>15 · mschf.com</figcaption></figure><figure><img src="capturas/invest.universityofcalifornia.edu/desktop.png" alt="invest.universityofcalifornia.edu" loading="lazy">
+      <figcaption>16 · invest.universityofcalifornia.edu</figcaption></figure></div>
+  </section>
+  <section class="familia">
+    <h2><span>C</span>Grano y caracteres</h2>
+    <p class="frase">La imagen y a veces la propia letra están hechas de grano de fotocopia, umbral a dos tonos o caracteres ASCII, sobre blanco o negro, con una grotesca fina y una mono encima. · 10 imágenes</p>
+    <div class="paleta"><div class="muestra"><div style="background:#ffffff"></div><small>#ffffff<br>fondo (maximiliankaspar, softlabor)</small></div><div class="muestra"><div style="background:#000000"></div><small>#000000<br>texto y grano; fondo en la variante oscura (ertdfgcvb)</small></div><div class="muestra"><div style="background:#f7f7f7"></div><small>#f7f7f7<br>superficie de la imagen ASCII (softglossary)</small></div><div class="muestra"><div style="background:#808080"></div><small>#808080<br>líneas de la rejilla (maximiliankaspar)</small></div><div class="muestra"><div style="background:#bebebe"></div><small>#bebebe<br>caracteres claros (ertdfgcvb)</small></div><div class="muestra"><div style="background:#5a5a5a"></div><small>#5a5a5a<br>caracteres apagados (ertdfgcvb)</small></div></div>
+    <p class="etiquetas">Grotesca fina y grande para el titular: Neue Montreal (maximiliankaspar, henry.codes), Favorit (softglossary) · Mono para rótulos e imagen de caracteres: Neue Montreal Mono (maximiliankaspar), Favorit Mono (softglossary), Simple Console (ertdfgcvb), Marfa Semi Mono (threezerofive) · Contrapunto en serif o cursiva fina: Saol (softglossary), Times Seven (softlabor), Louize Display (henry.codes) — grano, ASCII, umbral, fotocopia, código</p>
+    <div class="mosaico"><figure><img src="capturas/maximiliankaspar.com/desktop.png" alt="maximiliankaspar.com" loading="lazy">
+      <figcaption>17 · maximiliankaspar.com</figcaption></figure><figure><img src="capturas/softglossary.space/desktop.png" alt="softglossary.space" loading="lazy">
+      <figcaption>18 · softglossary.space</figcaption></figure><figure><img src="capturas/ertdfgcvb.xyz/desktop.png" alt="ertdfgcvb.xyz" loading="lazy">
+      <figcaption>19 · ertdfgcvb.xyz</figcaption></figure><figure><img src="capturas/softlabor.biz/desktop.png" alt="softlabor.biz" loading="lazy">
+      <figcaption>20 · softlabor.biz</figcaption></figure><figure><img src="capturas/threezerofive.studio/desktop.png" alt="threezerofive.studio" loading="lazy">
+      <figcaption>21 · threezerofive.studio</figcaption></figure><figure><img src="capturas/counter-forms.com/desktop.png" alt="counter-forms.com" loading="lazy">
+      <figcaption>22 · counter-forms.com</figcaption></figure><figure><img src="../inspiracion/abhir-ultraswan-portada.jpg" alt="ULTRASWAN · portada (tuya)" loading="lazy">
+      <figcaption>23 · ULTRASWAN · portada (tuya)</figcaption></figure><figure><img src="../inspiracion/abhir-ultraswan-portada-girada-180.jpg" alt="ULTRASWAN · girada 180° (tuya)" loading="lazy">
+      <figcaption>24 · ULTRASWAN · girada 180° (tuya)</figcaption></figure><figure><img src="../inspiracion/abhir-single-plie-releve.jpg" alt="Plié relevé (tuya)" loading="lazy">
+      <figcaption>25 · Plié relevé (tuya)</figcaption></figure><figure><img src="capturas/henry.codes/desktop.png" alt="henry.codes" loading="lazy">
+      <figcaption>9 · henry.codes</figcaption></figure></div>
+  </section><section class="familia"><h2><span>—</span>Sin familia</h2>
+       <p class="frase">Te gustaron pero no encajan claramente en ninguna familia. No se pierden: podrás añadirlas al afinar.</p>
+       <div class="mosaico"><figure><img src="../referencias/laurent.fyi/desktop.png" alt="laurent.fyi (tuya)" loading="lazy">
+      <figcaption>26 · laurent.fyi (tuya) — Collage de capturas a todo color: choca con el blanco y negro que pediste. Lo que se puede salvar es la idea de recorrer el trabajo jugando, no el aspecto.</figcaption></figure><figure><img src="../inspiracion/agusfortnite-stiffy-perdiendo-rasgos-adolescentes-portada.jpg" alt="Perdiendo rasgos adolescentes (tuya)" loading="lazy">
+      <figcaption>27 · Perdiendo rasgos adolescentes (tuya) — Collage kitsch saturado: contradice el minimalismo negro. Su actitud de capas puede vivir como detalle (un easter egg), no como base.</figcaption></figure><figure><img src="../inspiracion/stiffy-agus-single-buscando.jpg" alt="Buscando (tuya)" loading="lazy">
+      <figcaption>28 · Buscando (tuya) — WordArt cromado y círculo rosa: mismo choque de color. El rótulo deformado conecta con la familia A, pero el color no.</figcaption></figure></div></section></main></body></html>

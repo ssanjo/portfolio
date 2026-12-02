@@ -1,0 +1,22 @@
+{
+  "titulo": "Moodboard · ronda 2",
+  "ronda": 2,
+  "candidatas": [
+    { "id": 1, "nombre": "fonderie.download", "url": "https://fonderie.download", "imagen": "design/moodboard/capturas/fonderie.download/desktop.png", "origen": "nueva", "nota": "Displays gordas, curvas y deformes en negro puro sobre blanco: la tipografía es la imagen." },
+    { "id": 2, "nombre": "under10archive.com", "url": "https://under10archive.com", "imagen": "design/moodboard/capturas/under10archive.com/desktop.png", "origen": "nueva", "nota": "Pantalla partida en negro y blanco con grotesca condensada y serif: doble lectura e inversión." },
+    { "id": 3, "nombre": "lineto.com", "url": "https://lineto.com", "imagen": "design/moodboard/capturas/lineto.com/desktop.png", "origen": "nueva", "nota": "Minimalismo negro: letras redondas e infladas, en gris y transparencia, ocupan toda la pantalla." },
+    { "id": 4, "nombre": "dia.tv", "url": "https://dia.tv", "imagen": "design/moodboard/capturas/dia.tv/desktop.png", "origen": "nueva", "nota": "Collage de cientos de piezas en blanco y negro sobre una rejilla densa, sin un solo color." },
+    { "id": 5, "nombre": "henry.codes", "url": "https://henry.codes", "imagen": "design/moodboard/capturas/henry.codes/desktop.png", "origen": "nueva", "nota": "Portfolio de desarrollador: titular negro de borde a borde con cursiva fina encima e imagen en umbral a dos tonos." },
+    { "id": 6, "nombre": "cctype.com", "url": "https://cctype.com", "imagen": "design/moodboard/capturas/cctype.com/desktop.png", "origen": "nueva", "nota": "Una palabra que crece en peso y tamaño a cada línea, cortada por una rejilla visible." },
+    { "id": 7, "nombre": "solar.lowtechmagazine.com", "url": "https://solar.lowtechmagazine.com", "imagen": "design/moodboard/capturas/solar.lowtechmagazine.com/desktop.png", "origen": "nueva", "nota": "Todas las fotos en tramado a dos tonos, con serif clásica: el umbral como sistema (aquí teñido de azul)." },
+    { "id": 8, "nombre": "ohnotype.co", "url": "https://ohnotype.co", "imagen": "design/moodboard/capturas/ohnotype.co/desktop.png", "origen": "nueva", "nota": "Collage tipográfico en blanco y negro: rótulos, flechas y figuras superpuestos sin miedo." },
+    { "id": 9, "nombre": "anorakfilm.com", "url": "https://anorakfilm.com", "imagen": "design/moodboard/capturas/anorakfilm.com/desktop.png", "origen": "nueva", "nota": "Un muro de texto justificado que alterna dos pesos: la lista de nombres convertida en textura." },
+    { "id": 10, "nombre": "lift-type.fr", "url": "https://lift-type.fr", "imagen": "design/moodboard/capturas/lift-type.fr/desktop.png", "origen": "nueva", "nota": "Grotesca condensada negra a todo el ancho con una mascota en trama de puntos colada entre líneas." },
+    { "id": 11, "nombre": "mschf.com", "url": "https://mschf.com", "imagen": "design/moodboard/capturas/mschf.com/desktop.png", "origen": "nueva", "nota": "Fondo negro y lista numerada en mono grande; los huecos se rellenan con caracteres en bitmap." },
+    { "id": 12, "nombre": "offmute.basedesign.com", "url": "https://offmute.basedesign.com", "imagen": "design/moodboard/capturas/offmute.basedesign.com/desktop.png", "origen": "nueva", "nota": "Rótulo que mezcla tres voces tipográficas y un círculo negro, sobre una lista con rejilla de líneas." },
+    { "id": 13, "nombre": "threezerofive.studio", "url": "https://threezerofive.studio", "imagen": "design/moodboard/capturas/threezerofive.studio/desktop.png", "origen": "nueva", "nota": "Letras hechas de trazos repetidos, como grabado o ASCII: la tipografía convertida en textura." },
+    { "id": 14, "nombre": "205.tf", "url": "https://205.tf", "imagen": "design/moodboard/capturas/205.tf/desktop.png", "origen": "nueva", "nota": "Bloques negros enormes con una sola palabra en blanco y navegación en mono: minimalismo negro." },
+    { "id": 15, "nombre": "muda.co", "url": "https://muda.co", "imagen": "design/moodboard/capturas/muda.co/desktop.png", "origen": "nueva", "nota": "Collage de imágenes que se pisan flotando sobre negro, y debajo el índice en blanco." },
+    { "id": 16, "nombre": "this.design", "url": "https://this.design", "imagen": "design/moodboard/capturas/this.design/desktop.png", "origen": "nueva", "nota": "Titular blanco sobre negro que mezcla grotesca, cursiva negrita y una serif caligráfica en la misma frase." }
+  ]
+}

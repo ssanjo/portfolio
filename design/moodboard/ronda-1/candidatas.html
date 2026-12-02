@@ -1,0 +1,505 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard · ronda 1</title><style>
+  :root { --fondo:#161615; --panel:#20201e; --linea:#3a3935; --texto:#f2efe8; --suave:#a8a49b; --si:#e8c547; --no:#d0583c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:28px 32px 8px; }
+  h1 { margin:0; font-size:28px; font-weight:600; letter-spacing:-0.01em; }
+  header p { margin:6px 0 0; color:var(--suave); max-width:70ch; }
+  main { padding:24px 32px 140px; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }
+  figure { margin:0; background:var(--panel); border:2px solid transparent; border-radius:6px; overflow:hidden; }
+  figure.si { border-color:var(--si); } figure.no { opacity:.35; }
+  figure img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; background:#000; }
+  figcaption { padding:10px 12px 12px; }
+  .cab { display:flex; gap:8px; align-items:baseline; }
+  .num { font:600 13px ui-monospace, monospace; color:var(--si); }
+  .nombre { font-weight:600; } .nombre a { color:inherit; }
+  .origen { margin-left:auto; font:12px ui-monospace, monospace; color:var(--suave); }
+  .nota { margin:4px 0 10px; color:var(--suave); font-size:13px; }
+  .botones { display:flex; gap:8px; }
+  button { font:inherit; font-size:13px; padding:6px 12px; border-radius:4px; border:1px solid var(--linea); background:transparent; color:var(--texto); cursor:pointer; }
+  button:focus-visible { outline:2px solid var(--si); outline-offset:2px; }
+  button[aria-pressed="true"].b-si { background:var(--si); color:#161615; border-color:var(--si); }
+  button[aria-pressed="true"].b-no { background:var(--no); color:#fff; border-color:var(--no); }
+  .barra { position:fixed; inset:auto 0 0 0; background:var(--panel); border-top:1px solid var(--linea); padding:14px 32px; display:flex; gap:14px; align-items:center; }
+  .barra textarea { flex:1; min-height:44px; background:var(--fondo); color:var(--texto); border:1px solid var(--linea); border-radius:4px; padding:8px; font:inherit; }
+  .barra .copiar { background:var(--si); color:#161615; border-color:var(--si); font-weight:600; padding:10px 18px; }
+  .resumen { font:13px ui-monospace, monospace; color:var(--suave); min-width:16ch; }
+  .familia { background:var(--panel); border-radius:8px; padding:24px; margin-bottom:28px; }
+  .familia h2 { margin:0; font-size:24px; } .familia h2 span { color:var(--si); margin-right:10px; }
+  .frase { color:var(--suave); margin:4px 0 16px; }
+  .paleta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .muestra { width:92px; } .muestra div { height:56px; border-radius:4px; border:1px solid var(--linea); }
+  .muestra small { display:block; font:12px ui-monospace, monospace; color:var(--suave); margin-top:4px; }
+  .etiquetas { color:var(--suave); font-size:13px; margin-bottom:16px; }
+  .mosaico { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+  .mosaico img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:4px; display:block; }
+  @media (max-width: 600px) { header, main { padding-left:16px; padding-right:16px; } .barra { flex-wrap:wrap; padding:12px 16px; } }
+</style></head><body>
+<header><h1>Moodboard · ronda 1</h1>
+<p>Marca lo que te gusta y lo que sobra. Deja sin marcar lo que te da igual. Al terminar, pulsa «Copiar selección» y pégala en el chat.</p></header>
+<main><div class="rejilla">
+    <figure data-id="1">
+      <img src="../capturas/tiger.exposed/desktop.png" alt="Captura de tiger.exposed" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">1</span>
+          <span class="nombre"><a href="https://tiger.exposed" target="_blank" rel="noopener">tiger.exposed</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Collage de cientos de imágenes en el borde que enmarca una lista sobria de proyectos.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="2">
+      <img src="../capturas/uncut.wtf/desktop.png" alt="Captura de uncut.wtf" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">2</span>
+          <span class="nombre"><a href="https://uncut.wtf" target="_blank" rel="noopener">uncut.wtf</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Wordmark negro de borde a borde con una display muy rara: tipografía como imagen.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="3">
+      <img src="../../referencias/itsjosie.com/desktop.png" alt="Captura de itsjosie.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">3</span>
+          <span class="nombre"><a href="https://itsjosie.com" target="_blank" rel="noopener">itsjosie.com</a></span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu referencia: paleta y nombre gigante con dos voces tipográficas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="4">
+      <img src="../capturas/counter-forms.com/desktop.png" alt="Captura de counter-forms.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">4</span>
+          <span class="nombre"><a href="https://counter-forms.com" target="_blank" rel="noopener">counter-forms.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Collage tipográfico en blanco y negro con manchas de fotocopia y un acento rojo fino.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="5">
+      <img src="../capturas/andrewreff.com/desktop.png" alt="Captura de andrewreff.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">5</span>
+          <span class="nombre"><a href="https://andrewreff.com" target="_blank" rel="noopener">andrewreff.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Portfolio que se juega: el contenido se descubre interactuando con la escena.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="6">
+      <img src="../capturas/softlabor.biz/desktop.png" alt="Captura de softlabor.biz" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">6</span>
+          <span class="nombre"><a href="https://softlabor.biz" target="_blank" rel="noopener">softlabor.biz</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Todo el texto en grano de umbral, como una fotocopia mala hecha a propósito.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="7">
+      <img src="../../referencias/jesperlandberg.com/desktop.png" alt="Captura de jesperlandberg.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">7</span>
+          <span class="nombre"><a href="https://jesperlandberg.com" target="_blank" rel="noopener">jesperlandberg.com</a></span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu referencia: animación curiosa, escena 3D sobre rejilla.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="8">
+      <img src="../capturas/whothefuckissarahsey.com/desktop.png" alt="Captura de whothefuckissarahsey.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">8</span>
+          <span class="nombre"><a href="https://whothefuckissarahsey.com" target="_blank" rel="noopener">whothefuckissarahsey.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Letras cromadas y biseladas, espiral y suelo de ajedrez: kitsch 2000 con intención.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="9">
+      <img src="../capturas/typedarkroom.com/desktop.png" alt="Captura de typedarkroom.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">9</span>
+          <span class="nombre"><a href="https://typedarkroom.com" target="_blank" rel="noopener">typedarkroom.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Tipografía programada en rayas y un único color saturado sobre casi negro.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="10">
+      <img src="../../referencias/laurent.fyi/desktop.png" alt="Captura de laurent.fyi" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">10</span>
+          <span class="nombre"><a href="https://laurent.fyi" target="_blank" rel="noopener">laurent.fyi</a></span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu referencia: collage interactivo que se recorre jugando.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="11">
+      <img src="../capturas/martinfoucaut.com/desktop.png" alt="Captura de martinfoucaut.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">11</span>
+          <span class="nombre"><a href="https://martinfoucaut.com" target="_blank" rel="noopener">martinfoucaut.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Rejilla de celdas negras con rótulos en los bordes: interfaz mínima, todo legible de un vistazo.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="12">
+      <img src="../capturas/softglossary.space/desktop.png" alt="Captura de softglossary.space" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">12</span>
+          <span class="nombre"><a href="https://softglossary.space" target="_blank" rel="noopener">softglossary.space</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Grotesca enorme mezclada con cursiva fina sobre una imagen en arte ASCII arrastrable.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="13">
+      <img src="../../referencias/noth.in/desktop.png" alt="Captura de noth.in" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">13</span>
+          <span class="nombre"><a href="https://noth.in" target="_blank" rel="noopener">noth.in</a></span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu referencia: tipografía fuerte y blanco y negro.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="14">
+      <img src="../capturas/2022.madebynull.com/desktop.png" alt="Captura de 2022.madebynull.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">14</span>
+          <span class="nombre"><a href="https://2022.madebynull.com" target="_blank" rel="noopener">2022.madebynull.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Capas sin miedo: mariposas, píxel, cursiva y grotesca encima de una base blanca.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="15">
+      <img src="../capturas/studio-office.fun/desktop.png" alt="Captura de studio-office.fun" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">15</span>
+          <span class="nombre"><a href="https://studio-office.fun" target="_blank" rel="noopener">studio-office.fun</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Nombre de borde a borde con letras raras y una forma plana que se superpone.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="16">
+      <img src="../capturas/nathantrost.com/desktop.png" alt="Captura de nathantrost.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">16</span>
+          <span class="nombre"><a href="https://nathantrost.com" target="_blank" rel="noopener">nathantrost.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Collage de capturas de proyectos con glitch y desenfoque al moverse.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="17">
+      <img src="../../referencias/rauno.me/desktop.png" alt="Captura de rauno.me" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">17</span>
+          <span class="nombre"><a href="https://rauno.me" target="_blank" rel="noopener">rauno.me</a></span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu referencia: minimalismo.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="18">
+      <img src="../capturas/lonalih.com/desktop.png" alt="Captura de lonalih.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">18</span>
+          <span class="nombre"><a href="https://lonalih.com" target="_blank" rel="noopener">lonalih.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Formas planas de un solo azul saturado encima de una imagen: acento como figura.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="19">
+      <img src="../capturas/xk.studio/desktop.png" alt="Captura de xk.studio" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">19</span>
+          <span class="nombre"><a href="https://xk.studio" target="_blank" rel="noopener">xk.studio</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Interfaz en etiquetas mono diminutas en las esquinas y todo el centro para la imagen.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="20">
+      <img src="../../inspiracion/abhir-ultraswan-portada.jpg" alt="Captura de ULTRASWAN · portada" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">20</span>
+          <span class="nombre">ULTRASWAN · portada</span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu inspiración: umbral a dos tonos y doble lectura.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="21">
+      <img src="../capturas/callmelord.com/desktop.png" alt="Captura de callmelord.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">21</span>
+          <span class="nombre"><a href="https://callmelord.com" target="_blank" rel="noopener">callmelord.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Titular negro gigante en dos líneas con una imagen colada entre ellas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="22">
+      <img src="../capturas/robyn-lynch.kepler-interactive.com/desktop.png" alt="Captura de robyn-lynch.kepler-interactive.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">22</span>
+          <span class="nombre"><a href="https://robyn-lynch.kepler-interactive.com" target="_blank" rel="noopener">robyn-lynch.kepler-interactive.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Wordmark geométrico gigante y una barra de logros: la web como juego con niveles.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="23">
+      <img src="../capturas/krisztianeder.com/desktop.png" alt="Captura de krisztianeder.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">23</span>
+          <span class="nombre"><a href="https://krisztianeder.com" target="_blank" rel="noopener">krisztianeder.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Collage disperso de imágenes sobre blanco con mucho vacío y rótulos en las esquinas.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="24">
+      <img src="../../inspiracion/abhir-ultraswan-portada-girada-180.jpg" alt="Captura de ULTRASWAN · girada 180°" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">24</span>
+          <span class="nombre">ULTRASWAN · girada 180°</span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu inspiración: el cisne girado es un elefante.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="25">
+      <img src="../capturas/burnstudio.co/desktop.png" alt="Captura de burnstudio.co" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">25</span>
+          <span class="nombre"><a href="https://burnstudio.co" target="_blank" rel="noopener">burnstudio.co</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Logotipo hecho de muchas piezas que se llenan de imágenes: figura formada por fragmentos.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="26">
+      <img src="../capturas/poolsuite.net/desktop.png" alt="Captura de poolsuite.net" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">26</span>
+          <span class="nombre"><a href="https://poolsuite.net" target="_blank" rel="noopener">poolsuite.net</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Interfaz de sistema operativo retro con tramado: nostalgia de internet usada como concepto.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="27">
+      <img src="../../inspiracion/abhir-single-plie-releve.jpg" alt="Captura de Plié relevé" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">27</span>
+          <span class="nombre">Plié relevé</span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu inspiración: grano de fotocopia y vacío enorme.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="28">
+      <img src="../capturas/cyberfeminismindex.com/desktop.png" alt="Captura de cyberfeminismindex.com" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">28</span>
+          <span class="nombre"><a href="https://cyberfeminismindex.com" target="_blank" rel="noopener">cyberfeminismindex.com</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Estética web cruda de los 2000 con un verde saturado como único color (sale un aviso encima).</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="29">
+      <img src="../capturas/ertdfgcvb.xyz/desktop.png" alt="Captura de ertdfgcvb.xyz" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">29</span>
+          <span class="nombre"><a href="https://ertdfgcvb.xyz" target="_blank" rel="noopener">ertdfgcvb.xyz</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Todo en caracteres ASCII animados sobre negro: código convertido en textura.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="30">
+      <img src="../../inspiracion/agusfortnite-stiffy-perdiendo-rasgos-adolescentes-portada.jpg" alt="Captura de Perdiendo rasgos adolescentes" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">30</span>
+          <span class="nombre">Perdiendo rasgos adolescentes</span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu inspiración: collage saturado y kitsch.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="31">
+      <img src="../capturas/experimentaljetset.nl/desktop.png" alt="Captura de experimentaljetset.nl" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">31</span>
+          <span class="nombre"><a href="https://experimentaljetset.nl" target="_blank" rel="noopener">experimentaljetset.nl</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Blanco y negro puro, palabras sueltas enormes y una mono para la navegación.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="32">
+      <img src="../capturas/wodniack.dev/desktop.png" alt="Captura de wodniack.dev" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">32</span>
+          <span class="nombre"><a href="https://wodniack.dev" target="_blank" rel="noopener">wodniack.dev</a></span>
+          <span class="origen">nueva</span></div>
+        <p class="nota">Portfolio de desarrollador: rótulo condensado gigante, líneas que ondulan y botón para invertir el tema.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure data-id="33">
+      <img src="../../inspiracion/stiffy-agus-single-buscando.jpg" alt="Captura de Buscando" loading="lazy">
+      <figcaption>
+        <div class="cab"><span class="num">33</span>
+          <span class="nombre">Buscando</span>
+          <span class="origen">tuya</span></div>
+        <p class="nota">Tu inspiración: WordArt cromado y círculo plano encima.</p>
+        <div class="botones">
+          <button class="b-si" aria-pressed="false" data-voto="si">Me gusta</button>
+          <button class="b-no" aria-pressed="false" data-voto="no">Fuera</button>
+        </div>
+      </figcaption>
+    </figure></div></main>
+<div class="barra">
+  <span class="resumen" aria-live="polite">0 me gustan · 0 fuera</span>
+  <textarea aria-label="Comentarios" placeholder="Comentarios: qué te atrae, qué buscas que no está…"></textarea>
+  <button class="copiar">Copiar selección</button>
+</div>
+<script>
+  const votos = {}
+  const resumen = document.querySelector('.resumen')
+  const pinta = () => {
+    const si = Object.keys(votos).filter((k) => votos[k] === 'si')
+    const no = Object.keys(votos).filter((k) => votos[k] === 'no')
+    resumen.textContent = si.length + ' me gustan · ' + no.length + ' fuera'
+    return { si, no }
+  }
+  document.querySelectorAll('figure').forEach((f) => {
+    f.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const id = f.dataset.id, v = b.dataset.voto
+      votos[id] = votos[id] === v ? undefined : v
+      f.classList.toggle('si', votos[id] === 'si'); f.classList.toggle('no', votos[id] === 'no')
+      f.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(votos[id] === x.dataset.voto)))
+      pinta()
+    }))
+  })
+  document.querySelector('.copiar').addEventListener('click', async (e) => {
+    const { si, no } = pinta()
+    const texto = 'Ronda 1 · Me gustan: ' + (si.join(', ') || 'ninguna') +
+      ' · Fuera: ' + (no.join(', ') || 'ninguna') +
+      ' · Comentarios: ' + (document.querySelector('textarea').value.trim() || '—')
+    try { await navigator.clipboard.writeText(texto); e.target.textContent = 'Copiado' }
+    catch { prompt('Copia este texto:', texto) }
+    setTimeout(() => (e.target.textContent = 'Copiar selección'), 1500)
+  })
+</script></body></html>
