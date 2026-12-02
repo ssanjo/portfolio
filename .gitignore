@@ -30,5 +30,6 @@ screenshots/
 
 # Diseño: capturas de webs ajenas e imágenes de inspiración, solo en local
 design/referencias/*/
+design/moodboard/capturas/
 design/inspiracion/
 design/**/*.png

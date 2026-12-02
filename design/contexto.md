@@ -19,7 +19,7 @@ Reclutadores y responsables técnicos de empresas que ofrecen prácticas. Dedica
 - src/data/perfil.json
 - REPOS.md (análisis de los proyectos; no se publica)
 
-## Proyecto técnico (para la fase 6)
+## Proyecto técnico (para la fase 7)
 - Stack: React + Vite + TypeScript con CSS Modules, sin librerías de UI (reglas completas en CLAUDE.md).
 - Dónde están los datos del contenido: src/data/perfil.json (esquema JSON Resume).
 - Cómo capturar la web: `npm run shot` → screenshots/desktop.png y screenshots/mobile.png.
