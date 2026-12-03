@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es" data-t="claro" data-trio="a" data-ascii="medio" data-ind="no" data-proy="tarjetas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea de diseño · Samuel San José Faulín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Doto:ROND,wght@0..100,100..900&family=Schibsted+Grotesk:wght@400;500;700&family=Azeret+Mono:wght@400;600&family=Tilt+Warp&family=Spline+Sans+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---- fijo: colores ---- */
+:root{--amarillo:#FFC400;--rojo:#D71921}
+[data-t=claro]{--papel:#FFFFFF;--tinta:#000000;--gris:#6B6B6B;--deco:#B8B8B8}
+[data-t=oscuro]{--papel:#000000;--tinta:#FFFFFF;--gris:#949494;--deco:#474747}
+/* ---- abierto: trío que manda (solo las ocho familias fijadas) ---- */
+[data-trio=a]{--f-rot:Unbounded,sans-serif;--w-rot:900;--fvs:normal;--f-txt:"Familjen Grotesk",sans-serif;--f-mono:"JetBrains Mono",monospace}
+[data-trio=b]{--f-rot:Doto,monospace;--w-rot:900;--fvs:"ROND" 100;--f-txt:"Schibsted Grotesk",sans-serif;--f-mono:"Azeret Mono",monospace}
+[data-trio=c]{--f-rot:"Tilt Warp",sans-serif;--w-rot:400;--fvs:normal;--f-txt:"Spline Sans Mono",monospace;--f-mono:"Spline Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:400 18px/1.5 var(--f-txt);-webkit-font-smoothing:antialiased}
+::selection{background:var(--amarillo);color:#000}
+a{color:inherit}
+ul{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono,.etq{font-family:var(--f-mono)}
+.etq{font-size:12px;line-height:1.5;color:var(--gris)}
+[data-ind=si] .etq{text-transform:uppercase;letter-spacing:.08em}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--amarillo)}
+[data-b]{background:var(--papel);color:var(--tinta)}
+.canto{background:var(--amarillo)!important;color:#000!important}
+/* ASCII */
+.ascii{display:block;font:400 10px/10px var(--f-mono);white-space:pre;user-select:none;overflow:hidden;color:var(--tinta)}
+.ascii i{font-style:normal;color:var(--deco)}
+.ascii b{font-weight:400;color:var(--gris)}
+.regla{display:block;font:400 13px/20px var(--f-mono);white-space:pre;overflow:hidden;color:var(--gris);user-select:none}
+.caja{position:relative;padding:30px 34px}
+.marco{position:absolute;font:400 14px/18px var(--f-mono);white-space:pre;pointer-events:none;color:var(--tinta);user-select:none}
+.caja.suave>.marco{color:var(--gris)}
+.btn{font:700 14px/1 var(--f-mono);background:none;border:0;color:inherit;padding:9px 4px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--amarillo);color:#000}
+.btn[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.btn.lleno{background:var(--tinta);color:var(--papel);padding:10px 12px}
+.btn.lleno:hover{background:var(--amarillo);color:#000}
+.rec{color:var(--rojo);animation:rec 1.6s steps(1) infinite}
+@keyframes rec{50%{opacity:0}}
+.envoltura{padding:0 28px;max-width:1500px;margin:0 auto}
+/* barra de pruebas */
+.barra{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:8px 28px;border-bottom:1px solid var(--tinta)}
+.barra>span{font:400 13px/1.4 var(--f-mono)}
+.mesa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font:400 12px/1 var(--f-mono)}
+.mesa .grupo{display:flex;align-items:center;gap:2px}
+.mesa .grupo>span{color:var(--gris);margin-right:4px}
+.mesa .btn{font-size:12px;padding:7px 5px;font-weight:400}
+.mesa .btn[aria-pressed=true]{font-weight:700}
+/* hero */
+.hero{padding:22px 0 26px}
+.rotulo{margin:0 auto}
+.hero-txt{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:end;margin-top:22px}
+.hero-txt h1{font:700 15px/1.3 var(--f-mono);margin-bottom:10px}
+.frase{font:500 clamp(22px,2.5vw,34px)/1.2 var(--f-txt);letter-spacing:-.01em;max-width:28ch}
+.enlaces{font:400 14px/1 var(--f-mono);display:grid;gap:4px;justify-items:end}
+.enlaces li:first-child{padding:9px 4px}
+.aviso{margin-top:22px;max-width:70ch}
+/* industrial (opcional) */
+.ind{display:none}
+[data-ind=si] .ind{display:block}
+.placa{max-width:520px}
+.placa .ascii{font-size:12px;line-height:15px;color:var(--tinta)}
+.cota{color:var(--gris);font:400 11px/14px var(--f-mono);white-space:pre;overflow:hidden;user-select:none;text-align:center}
+/* secciones */
+.sec{padding:56px 0}
+[data-ascii=trazo] .sec{padding:120px 0}
+.cab{display:grid;gap:18px;margin-bottom:28px}
+.titular .ascii{font-size:10px;line-height:10px;font-weight:700}
+/* paleta */
+.pal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);font:400 13px/1.45 var(--f-mono)}
+.pal>*{padding:12px 10px;border-top:1px dashed var(--deco)}
+.pal .th{color:var(--gris);border-top:0}
+.chip{display:block;padding:20px 10px 8px;border:1px solid var(--tinta);font-weight:700}
+.chip.dos{grid-column:span 2}
+/* tipografía */
+.trio{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px dashed var(--deco)}
+.trio:first-child{border-top:0}
+.trio .lado{display:grid;gap:8px;align-content:start;justify-items:start}
+.m-rot{font-size:96px;line-height:.9;letter-spacing:-.03em;overflow-wrap:anywhere}
+.m-txt{font-size:18px;max-width:62ch;margin-top:16px}
+.m-mono{font-size:14px;margin-top:10px;letter-spacing:.03em}
+.u9{font-family:Unbounded;font-weight:900}.u7{font-family:Unbounded;font-weight:700;font-size:40px;line-height:1.05;margin-top:12px;letter-spacing:-.02em}
+.dt{font-family:Doto;font-weight:900;font-variation-settings:"ROND" 100}
+.tw{font-family:"Tilt Warp"}
+.fg{font-family:"Familjen Grotesk"}.sg{font-family:"Schibsted Grotesk"}.ss{font-family:"Spline Sans Mono"}
+.jb{font-family:"JetBrains Mono"}.az{font-family:"Azeret Mono"}
+/* esencial */
+.esen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.reglas{display:grid;gap:18px;max-width:52ch}
+.reglas b{font-family:var(--f-mono);font-size:15px}
+.reglas p{font-size:16px}
+.tarjeta{display:grid;gap:16px}
+.tarjeta .titular .ascii{font-size:7px;line-height:7px}
+.tarjeta p{max-width:46ch}
+.techs{font:400 13px/1.5 var(--f-mono);color:var(--gris)}
+.diag{display:flex;flex-wrap:wrap;gap:12px 32px}
+.diag pre{font:400 13px/1.35 var(--f-mono)}
+.x{background:var(--rojo);color:#fff}
+/* proyectos (abierto) */
+.vista{display:none}
+[data-proy=lista] .v-lista,[data-proy=tarjetas] .v-tarjetas,[data-proy=diagrama] .v-diagrama{display:block}
+.tabla{font:400 15px/1.4 var(--f-mono)}
+.tabla li{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.4fr) auto;gap:16px;padding:14px 0;border-top:1px dashed var(--deco)}
+.tabla li:hover{background:var(--amarillo);color:#000}
+.tabla li:hover span{color:#000}
+.tabla span:nth-child(3){color:var(--gris)}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.par .caja:first-child{grid-row:span 2}
+.par h3{font:var(--w-rot) 32px/1 var(--f-rot);font-variation-settings:var(--fvs);margin-bottom:10px}
+.par p{font-size:16px;max-width:46ch}
+.menores{grid-column:1/-1;font:400 14px/1.4 var(--f-mono);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.menores li{padding:10px 0;border-top:1px dashed var(--deco)}
+.grafo{font:400 13px/1.3 var(--f-mono);white-space:pre;overflow-x:auto}
+.grafo b{background:var(--tinta);color:var(--papel);font-weight:700}
+.grafo-ley{margin-top:16px;font-size:16px;max-width:70ch}
+/* catálogo */
+.cat li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-top:1px dashed var(--deco)}
+.cat .titular .ascii{font-size:6px;line-height:6px}
+.cat h3{font:700 16px/1.3 var(--f-mono)}
+.cat p{font-size:16px;max-width:60ch}
+.cat .etq{margin-top:4px}
+/* abierto */
+.abierto li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px dashed var(--deco);font-size:17px}
+.abierto li>span:first-child{font-family:var(--f-mono);color:var(--gris)}
+.pie{padding:24px 0 48px}
+/* invertir: piezas */
+.cortina{position:fixed;inset:0;display:flex;z-index:50;pointer-events:none}
+.cortina div{flex:1;transform-origin:bottom;transform:scaleY(0);-webkit-mask:radial-gradient(circle,#000 5px,transparent 5.5px) 0 0/14px 14px;mask:radial-gradient(circle,#000 5px,transparent 5.5px) 0 0/14px 14px}
+.cortina.llena div{-webkit-mask:none;mask:none}
+.ese{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--papel);pointer-events:none;opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-sel::view-transition-image-pair(root){background:#FFC400}
+html.vt-foto::view-transition-image-pair(root){background:repeating-linear-gradient(0deg,#B8B8B8 0 2px,#FFFFFF 2px 5px)}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+@media (max-width:820px){
+  .envoltura{padding:0 14px}
+  .barra{position:static;padding:8px 14px}
+  .hero-txt,.esen,.trio{grid-template-columns:1fr}
+  .enlaces{justify-items:start}
+  .pal{grid-template-columns:1fr 1fr}
+  .pal .rol,.pal .nota{grid-column:1/-1}
+  .pal .nota{border-top:0;padding-top:0}
+  .pal .rol{padding-bottom:4px}
+  .pal>.chip-c{border-top:0}
+  .pal .th{display:none}
+  .m-rot{font-size:64px}.u7{font-size:30px}
+  .par,.menores{grid-template-columns:1fr}
+  .par .caja:first-child{grid-row:auto}
+  .tabla li{grid-template-columns:36px minmax(0,1fr) auto}
+  .tabla span:nth-child(3){grid-column:2/-1;grid-row:2}
+  .cat li{grid-template-columns:1fr auto}
+  .cat li>div:nth-child(2){grid-column:1/-1;grid-row:2}
+  .caja{padding:26px 22px}
+}
+</style>
+</head>
+<body>
+
+<header class="barra" data-b>
+  <span>samuel/san-josé-faulín · línea</span>
+  <div class="mesa" role="group" aria-label="Probar combinaciones de lo que sigue abierto">
+    <div class="grupo" data-ctl="trio"><span>trío</span><button class="btn" type="button" data-v="a">[A]</button><button class="btn" type="button" data-v="b">[B]</button><button class="btn" type="button" data-v="c">[C]</button></div>
+    <div class="grupo" data-ctl="ascii"><span>ascii</span><button class="btn" type="button" data-v="denso">[denso]</button><button class="btn" type="button" data-v="medio">[medio]</button><button class="btn" type="button" data-v="trazo">[trazo]</button></div>
+    <div class="grupo" data-ctl="ind"><span>industrial</span><button class="btn" type="button" data-v="no">[no]</button><button class="btn" type="button" data-v="si">[sí]</button></div>
+    <div class="grupo"><span>invertir con</span><a class="btn" href="#catalogo" id="anim-act">V4 cascada</a></div>
+  </div>
+  <button class="btn lleno" type="button" id="invertir" aria-pressed="false"><span aria-hidden="true">[ </span>invertir<span aria-hidden="true"> ◐ ]</span></button>
+</header>
+
+<main class="envoltura">
+
+<section class="hero" data-b aria-labelledby="nombre">
+  <span class="cota ind" aria-hidden="true" id="cota"></span>
+  <span class="ascii rotulo" id="rotulo" aria-hidden="true"></span>
+  <div class="hero-txt">
+    <div>
+      <h1 id="nombre">Samuel San José Faulín</h1>
+      <p class="frase">Último curso de Ingeniería Informática en la UVa, de intercambio SICUE en la FIB-UPC. Busco prácticas.</p>
+    </div>
+    <ul class="enlaces">
+      <li><span class="rec" aria-hidden="true">●</span> disponible para prácticas</li>
+      <li><a class="btn" href="#"><span aria-hidden="true">[ </span>escribirme →<span aria-hidden="true"> ]</span></a></li>
+      <li><a class="btn" href="#"><span aria-hidden="true">[ </span>github →<span aria-hidden="true"> ]</span></a></li>
+      <li><a class="btn" href="#"><span aria-hidden="true">[ </span>cv.pdf →<span aria-hidden="true"> ]</span></a></li>
+    </ul>
+  </div>
+  <div class="placa caja ind" style="margin-top:22px" aria-hidden="true"><span class="ascii" id="placa"></span></div>
+  <p class="etq aviso">Guía de la línea fijada. La barra de arriba sirve para probar lo que sigue abierto (trío, cantidad de ASCII, acabado industrial y animación de invertir); no forma parte de la web final.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="cab" data-b>
+    <span class="regla" aria-hidden="true" data-etq="01 · paleta · fijo" data-mod="MOD-01"></span>
+    <h2 id="s1" class="titular" data-pincel="PALETA"><span class="sr">Paleta</span><span class="ascii" aria-hidden="true"></span></h2>
+  </div>
+  <div class="pal" data-b>
+    <span class="th">papel</span><span class="th">claro</span><span class="th">oscuro (negativo)</span><span class="th">uso y contraste</span>
+    <span class="rol">Papel · fondo</span><span class="chip-c"><span class="chip" style="background:#FFFFFF;color:#000">#FFFFFF</span></span><span class="chip-c"><span class="chip" style="background:#000000;color:#fff">#000000</span></span><span class="nota">Fondo de toda la página.</span>
+    <span class="rol">Tinta · texto</span><span class="chip-c"><span class="chip" style="background:#000000;color:#fff">#000000</span></span><span class="chip-c"><span class="chip" style="background:#FFFFFF;color:#000">#FFFFFF</span></span><span class="nota">Texto, rótulo, marcos. 21:1.</span>
+    <span class="rol">Gris · secundario</span><span class="chip-c"><span class="chip" style="background:#6B6B6B;color:#fff">#6B6B6B</span></span><span class="chip-c"><span class="chip" style="background:#949494;color:#000">#949494</span></span><span class="nota">Etiquetas y notas. 5,3:1 sobre blanco · 6,9:1 sobre negro.</span>
+    <span class="rol">Decoración</span><span class="chip-c"><span class="chip" style="background:#B8B8B8;color:#000">#B8B8B8</span></span><span class="chip-c"><span class="chip" style="background:#474747;color:#fff">#474747</span></span><span class="nota">Campos de caracteres y reglas. Nunca lleva texto que haya que leer.</span>
+    <span class="rol">Acento oculto · amarillo</span><span class="chip-c chip dos" style="background:#FFC400;color:#000">#FFC400 · igual en los dos temas</span><span class="nota">Hover, foco, selección. Negro encima 13,2:1.</span>
+    <span class="rol">Acento oculto · rojo</span><span class="chip-c chip dos" style="background:#D71921;color:#fff">#D71921 · igual en los dos temas</span><span class="nota">Punto de «disponible», nodos caídos. Blanco encima 5,2:1. Sobre negro da 4,05:1: nunca como texto normal.</span>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="cab" data-b>
+    <span class="regla" aria-hidden="true" data-etq="02 · tipografía · fijo: ocho familias" data-mod="MOD-02"></span>
+    <h2 id="s2" class="titular" data-pincel="TIPOGRAFIA"><span class="sr">Tipografía</span><span class="ascii" aria-hidden="true"></span></h2>
+  </div>
+  <div data-b>
+    <div class="trio">
+      <div class="lado"><p class="etq">trío A · ronda 2 a</p><p class="etq">Unbounded 900 y 700 · Familjen Grotesk · JetBrains Mono</p><button class="btn" type="button" data-trio-set="a"><span aria-hidden="true">[ </span>usar en la página<span aria-hidden="true"> ]</span></button></div>
+      <div><p class="m-rot u9">Faulín</p><p class="u7">Un millón de estaciones</p><p class="m-txt fg">Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021, con cuatro vistas enlazadas y un pipeline en Python sobre datos abiertos.</p><p class="m-mono jb">JAVA 21 · GRADLE · DOCKER · OPENMP · MPI · CUDA · 29×</p></div>
+    </div>
+    <div class="trio">
+      <div class="lado"><p class="etq">trío B · ronda 2 b</p><p class="etq">Doto 900 con ROND · Schibsted Grotesk · Azeret Mono</p><button class="btn" type="button" data-trio-set="b"><span aria-hidden="true">[ </span>usar en la página<span aria-hidden="true"> ]</span></button></div>
+      <div><p class="m-rot dt">Faulín</p><p class="m-txt sg">Simulación de apagones en cascada sobre una red de un millón de estaciones, paralelizada con OpenMP, MPI y CUDA.</p><p class="m-mono az">RMIMON · NIVEL 02 · CLIENTE OFUSCADO</p></div>
+    </div>
+    <div class="trio">
+      <div class="lado"><p class="etq">trío C · ronda 2 c</p><p class="etq">Tilt Warp · Spline Sans Mono (texto y mono; su cursiva para notas)</p><button class="btn" type="button" data-trio-set="c"><span aria-hidden="true">[ </span>usar en la página<span aria-hidden="true"> ]</span></button></div>
+      <div><p class="m-rot tw">Faulín</p><p class="m-txt ss">Un reto CTF de dos niveles con Java RMI: el servidor se fía de los objetos serializados que le manda el cliente.</p><p class="m-mono ss" style="font-style:italic">ac ed 00 05: así empieza todo objeto Java serializado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="cab" data-b>
+    <span class="regla" aria-hidden="true" data-etq="03 · lo esencial, aplicado" data-mod="MOD-03"></span>
+    <h2 id="s3" class="titular" data-pincel="ESENCIAL"><span class="sr">Lo esencial</span><span class="ascii" aria-hidden="true"></span></h2>
+  </div>
+  <div class="esen" data-b>
+    <ul class="reglas">
+      <li><b><span aria-hidden="true">[x] </span>Rótulo y titulares con caracteres.</b><p>El nombre está pintado con los nombres de sus proyectos; cada titular, con su propia palabra. El texto real está en el HTML y el ASCII lleva aria-hidden.</p></li>
+      <li><b><span aria-hidden="true">[x] </span>Bordes, separadores, botones y tarjetas.</b><p>Marcos <span class="mono">+--+</span>, reglas con su número y botones entre corchetes. Se redibujan al cambiar el tamaño.</p></li>
+      <li><b><span aria-hidden="true">[x] </span>Diagramas en ASCII.</b><p>Cada proyecto lleva su imagen en caracteres: aquí, la red que se apaga y las barras de speedup.</p></li>
+      <li><b><span aria-hidden="true">[x] </span>Fondos como campos de caracteres.</b><p>El campo alrededor del nombre. Su densidad es lo que cambia el control «ascii».</p></li>
+      <li><b><span aria-hidden="true">[x] </span>La página se invierte.</b><p>Entra con la preferencia del sistema y el botón «invertir» la da la vuelta con la animación elegida del catálogo.</p></li>
+    </ul>
+    <article class="caja tarjeta" aria-labelledby="t-cp">
+      <p class="etq">02 / 06 · C · OpenMP · MPI · CUDA</p>
+      <h3 id="t-cp" class="titular" data-pincel="PARALELA" data-alto="58"><span class="sr">Computación paralela</span><span class="ascii" aria-hidden="true"></span></h3>
+      <p>Simulación de apagones en cascada sobre una red de un millón de estaciones. La misma simulación, paralelizada tres veces y medida contra la versión secuencial.</p>
+      <div class="diag">
+<pre aria-label="Esquema de la red: una estación cae y arrastra a sus vecinas">o---o---o---o---o---o
+|   |   |   |   |   |
+o---o---<span class="x">X</span>---<span class="x">X</span>---o---o
+|   |   |   |   |   |
+o---<span class="x">X</span>---<span class="x">X</span>---<span class="x">X</span>---o---o
+|   |   |   |   |   |
+o---o---<span class="x">X</span>---o---o---o</pre>
+<pre aria-label="Speedups: OpenMP 4,1 veces, MPI 3,7 veces, CUDA 29 veces">secuencial |#           1,0×
+OpenMP     |##          4,1×
+MPI        |##          3,7×
+CUDA       |########### 29×</pre>
+      </div>
+      <a class="btn" href="#" style="justify-self:start"><span aria-hidden="true">[ </span>abrir el repositorio →<span aria-hidden="true"> ]</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="cab" data-b>
+    <span class="regla" aria-hidden="true" data-etq="04 · proyectos · abierto: cómo se presentan" data-mod="MOD-04"></span>
+    <h2 id="s4" class="titular" data-pincel="PROYECTOS"><span class="sr">Proyectos</span><span class="ascii" aria-hidden="true"></span></h2>
+    <div class="mesa" role="group" aria-label="Probar presentación de proyectos" data-ctl="proy"><div class="grupo"><span>ver como</span><button class="btn" type="button" data-v="lista">[lista]</button><button class="btn" type="button" data-v="tarjetas">[tarjetas]</button><button class="btn" type="button" data-v="diagrama">[diagrama]</button></div></div>
+  </div>
+  <div data-b>
+    <ol class="vista v-lista tabla">
+      <li><span>01</span><span>RMImon</span><span>Reto CTF con Java RMI: el servidor se fía de objetos serializados</span><span>Java 21</span></li>
+      <li><span>02</span><span>Computación paralela</span><span>Apagones en cascada: 4,1×, 3,7× y 29× de speedup</span><span>CUDA</span></li>
+      <li><span>03</span><span>Movilidad urbana</span><span>Dashboard D3.js con cuatro vistas enlazadas</span><span>D3.js</span></li>
+      <li><span>04</span><span>Drafty</span><span>Competiciones en equipo; suya la autenticación JWT</span><span>Java EE</span></li>
+      <li><span>05</span><span>EcoRideSharing</span><span>Parkings con cargadores, muy cubierto por tests</span><span>JUnit</span></li>
+      <li><span>06</span><span>UVash</span><span>Shell de Unix con lotes, redirección y paralelo</span><span>C</span></li>
+    </ol>
+    <div class="vista v-tarjetas">
+      <div class="par">
+        <article class="caja"><p class="etq">01 / 06 · reto CTF · Java 21 · Gradle · Docker</p><h3>RMImon</h3><p>Reto de dos niveles con Java RMI para una asociación universitaria: autenticación reto-respuesta y un cliente ofuscado. El fallo es que el servidor se fía de los objetos serializados del cliente.</p>
+<pre class="mono" style="font-size:13px;line-height:1.35;margin-top:14px" aria-label="Volcado de un objeto serializado; la cabecera ac ed 00 05 en rojo"><span class="x">ac ed 00 05</span> 73 72 00 0f  rmimon.Criatura
+02 00 02 49 00 05 6e 69  ..nivel.nombre
+74 00 07 66 6c 61 67 7b  flag{?}</pre></article>
+        <article class="caja suave"><p class="etq">02 / 06 · OpenMP · MPI · CUDA</p><h3>Computación paralela</h3><p>Un millón de estaciones que se apagan en cadena. 29× más rápido con CUDA.</p></article>
+        <article class="caja suave"><p class="etq">03 / 06 · D3.js · Python</p><h3>Movilidad urbana</h3><p>Mapa, diagrama de cuerdas, serie temporal y comparación, enlazados.</p></article>
+        <ul class="menores"><li>04 · Drafty · Java EE · JWT</li><li>05 · EcoRideSharing · Java · JUnit</li><li>06 · UVash · C · Unix</li></ul>
+      </div>
+    </div>
+    <div class="vista v-diagrama">
+<pre class="grafo" aria-hidden="true">
+            <b> 01 RMIMON </b>------- java -------<b> 05 ECORIDESHARING </b>
+              |      \                         |
+           docker    java                    junit
+              |        \                       |
+   <b> 02 PARALELA </b>---- c ----<b> 06 UVASH </b>         <b> 04 DRAFTY </b>
+         |    \                                 /
+      cuda    datos ------<b> 03 MOVILIDAD </b>---- sql
+         |                     |
+     [ 29× ]               [ d3.js ]
+</pre>
+      <p class="grafo-ley">Seis proyectos unidos por lo que comparten: RMImon, Computación paralela, Movilidad urbana, Drafty, EcoRideSharing y UVash. El diagrama manda y el texto de cada nodo se abre al pulsarlo (en la web final).</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5" id="catalogo">
+  <div class="cab" data-b>
+    <span class="regla" aria-hidden="true" data-etq="05 · catálogo · invertir el tema" data-mod="MOD-05"></span>
+    <h2 id="s5" class="titular" data-pincel="INVERTIR"><span class="sr">Catálogo: invertir el tema</span><span class="ascii" aria-hidden="true"></span></h2>
+  </div>
+  <ul class="cat" data-b>
+    <li><h3 class="titular" data-pincel="V1" data-alto="44"><span class="sr">V1</span><span class="ascii" aria-hidden="true"></span></h3><div><h3>Moneda</h3><p>Cada bloque gira 180° en cadena, con canto amarillo a 90°.</p><p class="etq">ronda 2 · a</p></div><button class="btn" type="button" data-anim="v1"><span aria-hidden="true">[ </span>probar V1<span aria-hidden="true"> ]</span></button></li>
+    <li><h3 class="titular" data-pincel="V2" data-alto="44"><span class="sr">V2</span><span class="ascii" aria-hidden="true"></span></h3><div><h3>Ecualizador</h3><p>La página se recarga por columnas, a saltos.</p><p class="etq">ronda 2 · b</p></div><button class="btn" type="button" data-anim="v2"><span aria-hidden="true">[ </span>probar V2<span aria-hidden="true"> ]</span></button></li>
+    <li><h3 class="titular" data-pincel="V3" data-alto="44"><span class="sr">V3</span><span class="ascii" aria-hidden="true"></span></h3><div><h3>Selección</h3><p>Una barra amarilla baja fila a fila y deja cada fila en negativo.</p><p class="etq">ronda 2 · c</p></div><button class="btn" type="button" data-anim="v3"><span aria-hidden="true">[ </span>probar V3<span aria-hidden="true"> ]</span></button></li>
+    <li><h3 class="titular" data-pincel="V4" data-alto="44"><span class="sr">V4</span><span class="ascii" aria-hidden="true"></span></h3><div><h3>Cascada</h3><p>El negativo se propaga en círculo desde el botón, a saltos.</p><p class="etq">ronda 1 · c</p></div><button class="btn" type="button" data-anim="v4"><span aria-hidden="true">[ </span>probar V4<span aria-hidden="true"> ]</span></button></li>
+    <li><h3 class="titular" data-pincel="V5" data-alto="44"><span class="sr">V5</span><span class="ascii" aria-hidden="true"></span></h3><div><h3>La S que gira</h3><p>Una letra gira 180° y sigue siendo la misma.</p><p class="etq">ronda 1 · b</p></div><button class="btn" type="button" data-anim="v5"><span aria-hidden="true">[ </span>probar V5<span aria-hidden="true"> ]</span></button></li>
+    <li><h3 class="titular" data-pincel="V6" data-alto="44"><span class="sr">V6</span><span class="ascii" aria-hidden="true"></span></h3><div><h3>Fotocopiadora</h3><p>Una franja baja a saltos dejando el negativo.</p><p class="etq">ronda 1 · a</p></div><button class="btn" type="button" data-anim="v6"><span aria-hidden="true">[ </span>probar V6<span aria-hidden="true"> ]</span></button></li>
+  </ul>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="cab" data-b>
+    <span class="regla" aria-hidden="true" data-etq="06 · sigue abierto" data-mod="MOD-06"></span>
+    <h2 id="s6" class="titular" data-pincel="ABIERTO"><span class="sr">Sigue abierto</span><span class="ascii" aria-hidden="true"></span></h2>
+  </div>
+  <ol class="abierto" data-b>
+    <li><span aria-hidden="true">[ ]</span><span>Qué trío manda y cómo se mezclan las ocho familias (por ejemplo, rótulo de uno y mono de otro). Control «trío».</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Cuánto ASCII: denso en todo, medio o trazo sobre mucho blanco. Control «ascii».</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Cómo se presentan los proyectos: lista, tarjetas dibujadas en ASCII o diagrama protagonista. Control en la sección 04.</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Si entra el acabado industrial (placa de datos, cotas, reglas graduadas, tornillos en las esquinas) y hasta dónde. Control «industrial».</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Qué animación de invertir se queda, o si se combinan dos.</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Los movimientos de identidad aparte de invertir (rótulo que se escribe al cargar, pincel amarillo bajo el cursor, anillo de proyectos…): ninguno está fijado.</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Dónde aparecen exactamente el amarillo y el rojo. Aquí, provisional: hover, foco, selección, punto de «disponible» y nodos caídos.</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>Escala tipográfica y tamaños del rótulo en móvil.</span></li>
+    <li><span aria-hidden="true">[ ]</span><span>El concepto de layout (2-4 de los siete candidatos del brief) y el contenido de formación y experiencia.</span></li>
+  </ol>
+</section>
+
+<footer class="pie" data-b><span class="regla" aria-hidden="true" data-etq="fin de la línea" data-mod="REV-01"></span></footer>
+</main>
+
+<script>
+(()=>{
+const R=document.documentElement,quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sistema=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';
+const inv=document.getElementById('invertir');
+const fijar=t=>{R.dataset.t=t;inv.setAttribute('aria-pressed',String(t!==sistema))};
+fijar(sistema);
+const PINCEL='RMIMON·OPENMP·MPI·CUDA·D3.JS·DRAFTY·JWT·ECORIDESHARING·JUNIT·UVASH·';
+const FUENTE={a:'900 {}px Unbounded',b:'900 {}px Doto',c:'400 {}px "Tilt Warp"'};
+const movil=()=>innerWidth<820;
+/* medir la celda de un elemento mono */
+const cache={};
+function celda(el){const cs=getComputedStyle(el),f=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,k=f+cs.lineHeight;
+  if(!cache[k]){const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:'+f;s.textContent='M'.repeat(40);document.body.append(s);cache[k]=[s.getBoundingClientRect().width/40,parseFloat(cs.lineHeight)];s.remove()}
+  return cache[k]}
+/* rasterizar texto a una rejilla de cobertura */
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const fuente=fs=>FUENTE[R.dataset.trio].replace('{}',fs);
+const ancho=(t,fs)=>{cx.setTransform(1,0,0,1,0,0);cx.font=fuente(fs);return cx.measureText(t).width};
+function raster(lineas,fs,cw,lh){
+  cx.setTransform(1,0,0,1,0,0);cx.font=fuente(fs);let w=0,asc=0,des=0;
+  lineas.forEach(t=>{const m=cx.measureText(t);w=Math.max(w,m.width);asc=Math.max(asc,m.actualBoundingBoxAscent);des=Math.max(des,m.actualBoundingBoxDescent)});
+  const paso=asc+des+fs*.08,cols=Math.ceil(w/cw)+2,filas=Math.ceil(lineas.length*paso/lh)+1,S=3;
+  cv.width=cols*S;cv.height=filas*S;cx.setTransform(S/cw,0,0,S/lh,0,0);cx.font=fuente(fs);cx.fillStyle='#000';
+  lineas.forEach((t,i)=>cx.fillText(t,cw+(w-cx.measureText(t).width)/2,i*paso+asc+lh*.4));
+  const d=cx.getImageData(0,0,cv.width,cv.height).data,cob=new Float32Array(cols*filas);
+  for(let y=0;y<filas;y++)for(let x=0;x<cols;x++){let s=0;for(let j=0;j<S;j++)for(let i=0;i<S;i++)s+=d[((y*S+j)*cv.width+x*S+i)*4+3];cob[y*cols+x]=s/(255*S*S)}
+  return{cols,filas,cob}}
+/* convertir la rejilla en caracteres según la densidad */
+const CAMPO={denso:[.42,'.:-=+*:.'],medio:[.05,'.+.'],trazo:[0,'']};
+function caracteres(r,pincel,campo){
+  const modo=R.dataset.ascii,{cols,filas,cob}=r,den=i=>cob[i]>.5;let k=0,h='';
+  const [p,set]=CAMPO[modo];
+  for(let y=0;y<filas;y++){for(let x=0;x<cols;x++){const i=y*cols+x;let ch='';
+    if(den(i)){const borde=x==0||y==0||x==cols-1||y==filas-1||!den(i-1)||!den(i+1)||!den(i-cols)||!den(i+cols);if(modo!=='trazo'||borde)ch=pincel[k++%pincel.length]}
+    else if(cob[i]>.15&&modo!=='trazo')ch=modo==='denso'?'<b>:</b>':'<b>.</b>';
+    if(!ch){const hs=((x*73856093)^(y*19349663))>>>0;ch=(hs%1000)/1000<p*campo?'<i>'+set[hs%set.length]+'</i>':' '}
+    h+=ch}h+='\n'}
+  return h}
+/* rótulo del hero con su campo */
+function hero(){
+  const el=document.getElementById('rotulo');el.style.fontSize=el.style.lineHeight=movil()?'5px':'10px';
+  const [cw,lh]=celda(el),C=Math.floor(el.parentElement.clientWidth/cw);
+  const lineas=['SAMUEL','FAULÍN'];const w=Math.max(...lineas.map(t=>ancho(t,100)));
+  const r=raster(lineas,100*(C-6)*cw/w,cw,lh),F=r.filas+(movil()?4:6),ox=Math.floor((C-r.cols)/2),oy=Math.floor((F-r.filas)/2);
+  const cob=new Float32Array(C*F);for(let y=0;y<r.filas;y++)for(let x=0;x<r.cols;x++)if(x+ox<C)cob[(y+oy)*C+x+ox]=r.cob[y*r.cols+x];
+  el.innerHTML=caracteres({cols:C,filas:F,cob},PINCEL,1);el.style.width=C*cw+'px';
+  const cota=document.getElementById('cota'),cc=Math.floor(el.parentElement.clientWidth/6.6),t=` ${C} col × ${F} filas `,n=Math.max(0,cc-t.length-4);
+  cota.textContent='|<'+'-'.repeat(Math.floor(n/2))+t+'-'.repeat(Math.ceil(n/2))+'>|'}
+/* titulares */
+function titulares(){document.querySelectorAll('.titular').forEach(h=>{
+  const el=h.querySelector('.ascii'),[cw,lh]=celda(el),max=Math.floor(h.clientWidth/cw)-1,txt=h.querySelector('.sr').textContent.toUpperCase();
+  let fs=+(h.dataset.alto||110)*(movil()?.6:1);const lim=(max-2)*cw;
+  const lineas=[];txt.split(' ').forEach(p=>{const l=lineas.length?lineas[lineas.length-1]+' '+p:p;if(lineas.length&&ancho(l,fs)<=lim)lineas[lineas.length-1]=l;else lineas.push(p)});
+  const w=Math.max(...lineas.map(t=>ancho(t,fs)));if(w>lim)fs*=lim/w;
+  const pin=(h.dataset.pincel||'#')+'·';el.innerHTML=caracteres(raster(lineas,fs,cw,lh),pin,R.dataset.ascii==='denso'?.5:0)})}
+/* reglas: separadores, graduadas en modo industrial */
+function reglas(){const ind=R.dataset.ind==='si',m=R.dataset.ascii,c=m==='denso'?'=':m==='trazo'?'.':'-';
+  document.querySelectorAll('.regla').forEach(el=>{const [cw]=celda(el),cols=Math.floor(el.clientWidth/cw);
+    const ini=`+${c}${c} ${el.dataset.etq} `,fin=ind?` ${el.dataset.mod} +`:'+';let mid='';
+    for(let i=0;i<cols-ini.length-fin.length;i++)mid+=ind?((ini.length+i)%10==0?'|':(ini.length+i)%5==0?"'":c):c;
+    el.textContent=ini+mid+fin})}
+/* marcos de las cajas */
+function marco(el){let m=el.querySelector(':scope>.marco');if(!m){m=document.createElement('span');m.className='marco';m.setAttribute('aria-hidden','true');el.prepend(m)}
+  const [cw,lh]=celda(m),cols=Math.floor(el.clientWidth/cw),filas=Math.floor(el.clientHeight/lh);if(cols<4||filas<2)return;
+  const md=R.dataset.ascii,ind=R.dataset.ind==='si',h=md==='denso'?'=':md==='trazo'?'.':'-',v=md==='denso'?'#':md==='trazo'?':':'|',e=md==='denso'?'#':'+';
+  const borde=ind?'(+)'+h.repeat(cols-6)+'(+)':e+h.repeat(cols-2)+e,fila=v+' '.repeat(cols-2)+v;
+  m.textContent=[borde,...Array(filas-2).fill(fila),borde].join('\n');m.style.left=(el.clientWidth-cols*cw)/2+'px';m.style.top=(el.clientHeight-filas*lh)/2+'px'}
+const ro=new ResizeObserver(es=>es.forEach(e=>marco(e.target)));
+/* placa de datos (industrial) */
+function placa(){const el=document.getElementById('placa');el.textContent=[
+  'MODELO ........ SSF / PORTFOLIO','FUNCIÓN ....... BUSCA PRÁCTICAS','ORIGEN ........ UVA  >  FIB-UPC (SICUE)',
+  'MÓDULOS ....... 06 PROYECTOS','PIEZA 01 ...... RMIMON  · JAVA RMI','PIEZA 02 ...... PARALELA · 29× CUDA','ESTADO ........ ● DISPONIBLE'].join('\n')}
+function todo(){hero();titulares();reglas();document.querySelectorAll('.caja').forEach(marco)}
+/* controles de la mesa */
+function sincroniza(){document.querySelectorAll('[data-ctl]').forEach(g=>g.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(R.dataset[g.dataset.ctl]===b.dataset.v))))}
+document.querySelectorAll('[data-ctl] [data-v]').forEach(b=>b.addEventListener('click',()=>{R.dataset[b.closest('[data-ctl]').dataset.ctl]=b.dataset.v;sincroniza();todo()}));
+document.querySelectorAll('[data-trio-set]').forEach(b=>b.addEventListener('click',()=>{R.dataset.trio=b.dataset.trioSet;sincroniza();todo()}));
+/* animaciones de invertir (catálogo) */
+const enVista=b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+const pse=(p,kf,o)=>R.animate(kf,{...o,fill:'forwards',pseudoElement:`::view-transition-${p}(root)`});
+function vt(n,clase,anima){if(!document.startViewTransition)return fijar(n);if(clase)R.classList.add(clase);
+  const t=document.startViewTransition(()=>fijar(n));t.ready.then(anima).catch(()=>{});t.finished.finally(()=>clase&&R.classList.remove(clase))}
+function barrido(n,clase,banda,pasos,dur){const H=innerHeight,o={duration:dur,easing:`steps(${pasos})`};
+  vt(n,clase,()=>{pse('new',[{clipPath:`inset(0 0 ${H}px 0)`},{clipPath:'inset(0 0 0 0)'}],o);pse('old',[{clipPath:`inset(${banda}px 0 0 0)`},{clipPath:`inset(${H+banda}px 0 0 0)`}],o)})}
+const INV={
+  v1(n){const bs=[...document.querySelectorAll('[data-b]')],vis=bs.filter(enVista),P='perspective(1600px) ';
+    bs.filter(b=>!vis.includes(b)).forEach(b=>b.dataset.t=n);
+    vis.forEach((b,i)=>setTimeout(()=>{b.animate([{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],{duration:200,easing:'cubic-bezier(.6,0,1,1)'}).onfinish=()=>{
+      b.classList.add('canto');b.dataset.t=n;setTimeout(()=>b.classList.remove('canto'),70);
+      b.animate([{transform:P+'rotateY(-90deg)'},{transform:P+'rotateY(0)'}],{duration:260,easing:'cubic-bezier(0,0,.3,1.2)'})}},i*70));
+    setTimeout(()=>{fijar(n);bs.forEach(b=>delete b.dataset.t)},vis.length*70+560)},
+  v2(n){const c=document.createElement('div');c.className='cortina';const k=innerWidth<600?10:24;let max=0;
+    for(let i=0;i<k;i++){const d=document.createElement('div');d.style.background=n==='oscuro'?'#000':'#fff';const dl=Math.random()*260;max=Math.max(max,dl);
+      d.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:420,delay:dl,easing:'steps(12)',fill:'forwards'});c.append(d)}
+    document.body.append(c);setTimeout(()=>{c.classList.add('llena');fijar(n);c.animate([{opacity:1},{opacity:0}],{duration:160,easing:'steps(3)',fill:'forwards'}).onfinish=()=>c.remove()},max+440)},
+  v3(n){const f=Math.ceil(innerHeight/28);barrido(n,'vt-sel',28,f,f*45)},
+  v4(n,o){const r=o.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    vt(n,null,()=>pse('new',[{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${rad}px at ${x}px ${y}px)`}],{duration:900,easing:'steps(14)'}))},
+  v5(n){const o=document.createElement('div');o.className='ese';o.setAttribute('aria-hidden','true');const s=document.createElement('span');s.className='ascii';o.append(s);document.body.append(o);
+    const [cw,lh]=celda(s);s.innerHTML=caracteres(raster(['S'],Math.min(innerHeight*.75,innerWidth*1.1),cw,lh),PINCEL,0);
+    o.animate([{opacity:0},{opacity:1}],{duration:160,easing:'steps(4)',fill:'forwards'});
+    s.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:1100,delay:160,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+    setTimeout(()=>fijar(n),710);setTimeout(()=>o.animate([{opacity:1},{opacity:0}],{duration:200,easing:'steps(4)',fill:'forwards'}).onfinish=()=>o.remove(),1420)},
+  v6(n){barrido(n,'vt-foto',Math.round(innerHeight*.14),24,900)}};
+const NOMBRE={v1:'V1 moneda',v2:'V2 ecualizador',v3:'V3 selección',v4:'V4 cascada',v5:'V5 la S',v6:'V6 fotocopiadora'};
+let anim='v4',ocupado=false;
+function invertir(origen){if(ocupado)return;const n=R.dataset.t==='claro'?'oscuro':'claro';if(quieto)return fijar(n);
+  ocupado=true;setTimeout(()=>ocupado=false,1700);INV[anim](n,origen)}
+function marcaAnim(){document.getElementById('anim-act').textContent=NOMBRE[anim];document.querySelectorAll('[data-anim]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.anim===anim)))}
+inv.addEventListener('click',()=>invertir(inv));
+document.querySelectorAll('[data-anim]').forEach(b=>b.addEventListener('click',()=>{anim=b.dataset.anim;marcaAnim();invertir(b)}));
+/* arranque */
+const q=new URLSearchParams(location.search);['trio','ascii','ind','proy'].forEach(k=>{if(q.get(k))R.dataset[k]=q.get(k)});if(q.get('t'))fijar(q.get('t'));
+sincroniza();marcaAnim();placa();
+Promise.all(['900 40px Unbounded','900 40px Doto','40px "Tilt Warp"','16px "JetBrains Mono"','16px "Azeret Mono"','16px "Spline Sans Mono"'].map(f=>document.fonts.load(f))).then(()=>{todo();document.querySelectorAll('.caja').forEach(c=>ro.observe(c))});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(todo,150)});
+})();
+</script>
+</body>
+</html>

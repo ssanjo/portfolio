@@ -58,6 +58,17 @@ Salen de sus propios proyectos. Se eligen 2-4 en la fase de layouts.
 6. **Objeto serializado** (RMImon): un objeto viaja por la página como un mensaje RMI y se abre en cada sección para enseñar un proyecto.
 7. **Doble lectura** (de ULTRASWAN): cada imagen o bloque tiene dos lecturas. Al girarlo, pasar el ratón o hacer scroll, la misma forma revela otra cosa: la idea del proyecto se convierte en el detalle técnico, o el portfolio en el CV.
 
+## Esencial
+Lo que tiene que estar sí o sí, también en los prototipos.
+- **Toda la página dibujada con caracteres ASCII**, ya en los prototipos:
+  - rótulos y titulares pintados con caracteres;
+  - bordes, separadores, botones y tarjetas con caracteres (`+--+`, `|`, `─`, `┌┐`, `[ ]`);
+  - imágenes y diagramas de los proyectos en ASCII;
+  - fondos y texturas como campos de caracteres.
+
+  El texto que hay que leer puede ir en mono normal. El texto real sigue en el HTML y el ASCII decorativo va con `aria-hidden`.
+- **La página se puede invertir** (claro ↔ negativo) con una animación.
+
 ## Restricciones
 - **Animación vistosa**: el movimiento forma parte de la identidad. Respetar `prefers-reduced-motion` con una versión estática completa.
 - Idioma: solo castellano.

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección A · Rótulo de caracteres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Geist+Mono:wght@400;600&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #ffffff; --tinta: #000000; --gris: #767676; --superficie: #f2f2f2;
+    --acento: #ff4fa3; /* rosa plano: solo como fondo, siempre con texto negro */
+    --display: "Gasoek One", sans-serif;
+    --texto: "Host Grotesk", sans-serif;
+    --mono: "Geist Mono", monospace;
+    color-scheme: light;
+  }
+  [data-tema="oscuro"] { --papel: #000000; --tinta: #ffffff; --gris: #898989; --superficie: #0d0d0d; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema]) { --papel:#000; --tinta:#fff; --gris:#898989; --superficie:#0d0d0d; } }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--papel); color: var(--tinta); font: 400 17px/1.5 var(--texto); }
+  a { color: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .envoltorio { padding: 0 24px; max-width: 1440px; margin: 0 auto; }
+  .etiqueta { font: 600 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  section.hoja { border-top: 1px solid var(--tinta); padding: 40px 0 56px; }
+  .hoja > header { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  .hoja h2 { font: 400 clamp(32px, 5vw, 56px)/1 var(--display); }
+
+  /* ficha */
+  .ficha { padding: 32px 0 48px; display: grid; gap: 12px; }
+  .ficha h1 { font: 400 clamp(44px, 9vw, 120px)/.9 var(--display); letter-spacing: -.01em; }
+  .ficha p { max-width: 62ch; font-size: 20px; }
+
+  /* paleta */
+  .paleta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-left: 1px solid var(--tinta); }
+  .muestra { border-right: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); border-top: 1px solid var(--tinta); }
+  .muestra .color { height: 120px; border-bottom: 1px solid var(--tinta); }
+  .muestra div:last-child { padding: 10px 12px; font: 400 13px/1.4 var(--mono); }
+  .muestra b { display: block; font-weight: 600; }
+
+  /* tipografía */
+  .tipos { display: grid; gap: 28px; }
+  .tipos .fila { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; border-bottom: 1px dashed var(--gris); padding-bottom: 20px; }
+  .t-rotulo { font: 400 clamp(56px, 10vw, 140px)/.85 var(--display); }
+  .t-h2 { font: 400 clamp(36px, 5vw, 64px)/1 var(--display); }
+  .t-sub { font: 500 24px/1.25 var(--texto); }
+  .t-par { font: 400 17px/1.55 var(--texto); max-width: 60ch; }
+  .t-mono { font: 400 13px/1.4 var(--mono); }
+
+  /* hero */
+  .hero { min-height: 80vh; display: flex; flex-direction: column; border: 1px solid var(--tinta); position: relative; }
+  .barra { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; font: 400 13px/1 var(--mono); gap: 12px; flex-wrap: wrap; }
+  .barra nav { display: flex; gap: 20px; }
+  .barra nav a { text-decoration: none; }
+  .barra nav a:hover, .barra nav a:focus-visible { text-decoration: underline; }
+  button.invertir { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; background: var(--tinta); color: var(--papel); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+  button.invertir:focus-visible, a:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+  pre.ascii { font: 400 9px/9px var(--mono); padding: 4vh 20px; margin: auto 0; overflow: hidden; white-space: pre; user-select: none; cursor: crosshair; }
+  pre.ascii .caliente { background: var(--acento); color: #000; }
+  .hero-pie { margin-top: auto; display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 24px; padding: 24px 20px 20px; border-top: 1px solid var(--tinta); align-items: end; }
+  .hero-pie .nombre { font: 500 28px/1.1 var(--texto); }
+  .hero-pie p { font-size: 18px; max-width: 46ch; }
+  .contacto { display: flex; flex-direction: column; gap: 6px; font: 400 14px/1.3 var(--mono); text-align: right; }
+  .contacto a { text-decoration: none; }
+  .contacto a span { display: inline-block; transition: transform .2s; }
+  .contacto a:hover span, .contacto a:focus-visible span { transform: translateX(4px); }
+
+  /* proyectos */
+  .lista { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lista li { background: var(--superficie); border-radius: 14px; }
+  .lista a { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 18px 24px; text-decoration: none; border-radius: 14px; transition: background .15s; }
+  .lista a:hover, .lista a:focus-visible { background: var(--acento); color: #000; outline: none; }
+  .lista a:hover .pastilla, .lista a:focus-visible .pastilla { border-color: #000; }
+  .lista .num { font: 400 13px/1 var(--mono); }
+  .lista h3 { font-family: var(--display); font-weight: 400; line-height: .95; }
+  .pastilla { border: 1px solid currentColor; border-radius: 999px; padding: 8px 14px; font: 400 13px/1 var(--mono); white-space: nowrap; }
+  .p1 h3 { font-size: clamp(48px, 9vw, 128px); }
+  .p2 h3 { font-size: clamp(36px, 6vw, 80px); }
+  .p3 h3 { font-size: clamp(28px, 4vw, 52px); }
+  .p4 h3, .p5 h3, .p6 h3 { font-size: clamp(22px, 2.6vw, 32px); }
+  .p1 .detalle { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  .p1 .detalle p { max-width: 58ch; }
+  .p1 pre { font: 400 8px/8px var(--mono); overflow: hidden; max-width: 100%; }
+  .p4 a, .p5 a, .p6 a { padding-block: 12px; }
+
+  /* movimiento */
+  .mov { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mov ol { padding-left: 1.2em; display: grid; gap: 12px; }
+  .demo-barrido { position: relative; height: 220px; border: 1px solid var(--tinta); overflow: hidden; display: grid; place-items: center; font: 400 72px/1 var(--display); }
+  .demo-barrido::after { content: ""; position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; transform-origin: top; animation: barrido 4s steps(24) infinite; }
+  @keyframes barrido { 0%, 15% { transform: scaleY(0); } 50%, 65% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .velo { position: fixed; inset: 0; background: #fff; mix-blend-mode: difference; transform-origin: top; pointer-events: none; z-index: 10; }
+
+  @media (max-width: 720px) {
+    .envoltorio { padding: 0 16px; }
+    .tipos .fila { grid-template-columns: 1fr; gap: 6px; }
+    .hero { min-height: auto; }
+    .hero-pie { grid-template-columns: 1fr; }
+    .contacto { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 14px; }
+    .lista a { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 16px; }
+    .lista .num { grid-column: 1 / -1; }
+    .p1 .detalle { grid-column: 1 / -1; grid-template-columns: 1fr; }
+    .p1 pre { font-size: 6px; line-height: 6px; }
+    .demo-barrido { font-size: 44px; height: 160px; }
+    pre.ascii { font-size: 5px; line-height: 5px; padding: 16px 12px; }
+    .pastilla { font-size: 11px; padding: 6px 10px; }
+    .mov { grid-template-columns: 1fr; }
+    .barra nav { gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-barrido::after { animation: none; transform: scaleY(.5); }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+  <header class="ficha">
+    <span class="etiqueta">Dirección A · ronda 1</span>
+    <h1>Rótulo de caracteres</h1>
+    <p>Un rótulo negro, pesado y curvo de borde a borde, como el de uncut.wtf, pero pintado con caracteres ASCII: de lejos es una palabra, de cerca es código.</p>
+  </header>
+
+  <section class="hoja" aria-labelledby="h-paleta">
+    <header><h2 id="h-paleta">Paleta</h2><span class="etiqueta">El tema oscuro es el negativo exacto</span></header>
+    <div class="paleta">
+      <div class="muestra"><div class="color" style="background:#ffffff"></div><div><b>#FFFFFF</b>Papel. Fondo del tema claro; texto del oscuro.</div></div>
+      <div class="muestra"><div class="color" style="background:#000000"></div><div><b>#000000</b>Tinta. Rótulo, texto y caracteres.</div></div>
+      <div class="muestra"><div class="color" style="background:#f2f2f2"></div><div><b>#F2F2F2 / #0D0D0D</b>Superficie de las filas de proyectos.</div></div>
+      <div class="muestra"><div class="color" style="background:#767676"></div><div><b>#767676 / #898989</b>Texto secundario. 4,5:1 en claro, 6:1 en oscuro.</div></div>
+      <div class="muestra"><div class="color" style="background:#ff4fa3"></div><div><b>#FF4FA3</b>Color oculto. Solo aparece bajo el cursor, siempre con texto negro (6,9:1).</div></div>
+    </div>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-tipos">
+    <header><h2 id="h-tipos">Tipografía</h2><span class="etiqueta">Escala 1,333 · base 17 px</span></header>
+    <div class="tipos">
+      <div class="fila"><span class="etiqueta">Rótulo · Gasoek One · 140 px</span><span class="t-rotulo">samuel</span></div>
+      <div class="fila"><span class="etiqueta">Titular · Gasoek One · 64 px</span><span class="t-h2">Proyectos</span></div>
+      <div class="fila"><span class="etiqueta">Subtítulo · Host Grotesk 500 · 24 px</span><span class="t-sub">Simulación de apagones en cascada sobre un millón de estaciones</span></div>
+      <div class="fila"><span class="etiqueta">Párrafo · Host Grotesk 400 · 17 px</span><p class="t-par">Reto CTF de dos niveles con Java RMI para una asociación universitaria. El fallo está en que el servidor se fía de los objetos serializados que le manda el cliente.</p></div>
+      <div class="fila"><span class="etiqueta">Rótulos y ASCII · Geist Mono · 13 / 9 px</span><span class="t-mono">JAVA 21 · GRADLE · DOCKER &nbsp; .:-=+*%#@</span></div>
+    </div>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-hero">
+    <header><h2 id="h-hero">Hero</h2><span class="etiqueta">Pasa el cursor por el rótulo · pulsa Invertir</span></header>
+    <div class="hero">
+      <div class="barra">
+        <span>SSJF / portfolio 2026</span>
+        <nav aria-label="Secciones"><a href="#h-proy">proyectos</a><a href="#h-proy">formación</a><a href="#h-proy">contacto</a></nav>
+        <button class="invertir" type="button" aria-pressed="false">Invertir</button>
+      </div>
+      <h2 class="sr">Samuel San José Faulín</h2>
+      <pre class="ascii" id="rotulo" aria-hidden="true"></pre>
+      <div class="hero-pie">
+        <span class="nombre">Samuel San José Faulín</span>
+        <p>Estudiante de último curso de Ingeniería Informática (UVa), de intercambio SICUE en la FIB-UPC. Busco prácticas.</p>
+        <div class="contacto">
+          <a href="#">Escríbeme <span>--&gt;</span></a>
+          <a href="#">GitHub <span>--&gt;</span></a>
+          <a href="#">CV en PDF <span>--&gt;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-proy">
+    <header><h2 id="h-proy">Proyectos</h2><span class="etiqueta">El tamaño sigue la importancia</span></header>
+    <ol class="lista">
+      <li class="p1"><a href="#">
+        <span class="num">01</span><h3>RMImon</h3><span class="pastilla">Java 21 · Docker</span>
+        <span class="detalle">
+          <p>Reto CTF de dos niveles con Java RMI para una asociación universitaria. El servidor se fía de los objetos serializados del cliente; ahí está la bandera. Autenticación reto-respuesta y cliente ofuscado.</p>
+          <pre id="bandera" aria-hidden="true"></pre>
+        </span>
+      </a></li>
+      <li class="p2"><a href="#"><span class="num">02</span><h3>Computación paralela</h3><span class="pastilla">29× CUDA</span></a></li>
+      <li class="p3"><a href="#"><span class="num">03</span><h3>Movilidad urbana</h3><span class="pastilla">D3.js</span></a></li>
+      <li class="p4"><a href="#"><span class="num">04</span><h3>Drafty</h3><span class="pastilla">Java EE</span></a></li>
+      <li class="p5"><a href="#"><span class="num">05</span><h3>EcoRideSharing</h3><span class="pastilla">JUnit</span></a></li>
+      <li class="p6"><a href="#"><span class="num">06</span><h3>UVash</h3><span class="pastilla">C</span></a></li>
+    </ol>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-mov">
+    <header><h2 id="h-mov">Movimiento</h2><span class="etiqueta">Con prefers-reduced-motion todo queda quieto</span></header>
+    <div class="mov">
+      <ol>
+        <li><b>Grano vivo.</b> Los bordes del rótulo cambian de carácter unas 8 veces por segundo, como el ruido de una fotocopia. El interior se queda quieto para que la palabra se lea.</li>
+        <li><b>Pincel bajo el cursor.</b> Donde pasa el ratón, los caracteres se revuelven y uno de cada pocos se tiñe de rosa. Es el único sitio donde aparece color sin buscarlo.</li>
+        <li><b>Invertir es fotocopiar.</b> Al cambiar de tema, una franja en modo diferencia baja por la pantalla a saltos (24 pasos) y deja la página en negativo, como el cristal de una fotocopiadora.</li>
+        <li><b>Filas que se encienden.</b> Al pasar por un proyecto la fila entera se vuelve rosa con texto negro.</li>
+      </ol>
+      <div class="demo-barrido" aria-hidden="true">invertir</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const raiz = document.documentElement;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const oscuro = matchMedia('(prefers-color-scheme: dark)').matches;
+  raiz.dataset.tema = oscuro ? 'oscuro' : 'claro';
+  const boton = document.querySelector('.invertir');
+  const fijarTema = t => { raiz.dataset.tema = t; boton.setAttribute('aria-pressed', t === 'oscuro'); };
+  boton.addEventListener('click', () => {
+    const siguiente = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+    if (quieto) return fijarTema(siguiente);
+    const velo = document.createElement('div'); velo.className = 'velo'; document.body.append(velo);
+    velo.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, easing: 'steps(24)', fill: 'forwards' })
+      .onfinish = () => { fijarTema(siguiente); velo.remove(); };
+  });
+
+  // Rasteriza un texto en una rejilla de cobertura (0..1) del tamaño de la rejilla de caracteres
+  function rasterizar(texto, fuente, cols, aspecto) {
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    x.font = `200px ${fuente}`;
+    const m = x.measureText(texto);
+    const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    const filas = Math.max(1, Math.round(h * cols / w * aspecto)), S = 4;
+    c.width = cols * S; c.height = filas * S;
+    x.setTransform(c.width / w, 0, 0, c.height / h, 0, 0);
+    x.font = `200px ${fuente}`;
+    x.fillText(texto, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
+    const d = x.getImageData(0, 0, c.width, c.height).data, cob = new Float32Array(cols * filas);
+    for (let f = 0; f < filas; f++) for (let k = 0; k < cols; k++) {
+      let s = 0;
+      for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) s += d[((f * S + j) * c.width + k * S + i) * 4 + 3];
+      cob[f * cols + k] = s / (255 * S * S);
+    }
+    return { cob, cols, filas };
+  }
+  const medir = pre => {
+    const s = document.createElement('span'); s.textContent = 'M'.repeat(100); pre.append(s);
+    const cw = s.getBoundingClientRect().width / 100; s.remove();
+    return { cw, ch: parseFloat(getComputedStyle(pre).lineHeight) };
+  };
+  const RAMPA = ' .:-=+*%#@', RUIDO = '@#%&$*+=?!';
+
+  function montar(pre, texto, opciones = {}) {
+    let rej, raton = null;
+    const dibujar = (vivo) => {
+      const { cob, cols, filas } = rej; let out = '';
+      for (let f = 0; f < filas; f++) {
+        for (let k = 0; k < cols; k++) {
+          let v = cob[f * cols + k];
+          if (vivo && v > .02 && v < .98) v += (Math.random() - .5) * .5;
+          let ch = RAMPA[Math.max(0, Math.min(9, Math.round(v * 9)))];
+          if (raton) {
+            const dx = (k - raton.k), dy = (f - raton.f) * 1.7, dist = dx * dx + dy * dy;
+            if (dist < raton.r * raton.r && v > .1) {
+              ch = RUIDO[(Math.random() * RUIDO.length) | 0];
+              if (Math.random() < .12) { out += `<span class="caliente">${ch}</span>`; continue; }
+            }
+          }
+          out += ch === '&' ? '&amp;' : ch;
+        }
+        out += '\n';
+      }
+      pre.innerHTML = out;
+    };
+    const preparar = () => {
+      const { cw, ch } = medir(pre);
+      const ancho = pre.clientWidth - parseFloat(getComputedStyle(pre).paddingLeft) * 2;
+      const cols = Math.floor((opciones.ancho || ancho) / cw);
+      const lineas = (typeof texto === 'function' ? texto() : texto).split('/');
+      const partes = lineas.map(l => rasterizar(l, '"Gasoek One"', cols, cw / ch));
+      const filas = partes.reduce((a, p) => a + p.filas + 1, -1), cob = new Float32Array(cols * filas);
+      let o = 0; for (const p of partes) { cob.set(p.cob, o * cols); o += p.filas + 1; }
+      rej = { cob, cols, filas };
+      dibujar(false);
+      return { cw, ch };
+    };
+    let medidas = preparar();
+    addEventListener('resize', () => { medidas = preparar(); });
+    if (quieto) return;
+    pre.addEventListener('pointermove', e => {
+      const r = pre.getBoundingClientRect(), pl = parseFloat(getComputedStyle(pre).paddingLeft);
+      raton = { k: (e.clientX - r.left - pl) / medidas.cw, f: (e.clientY - r.top) / medidas.ch, r: Math.max(6, rej.cols / 22) };
+    });
+    pre.addEventListener('pointerleave', () => { raton = null; });
+    setInterval(() => dibujar(true), 125);
+  }
+
+  document.fonts.load('200px "Gasoek One"').then(() => {
+    montar(document.getElementById('rotulo'), () => innerWidth < 720 ? 'sam/uel' : 'samuel');
+    montar(document.getElementById('bandera'), 'flag', { ancho: Math.min(300, innerWidth - 80) });
+  });
+})();
+</script>
+</body>
+</html>

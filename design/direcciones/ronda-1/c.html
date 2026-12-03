@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección C · Cascada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #ffffff; --tinta: #000000; --gris: #767676; --estacion: #b3b3b3;
+    --acento: #ff3b1f; /* chispa del fallo: en caracteres decorativos o de fondo con texto negro */
+    --mono: "Martian Mono", monospace;
+  }
+  [data-tema="oscuro"] { --papel: #000000; --tinta: #ffffff; --gris: #898989; --estacion: #4c4c4c; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema]) { --papel:#000; --tinta:#fff; --gris:#898989; --estacion:#4c4c4c; } }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--papel); color: var(--tinta); font: 400 15px/1.6 var(--mono); font-stretch: 87.5%; }
+  a { color: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .gris { color: var(--gris); }
+  .envoltorio { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  .regla { color: var(--gris); white-space: nowrap; overflow: hidden; user-select: none; }
+  section.hoja { padding: 56px 0; }
+  .hoja h2 { font: 800 clamp(28px, 4vw, 48px)/1 var(--mono); font-stretch: 112.5%; text-transform: uppercase; margin: 12px 0 32px; }
+  .hoja h2::before { content: "## "; color: var(--gris); font-weight: 300; }
+
+  .ficha { padding: 40px 0 24px; }
+  .ficha h1 { font: 800 clamp(44px, 9vw, 132px)/.9 var(--mono); font-stretch: 112.5%; text-transform: uppercase; letter-spacing: -.04em; }
+  .ficha p { max-width: 64ch; margin-top: 20px; font-size: 17px; }
+
+  /* paleta como tabla de caracteres */
+  .paleta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid var(--tinta); }
+  .muestra { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--tinta); align-items: center; font-size: 13px; }
+  .muestra i { display: block; height: 64px; border: 1px solid var(--tinta); font-style: normal; font-size: 20px; line-height: 62px; text-align: center; }
+
+  /* tipografía: una sola familia, estirada */
+  .escala { display: grid; gap: 22px; }
+  .escala div { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: baseline; padding-bottom: 18px; border-bottom: 1px dashed var(--gris); }
+  .escala small { font-size: 12px; color: var(--gris); }
+  .e1 { font: 800 clamp(44px, 8vw, 112px)/.9 var(--mono); font-stretch: 112.5%; letter-spacing: -.04em; text-transform: uppercase; }
+  .e2 { font: 700 clamp(28px, 3.6vw, 44px)/1.05 var(--mono); font-stretch: 100%; }
+  .e3 { font: 500 20px/1.3 var(--mono); font-stretch: 87.5%; }
+  .e4 { font: 400 15px/1.6 var(--mono); font-stretch: 87.5%; max-width: 64ch; }
+  .e5 { font: 300 12px/1.4 var(--mono); font-stretch: 75%; letter-spacing: .04em; text-transform: uppercase; }
+
+  /* hero: la red */
+  .hero { position: relative; min-height: 100vh; border: 1px solid var(--tinta); overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+  pre.red { position: absolute; inset: 0; font: 400 14px/16px var(--mono); font-stretch: 87.5%; color: var(--estacion); user-select: none; overflow: hidden; }
+  pre.red i { font-style: normal; color: var(--acento); font-weight: 800; }
+  pre.red b { color: var(--tinta); font-weight: 400; }
+  .caja { background: var(--papel); position: relative; }
+  .hero-barra { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 16px; align-items: start; font-size: 13px; }
+  .hero-barra nav { display: flex; gap: 0; }
+  .hero-barra nav a { padding: 2px 8px; text-decoration: none; background: var(--papel); }
+  .hero-barra nav a:hover, .hero-barra nav a:focus-visible { background: var(--acento); color: #000; outline: none; }
+  .invertir { font: 700 13px/1 var(--mono); background: var(--tinta); color: var(--papel); border: 0; padding: 10px 14px; cursor: pointer; }
+  .invertir:focus-visible, a:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+  .nombre { align-self: center; padding: 0 16px; position: relative; }
+  .nombre h2 { font: 800 clamp(40px, 9.4vw, 150px)/.92 var(--mono); font-stretch: 112.5%; letter-spacing: -.05em; text-transform: uppercase; }
+  .nombre h2::before { content: none; }
+  .hoja .nombre h2 { margin: 0; }
+  .nombre h2 span { background: var(--papel); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-right: .06em; }
+  .hero-pie { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 16px; align-items: end; }
+  .hero-pie p { background: var(--papel); max-width: 56ch; padding: 8px 10px 8px 0; font-size: 15px; }
+  .hero-pie p b { font-weight: 700; }
+  .enlaces { display: grid; gap: 4px; background: var(--papel); padding: 8px 0 8px 10px; font-size: 14px; }
+  .enlaces a { text-decoration: none; }
+  .enlaces a::before { content: "[ ] "; color: var(--gris); }
+  .enlaces a:hover::before, .enlaces a:focus-visible::before { content: "[x] "; color: var(--tinta); }
+
+  /* zona de proyecto */
+  .zona { border: 1px solid var(--tinta); }
+  .zona-cab { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--tinta); font-size: 13px; transition: background .1s; }
+  .zona:hover .zona-cab, .zona:focus-within .zona-cab { background: var(--acento); color: #000; }
+  .zona-cuerpo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; padding: 24px 14px 28px; }
+  .zona h3 { font: 800 clamp(30px, 4.4vw, 64px)/.95 var(--mono); font-stretch: 112.5%; letter-spacing: -.04em; text-transform: uppercase; margin-bottom: 16px; }
+  .zona p { max-width: 52ch; }
+  .barras { font-size: 14px; line-height: 1.9; white-space: pre; overflow: hidden; }
+  .barras .eje { color: var(--gris); }
+  .zona .ir { display: inline-block; margin-top: 18px; font-weight: 700; }
+  .resto { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; font-size: 14px; }
+  .resto div { border-bottom: 1px solid var(--tinta); padding: 10px 0; display: flex; justify-content: space-between; gap: 12px; }
+
+  .mov { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mov ol { padding-left: 1.4em; display: grid; gap: 14px; }
+  pre.demo { font: 400 14px/16px var(--mono); border: 1px solid var(--tinta); padding: 12px; overflow: hidden; color: var(--estacion); }
+  pre.demo span { animation: apagon 2.4s steps(1) infinite; animation-delay: calc(var(--d) * 90ms); }
+  @keyframes apagon { 0% { color: var(--estacion); } 10% { color: var(--acento); } 20%, 70% { color: transparent; } 80% { color: var(--estacion); } }
+  .velo { position: fixed; inset: 0; background: #fff; mix-blend-mode: difference; pointer-events: none; z-index: 10; }
+
+  @media (max-width: 720px) {
+    .envoltorio { padding: 0 12px; }
+    body { font-size: 14px; }
+    .escala div { grid-template-columns: 1fr; gap: 4px; }
+    .hero { min-height: 92vh; }
+    .hero-barra { flex-wrap: wrap; padding: 12px; }
+    .nombre { padding: 0 12px; }
+    .nombre h2 { font-size: 44px; line-height: 1; }
+    .hero-pie { grid-template-columns: 1fr; padding: 12px; }
+    .enlaces { padding-left: 0; }
+    pre.red { font-size: 11px; line-height: 13px; }
+    .zona-cuerpo { grid-template-columns: 1fr; }
+    .barras { font-size: 11px; }
+    .resto { grid-template-columns: 1fr; }
+    .mov { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    pre.demo span { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+  <header class="ficha">
+    <div class="regla" aria-hidden="true">+ · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + · + ·</div>
+    <p class="e5 gris" style="margin-top:16px">Dirección C · ronda 1 · la arriesgada</p>
+    <h1>Cascada</h1>
+    <p>Toda la página es una red de estaciones hechas de caracteres. Cada pocos segundos una cae y arrastra a sus vecinas, como en su simulación de apagones; el nombre y los proyectos son lo único que nunca se apaga.</p>
+  </header>
+
+  <section class="hoja" aria-labelledby="h-paleta">
+    <h2 id="h-paleta">Paleta</h2>
+    <div class="paleta">
+      <div class="muestra"><i style="background:#fff;color:#000">@</i><span><b>#FFFFFF</b><br>Papel. Fondo y caja bajo el texto.</span></div>
+      <div class="muestra"><i style="background:#000;color:#fff">@</i><span><b>#000000</b><br>Tinta. Nombre, texto, estaciones vivas.</span></div>
+      <div class="muestra"><i style="background:#b3b3b3;color:#000">+</i><span><b>#B3B3B3 / #4C4C4C</b><br>Estaciones de fondo. Solo decoración.</span></div>
+      <div class="muestra"><i style="background:#767676;color:#fff">·</i><span><b>#767676 / #898989</b><br>Texto secundario y reglas.</span></div>
+      <div class="muestra"><i style="background:#ff3b1f;color:#000">#</i><span><b>#FF3B1F</b><br>La chispa del fallo. Aparece solo en el frente de la cascada y al pasar por una zona.</span></div>
+    </div>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-tipos">
+    <h2 id="h-tipos">Tipografía</h2>
+    <div class="escala">
+      <div><small>Martian Mono 800 · ancho 112,5 · 112 px</small><span class="e1">Faulín</span></div>
+      <div><small>Martian Mono 700 · ancho 100 · 44 px</small><span class="e2">Computación paralela</span></div>
+      <div><small>Martian Mono 500 · ancho 87,5 · 20 px</small><span class="e3">Un millón de estaciones, OpenMP, MPI y CUDA</span></div>
+      <div><small>Martian Mono 400 · ancho 87,5 · 15 px</small><p class="e4">Dashboard en D3.js de movilidad municipal en España (2020-2021) con cuatro vistas enlazadas: mapa, diagrama de cuerdas, serie temporal y comparación.</p></div>
+      <div><small>Martian Mono 300 · ancho 75 · 12 px</small><span class="e5">Java 21 · Gradle · Docker · C · Python</span></div>
+    </div>
+    <p class="gris" style="margin-top:20px">Una sola familia variable: la jerarquía sale del peso y del ancho, no de mezclar fuentes. El rótulo pesado es la misma mono estirada al máximo.</p>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-hero">
+    <h2 id="h-hero">Hero</h2>
+    <div class="hero" id="hero">
+      <pre class="red" id="red" aria-hidden="true"></pre>
+      <div class="hero-barra">
+        <nav aria-label="Secciones"><a href="#h-proy">proyectos</a><a href="#h-proy">formación</a><a href="#h-proy">contacto</a></nav>
+        <button class="invertir" type="button" aria-pressed="false">invertir red</button>
+      </div>
+      <div class="nombre"><h2><span>Samuel</span><br><span>San José</span><br><span>Faulín</span></h2></div>
+      <div class="hero-pie">
+        <p><b>Último curso de Ingeniería Informática (UVa)</b>, de intercambio SICUE en la FIB-UPC. Busco prácticas. <span class="gris">Estaciones activas: <span id="vivas">—</span></span></p>
+        <div class="enlaces"><a href="#">escribirme</a><a href="#">github</a><a href="#">cv.pdf</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-proy">
+    <h2 id="h-proy">Proyecto</h2>
+    <article class="zona">
+      <div class="zona-cab"><span>zona 02 / 06</span><span>OpenMP · MPI · CUDA</span></div>
+      <div class="zona-cuerpo">
+        <div>
+          <h3>Computación paralela</h3>
+          <p>Simulación de apagones en cascada sobre una red de un millón de estaciones. La misma simulación, paralelizada tres veces y medida contra la versión secuencial.</p>
+          <a class="ir" href="#">abrir el repositorio --&gt;</a>
+        </div>
+        <div class="barras" role="img" aria-label="Speedup frente a la versión secuencial: OpenMP 4,1 veces, MPI 3,7 veces, CUDA 29 veces.">
+<span class="eje">speedup frente a secuencial</span>
+<span class="eje">1×   ·    ·    ·    ·    ·  29×</span>
+OpenMP ████▏          4,1×
+MPI    ███▋           3,7×
+CUDA   █████████████████████████████ 29×</div>
+      </div>
+    </article>
+    <div class="resto">
+      <div><span>01 RMImon</span><span class="gris">Java RMI</span></div>
+      <div><span>03 Movilidad urbana</span><span class="gris">D3.js</span></div>
+      <div><span>04 Drafty</span><span class="gris">Java EE</span></div>
+      <div><span>05 EcoRideSharing</span><span class="gris">JUnit</span></div>
+      <div><span>06 UVash</span><span class="gris">C</span></div>
+    </div>
+  </section>
+
+  <section class="hoja" aria-labelledby="h-mov">
+    <h2 id="h-mov">Movimiento</h2>
+    <div class="mov">
+      <ol>
+        <li><b>La red cae sola.</b> Cada 3-4 s una estación del fondo falla: se pone roja un instante, se apaga y contagia a sus vecinas con un 55 % de probabilidad. Las zonas apagadas se recuperan solas al cabo de unos segundos.</li>
+        <li><b>El cursor provoca el fallo.</b> Al pulsar sobre la red empieza una cascada desde ese punto. Es el único sitio donde aparece rojo sin buscarlo.</li>
+        <li><b>Las zonas se encienden.</b> En la web completa, al llegar a cada proyecto con el scroll se ilumina su trozo de red y la cabecera de la zona se tiñe de rojo al pasar el cursor.</li>
+        <li><b>Invertir es un apagón.</b> El cambio de tema se propaga en círculo desde el botón, a saltos, como una cascada que lo pone todo en negativo.</li>
+      </ol>
+      <pre class="demo" aria-hidden="true" id="demo"></pre>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const raiz = document.documentElement, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  raiz.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+  const inv = document.querySelector('.invertir');
+  inv.addEventListener('click', () => {
+    const sig = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+    const fijar = () => { raiz.dataset.tema = sig; inv.setAttribute('aria-pressed', sig === 'oscuro'); };
+    if (quieto) return fijar();
+    const r = inv.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const v = document.createElement('div'); v.className = 'velo'; document.body.append(v);
+    v.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)` }],
+      { duration: 900, easing: 'steps(14)', fill: 'forwards' }).onfinish = () => { fijar(); v.remove(); };
+  });
+
+  // Demo del movimiento: una fila de estaciones que se apaga en ola
+  const demo = document.getElementById('demo');
+  let d = '';
+  for (let f = 0; f < 8; f++) { for (let k = 0; k < 28; k++) d += `<span style="--d:${Math.abs(k - 6) + Math.abs(f - 3)}">${(k + f) % 2 ? '·' : '+'}</span>`; d += '\n'; }
+  demo.innerHTML = d;
+
+  // La red del hero: 0 viva, 1 cayendo (roja), 2..n apagada (cuenta atrás)
+  const pre = document.getElementById('red'), hero = document.getElementById('hero'), vivas = document.getElementById('vivas');
+  let cols, filas, est, tipo, cw, ch;
+  const preparar = () => {
+    const s = document.createElement('span'); s.textContent = '+'.repeat(50); pre.append(s);
+    cw = s.getBoundingClientRect().width / 50; ch = parseFloat(getComputedStyle(pre).lineHeight); s.remove();
+    cols = Math.ceil(hero.clientWidth / cw); filas = Math.ceil(hero.clientHeight / ch);
+    est = new Uint8Array(cols * filas); tipo = new Uint8Array(cols * filas);
+    for (let i = 0; i < tipo.length; i++) { const r = Math.random(); tipo[i] = r < .5 ? 1 : r < .8 ? 2 : r < .83 ? 3 : 0; }
+    pintar();
+  };
+  const GLIFO = [' ', '+', '·', '×'];
+  const pintar = () => {
+    let out = '', n = 0;
+    for (let f = 0; f < filas; f++) {
+      for (let k = 0; k < cols; k++) {
+        const i = f * cols + k, e = est[i], t = tipo[i];
+        if (!t) { out += ' '; continue; }
+        if (e === 0) { n++; out += t === 3 ? '<b>×</b>' : GLIFO[t]; }
+        else if (e === 1) out += '<i>#</i>';
+        else out += e > 20 ? ' ' : '.';
+      }
+      out += '\n';
+    }
+    pre.innerHTML = out;
+    vivas.textContent = n.toLocaleString('es-ES');
+  };
+  const caer = i => { if (tipo[i] && est[i] === 0) est[i] = 1; };
+  const paso = () => {
+    const nuevos = [];
+    for (let i = 0; i < est.length; i++) {
+      if (est[i] === 1) {
+        est[i] = 60 + (Math.random() * 30 | 0);
+        const k = i % cols;
+        [i - cols, i + cols, k ? i - 1 : -1, k < cols - 1 ? i + 1 : -1].forEach(j => { if (j >= 0 && j < est.length && Math.random() < .55) nuevos.push(j); });
+      } else if (est[i] > 1) { est[i]--; if (est[i] === 1) est[i] = 0; }
+    }
+    nuevos.forEach(caer);
+    pintar();
+  };
+  document.fonts.ready.then(() => {
+    preparar();
+    addEventListener('resize', preparar);
+    if (quieto) return;
+    const semilla = () => { for (let t = 0; t < 6; t++) caer((Math.random() * est.length) | 0); };
+    semilla();
+    setInterval(paso, 80);
+    setInterval(semilla, 3500);
+    hero.addEventListener('pointerdown', e => {
+      const r = hero.getBoundingClientRect(), k = ((e.clientX - r.left) / cw) | 0, f = ((e.clientY - r.top) / ch) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) caer((f + dy) * cols + k + dx);
+    });
+  });
+})();
+</script>
+</body>
+</html>

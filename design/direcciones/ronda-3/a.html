@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es" data-t="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel San José Faulín · Ficha técnica · ronda 3 a</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Doto:ROND,wght@0..100,100..900&family=Schibsted+Grotesk:wght@400;500;700&family=Azeret+Mono:wght@400;600;700&family=Tilt+Warp&family=Spline+Sans+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script>window.CFG={"rot":"d","txt":"sg","mono":"jb","ascii":"medio","proy":"tarjetas","ind":"si","ida":"v1","vuelta":"v2","entrada":"recarga","cursor":"nada","vivo":"no"};(function(R){for(var k in CFG)R.dataset[k]=CFG[k];var q=new URLSearchParams(location.search);q.forEach(function(v,k){R.dataset[k]=v})})(document.documentElement)</script>
+<style>
+/* fijo: colores */
+:root{--amarillo:#FFC400;--rojo:#D71921}
+[data-t=claro]{--papel:#FFFFFF;--tinta:#000000;--gris:#6B6B6B;--deco:#B8B8B8}
+[data-t=oscuro]{--papel:#000000;--tinta:#FFFFFF;--gris:#949494;--deco:#474747}
+/* fijo: ocho familias; abierto: cómo se mezclan */
+[data-rot=u]{--f-rot:Unbounded,sans-serif;--w-rot:900;--fvs:normal;--ls-rot:-.03em}
+[data-rot=d]{--f-rot:Doto,monospace;--w-rot:900;--fvs:"ROND" 100;--ls-rot:0}
+[data-rot=t]{--f-rot:"Tilt Warp",sans-serif;--w-rot:400;--fvs:normal;--ls-rot:-.01em}
+[data-txt=fg]{--f-txt:"Familjen Grotesk",sans-serif;--s-txt:18px}
+[data-txt=sg]{--f-txt:"Schibsted Grotesk",sans-serif;--s-txt:18px}
+[data-txt=ss]{--f-txt:"Spline Sans Mono",monospace;--s-txt:16px}
+[data-mono=jb]{--f-mono:"JetBrains Mono",monospace}
+[data-mono=az]{--f-mono:"Azeret Mono",monospace}
+[data-mono=ss]{--f-mono:"Spline Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--papel);color:var(--tinta);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 var(--s-txt)/1.55 var(--f-txt);-webkit-font-smoothing:antialiased;position:relative;min-height:100vh;overflow-x:hidden}
+::selection{background:var(--amarillo);color:#000}
+a{color:inherit}
+ul,ol{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono,.etq{font-family:var(--f-mono)}
+.etq{font-size:12px;line-height:1.5;color:var(--gris)}
+[data-ind=si] .etq{text-transform:uppercase;letter-spacing:.08em}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--amarillo)}
+[data-b]{background:var(--papel);color:var(--tinta)}
+.canto{background:var(--amarillo)!important;color:#000!important}
+#fondo{position:absolute;top:0;left:0;z-index:0;font:400 12px/14px var(--f-mono);color:var(--deco);white-space:pre;overflow:hidden;pointer-events:none;user-select:none}
+main,.cabecera,footer{position:relative;z-index:1}
+/* caracteres */
+.ascii{display:block;font:400 10px/10px var(--f-mono);white-space:pre;user-select:none;overflow:hidden;color:var(--tinta)}
+.ascii i{font-style:normal;color:var(--deco)}
+.ascii b{font-weight:400;color:var(--gris)}
+.ascii u{text-decoration:none;background:var(--tinta);color:var(--papel)}
+#rotulo{font-weight:700}
+.regla{display:block;font:400 13px/20px var(--f-mono);white-space:pre;overflow:hidden;color:var(--gris);user-select:none}
+.caja{position:relative;padding:30px 34px}
+.marco{position:absolute;font:400 14px/18px var(--f-mono);white-space:pre;pointer-events:none;color:var(--tinta);user-select:none}
+.caja.suave>.marco{color:var(--gris)}
+.btn{font:700 14px/1 var(--f-mono);background:none;border:0;color:inherit;padding:9px 4px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--amarillo);color:#000}
+.btn[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.btn.lleno{background:var(--tinta);color:var(--papel);padding:10px 12px}
+.btn.lleno:hover{background:var(--amarillo);color:#000}
+.rec{color:var(--rojo);animation:rec 1.6s steps(1) infinite}
+@keyframes rec{50%{opacity:0}}
+.x{background:var(--rojo);color:#fff}
+.techs{font:400 13px/1.5 var(--f-mono);color:var(--gris)}
+.arte{font:400 13px/1.35 var(--f-mono);white-space:pre;overflow-x:auto;max-width:100%}
+.arte .d{color:var(--gris)}
+.chispa{position:fixed;z-index:60;pointer-events:none;font:700 14px/1 var(--f-mono);background:var(--amarillo);color:#000;padding:1px 2px;transform:translate(-50%,-50%)}
+/* industrial (opcional) */
+.ind,.ind-i{display:none}
+[data-ind=si] .ind{display:block}
+[data-ind=si] .ind-i{display:inline}
+.cota{color:var(--gris);font:400 11px/14px var(--f-mono);white-space:pre;overflow:hidden;user-select:none;text-align:center}
+.placa .ascii{font-size:12px;line-height:16px;color:var(--tinta)}
+/* cabecera y panel */
+.cabecera{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:10px 28px}
+.cabecera .quien{font:400 13px/1.4 var(--f-mono)}
+.cabecera nav{display:flex;gap:4px;flex-wrap:wrap}
+.cabecera nav .btn{font-weight:400;font-size:13px}
+#ajustes{position:fixed;right:14px;bottom:14px;z-index:40;font-size:12px;background:var(--papel);border:1px solid var(--tinta);padding:8px 10px}
+#ajustes[aria-expanded=true]{background:var(--tinta);color:var(--papel)}
+#panel{position:fixed;right:14px;bottom:56px;z-index:40;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 80px);overflow:auto;background:var(--papel);color:var(--tinta);border:1px solid var(--tinta);padding:14px 16px;display:grid;gap:4px;box-shadow:6px 6px 0 var(--deco)}
+#panel[hidden]{display:none}
+#panel .fila{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;padding:3px 0;border-top:1px dashed var(--deco)}
+#panel .fila>span{font:400 12px/1 var(--f-mono);color:var(--gris);width:120px}
+#panel .btn{font-size:12px;font-weight:400;padding:6px 4px}
+#panel .btn[aria-pressed=true]{font-weight:700}
+#panel h2{font:700 13px/1.3 var(--f-mono)}
+/* proyectos: tres vistas */
+.vista{display:none}
+[data-proy=lista] .v-lista,[data-proy=tarjetas] .v-tarjetas,[data-proy=diagrama] .v-diagrama{display:block}
+/* lista */
+.tabla{font:400 15px/1.4 var(--f-mono);border-bottom:1px dashed var(--deco)}
+.tabla>li{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.6fr) auto;gap:6px 20px;padding:16px 0;border-top:1px dashed var(--deco);align-items:baseline}
+.tabla>li:hover{background:var(--amarillo);color:#000}
+.tabla>li:hover .techs,.tabla>li:hover .d{color:#000}
+.tabla .nom{font:var(--w-rot) 26px/1.05 var(--f-rot);font-variation-settings:var(--fvs);letter-spacing:var(--ls-rot)}
+.tabla .desc{font-family:var(--f-txt);font-size:16px;line-height:1.5}
+.tabla .arte{grid-column:2/-1;margin-top:8px}
+.tabla .grande .nom{font-size:40px}
+/* tarjetas */
+.rejilla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.rejilla .caja{display:grid;gap:12px;align-content:start}
+.rejilla h3{font:var(--w-rot) 30px/1.05 var(--f-rot);font-variation-settings:var(--fvs);letter-spacing:var(--ls-rot)}
+.rejilla p{max-width:52ch}
+.t1{grid-column:span 7}.t2{grid-column:span 5}.t3{grid-column:span 6}.t4{grid-column:span 6}.t5,.t6{grid-column:span 6}
+.rejilla .titular .ascii{font-size:7px;line-height:7px}
+.peq{display:grid;gap:6px;align-content:start;padding:14px 0;border-top:1px dashed var(--deco);font-size:16px}
+.peq b{font:700 15px/1.4 var(--f-mono)}
+.peq .arte{font-size:12px;margin-top:6px}
+.titular .ascii{font-size:7px;line-height:7px;font-weight:700}
+/* diagrama */
+.grafo{font:400 clamp(7px,calc((100vw - 40px) / 44),15px)/1.3 var(--f-mono);white-space:pre;overflow-x:auto;padding:8px 0}
+.grafo .nodo{background:var(--tinta);color:var(--papel);font-weight:700;cursor:default}
+.grafo .nodo.luz,.fichas li.luz{background:var(--amarillo);color:#000}
+.grafo .bus{color:var(--gris)}
+.fichas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:22px}
+.fichas li{padding:14px 8px;border-top:1px dashed var(--deco);display:grid;gap:4px}
+.fichas li.luz .techs{color:#000}
+.fichas b{font:700 15px/1.3 var(--f-mono)}
+.fichas p{font-size:16px}
+/* invertir: piezas */
+.cortina{position:fixed;inset:0;display:flex;z-index:50;pointer-events:none}
+.cortina div{flex:1;transform-origin:bottom;transform:scaleY(0);-webkit-mask:radial-gradient(circle,#000 5px,transparent 5.5px) 0 0/14px 14px;mask:radial-gradient(circle,#000 5px,transparent 5.5px) 0 0/14px 14px}
+.cortina.llena div{-webkit-mask:none;mask:none}
+.ese{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--papel);pointer-events:none;opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-sel::view-transition-image-pair(root){background:#FFC400}
+html.vt-foto::view-transition-image-pair(root){background:repeating-linear-gradient(0deg,#B8B8B8 0 2px,#FFFFFF 2px 5px)}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+@media (max-width:820px){
+  .cabecera{padding:8px 14px}
+  .caja{padding:26px 20px}
+  .rejilla{grid-template-columns:minmax(0,1fr)}
+  .rejilla>*{grid-column:1/-1!important}
+  .tabla>li{grid-template-columns:36px minmax(0,1fr)}
+  .tabla .desc,.tabla .techs,.tabla .arte{grid-column:2/-1}
+  .tabla .nom,.tabla .grande .nom{font-size:26px}
+  .fichas{grid-template-columns:minmax(0,1fr)}
+  .arte{font-size:11px}
+  #panel .fila>span{width:100%;padding:4px 0 2px}
+  .titular .ascii,.rejilla .titular .ascii{font-size:4.5px;line-height:4.5px}
+}
+
+/* ---- propio de esta página ---- */
+
+.env{max-width:1440px;margin:0 auto;padding:0 28px}
+.hero{padding:18px 0 40px}
+.hero-pie{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:28px;align-items:end;margin-top:18px}
+.hero h1{font:700 14px/1.3 var(--f-mono);margin-bottom:10px}
+.frase{font:500 clamp(22px,2.4vw,34px)/1.2 var(--f-txt);letter-spacing:-.01em;max-width:26ch}
+.enlaces{display:grid;justify-items:end;gap:2px;font-family:var(--f-mono)}
+.enlaces .disp{font-size:14px;padding:9px 4px}
+.sec{padding:64px 0}
+.cab{display:grid;gap:16px;margin-bottom:26px}
+.dos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.linea-t{font:400 15px/1.6 var(--f-mono);white-space:pre;overflow-x:auto}
+.linea-t b{font-weight:700}
+.exp{display:grid;gap:14px}
+.exp li{display:grid;gap:2px;padding-top:12px;border-top:1px dashed var(--deco)}
+.exp li:first-child{border:0;padding-top:0}
+.exp b{font:700 15px/1.3 var(--f-mono)}
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contacto p{font:500 clamp(20px,2vw,28px)/1.25 var(--f-txt);max-width:30ch}
+.contacto nav{display:grid;justify-items:end}
+.contacto .btn{font-size:16px}
+.conector{font:400 12px/1.25 var(--f-mono);white-space:pre;overflow-x:auto;color:var(--gris);margin-top:16px}
+footer{padding:20px 0 90px}
+.serie{font:400 12px/1.5 var(--f-mono);color:var(--gris);margin-top:8px}
+@media (max-width:820px){.env{padding:0 14px}.hero-pie,.dos,.contacto{grid-template-columns:minmax(0,1fr)}.enlaces,.contacto nav{justify-items:start}.cabecera nav{order:3;width:100%}}
+
+</style>
+</head>
+<body>
+<a class="btn sr" href="#proyectos">Saltar a los proyectos</a>
+<span id="fondo" aria-hidden="true"></span>
+<header class="cabecera" data-b>
+<span class="quien">samuel san josé faulín <span class="ind-i">· SSF-01 · REV. 2027</span></span>
+<nav aria-label="Secciones"><a class="btn" href="#proyectos"><span aria-hidden="true">[ </span>proyectos<span aria-hidden="true"> ]</span></a><a class="btn" href="#formacion"><span aria-hidden="true">[ </span>formación<span aria-hidden="true"> ]</span></a><a class="btn" href="#contacto"><span aria-hidden="true">[ </span>contacto<span aria-hidden="true"> ]</span></a></nav>
+<button class="btn lleno" type="button" id="invertir" aria-pressed="false"><span aria-hidden="true">[ </span>invertir ◐<span aria-hidden="true"> ]</span></button>
+</header>
+<main class="env">
+<section class="hero" data-b aria-labelledby="nombre">
+  <span class="cota ind" id="cota" aria-hidden="true"></span>
+  <span class="ascii" id="rotulo" data-lineas="SAMUEL|FAULÍN" aria-hidden="true"></span>
+  <div class="hero-pie">
+    <div><h1 id="nombre">Samuel San José Faulín</h1><p class="frase">Último curso de Ingeniería Informática en la UVa, de intercambio SICUE en la FIB-UPC. Busco prácticas.</p></div>
+    <div class="placa caja ind" aria-hidden="true"><span class="ascii" id="placa"></span></div>
+    <div class="enlaces"><span class="disp"><span class="rec" aria-hidden="true">●</span> disponible para prácticas</span><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 1 · </span>escribirme →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 2 · </span>github →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 3 · </span>cv.pdf →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 4 · </span>linkedin →<span aria-hidden="true"> ]</span></a></div>
+  </div>
+</section>
+<section class="sec" id="proyectos" aria-labelledby="s1">
+  <div class="cab" data-b><span class="regla" aria-hidden="true" data-etq="01 · proyectos · seis piezas" data-mod="MOD-01"></span><h2 id="s1" class="titular" data-pincel="PROYECTOS"><span class="sr">Proyectos</span><span class="ascii" aria-hidden="true"></span></h2></div>
+  <ol class="vista v-lista tabla"><li class="grande"><span class="etq">01 / 06</span><h3 class="nom">RMImon</h3><p class="desc">Reto CTF de dos niveles con Java RMI para una asociación universitaria, con autenticación reto-respuesta y un cliente ofuscado. El fallo está en que el servidor se fía de los objetos serializados que le manda el cliente.</p><span class="techs">Java 21 · Gradle · Docker</span><pre class="arte " role="img" aria-label="Volcado de un objeto Java serializado con la cabecera ac ed 00 05 en rojo, y la dificultad de los dos niveles"><span class="x">ac ed 00 05</span> 73 72 00 0f  <span class="d">....sr..</span>
+72 6d 69 6d 6f 6e 2e 43  <span class="d">rmimon.C</span>
+72 69 61 74 75 72 61 02  <span class="d">riatura.</span>
+
+nivel 01  [####......]  reto-respuesta
+nivel 02  [##########]  cliente ofuscado</pre></li><li class="grande"><span class="etq">02 / 06</span><h3 class="nom">Computación paralela</h3><p class="desc">Simulación de apagones en cascada sobre una red de un millón de estaciones, paralelizada tres veces: OpenMP, MPI y CUDA. Speedups de 4,1×, 3,7× y 29× frente a la versión secuencial.</p><span class="techs">C · OpenMP · MPI · CUDA</span><pre class="arte " role="img" aria-label="Red de estaciones con nodos caídos en rojo y barras de speedup: OpenMP 4,1, MPI 3,7 y CUDA 29 veces">o---o---o---o---o---o    secuencial |#            1,0×
+|   |   |   |   |   |    OpenMP     |####         4,1×
+o---o---<span class="x">X</span>---<span class="x">X</span>---o---o    MPI        |####         3,7×
+|   |   |   |   |   |    CUDA       |############ 29×
+o---<span class="x">X</span>---<span class="x">X</span>---<span class="x">X</span>---o---o
+|   |   |   |   |   |    <span class="d">1 000 000 estaciones</span>
+o---o---<span class="x">X</span>---o---o---o    <span class="d">una cae y arrastra a sus vecinas</span></pre></li><li class=""><span class="etq">03 / 06</span><h3 class="nom">Movilidad urbana</h3><p class="desc">Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021: mapa, diagrama de cuerdas, serie temporal y comparación, enlazados. Pipeline en Python con datos abiertos.</p><span class="techs">D3.js · Python</span></li><li class=""><span class="etq">04 / 06</span><h3 class="nom">Drafty</h3><p class="desc">Web de competiciones deportivas en equipo con Java EE, JSP y MariaDB. Suya la autenticación con JWT y la capa de datos.</p><span class="techs">Java EE · JSP · MariaDB</span></li><li class=""><span class="etq">05 / 06</span><h3 class="nom">EcoRideSharing</h3><p class="desc">Parkings con cargadores y vehículos, muy cubierto por tests.</p><span class="techs">Java · JUnit</span></li><li class=""><span class="etq">06 / 06</span><h3 class="nom">UVash</h3><p class="desc">Shell de Unix con modo por lotes, redirección y ejecución en paralelo.</p><span class="techs">C · Unix</span></li></ol><div class="vista v-tarjetas"><div class="rejilla"><article class="caja t1" data-b aria-labelledby="tj-rmimon">
+<p class="etq"><span class="ind-i">MOD-11 · </span>01 / 06 · reto CTF · Java 21 · Gradle · Docker</p>
+<h3 id="tj-rmimon" class="titular" data-pincel="RMIMON" data-alto="110" data-align="izq" data-texto="RMIMON"><span class="sr">RMImon</span><span class="ascii" aria-hidden="true"></span></h3>
+<p>Reto CTF de dos niveles con Java RMI para una asociación universitaria, con autenticación reto-respuesta y un cliente ofuscado. El fallo está en que el servidor se fía de los objetos serializados que le manda el cliente.</p><pre class="arte " role="img" aria-label="Volcado de un objeto Java serializado con la cabecera ac ed 00 05 en rojo, y la dificultad de los dos niveles"><span class="x">ac ed 00 05</span> 73 72 00 0f  <span class="d">....sr..</span>
+72 6d 69 6d 6f 6e 2e 43  <span class="d">rmimon.C</span>
+72 69 61 74 75 72 61 02  <span class="d">riatura.</span>
+
+nivel 01  [####......]  reto-respuesta
+nivel 02  [##########]  cliente ofuscado</pre><a class="btn" href="#"><span aria-hidden="true">[ </span>abrir el repositorio →<span aria-hidden="true"> ]</span></a></article><article class="caja t2" data-b aria-labelledby="tj-paralela">
+<p class="etq"><span class="ind-i">MOD-12 · </span>02 / 06 · HPC · C · OpenMP · MPI · CUDA</p>
+<h3 id="tj-paralela" class="titular" data-pincel="PARALELA" data-alto="110" data-align="izq" data-texto="PARALELA"><span class="sr">Computación paralela</span><span class="ascii" aria-hidden="true"></span></h3>
+<p>Simulación de apagones en cascada sobre una red de un millón de estaciones, paralelizada tres veces: OpenMP, MPI y CUDA. Speedups de 4,1×, 3,7× y 29× frente a la versión secuencial.</p><pre class="arte " role="img" aria-label="Red de estaciones con nodos caídos en rojo y barras de speedup: OpenMP 4,1, MPI 3,7 y CUDA 29 veces">o---o---o---o---o---o    secuencial |#            1,0×
+|   |   |   |   |   |    OpenMP     |####         4,1×
+o---o---<span class="x">X</span>---<span class="x">X</span>---o---o    MPI        |####         3,7×
+|   |   |   |   |   |    CUDA       |############ 29×
+o---<span class="x">X</span>---<span class="x">X</span>---<span class="x">X</span>---o---o
+|   |   |   |   |   |    <span class="d">1 000 000 estaciones</span>
+o---o---<span class="x">X</span>---o---o---o    <span class="d">una cae y arrastra a sus vecinas</span></pre><a class="btn" href="#"><span aria-hidden="true">[ </span>abrir el repositorio →<span aria-hidden="true"> ]</span></a></article><article class="caja suave t3" data-b aria-labelledby="tj-movilidad">
+<p class="etq"><span class="ind-i">MOD-13 · </span>03 / 06 · visualización · D3.js · Python</p>
+<h3 id="tj-movilidad">Movilidad urbana</h3>
+<p>Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021: mapa, diagrama de cuerdas, serie temporal y comparación, enlazados. Pipeline en Python con datos abiertos.</p><pre class="arte " role="img" aria-label="Serie temporal de viajes entre municipios, 2020 y 2021"><span class="d">viajes entre municipios · 2020-2021</span>
+ |                          .:|
+ |  :.         .:|:.     .:||||
+ |.:||:.    .:|||||||:..:||||||
+ |||||||:..:||||||||||||||||||||
+ +-------------------------------
+ <span class="d">mapa · cuerdas · serie · comparación</span></pre></article><article class="caja suave t4" data-b aria-labelledby="tj-drafty">
+<p class="etq"><span class="ind-i">MOD-14 · </span>04 / 06 · web · Java EE · JSP · MariaDB</p>
+<h3 id="tj-drafty">Drafty</h3>
+<p>Web de competiciones deportivas en equipo con Java EE, JSP y MariaDB. Suya la autenticación con JWT y la capa de datos.</p><pre class="arte " role="img" aria-label="Cuadro de eliminatorias y una cabecera de autorización con un token JWT">A ---+
+     +--- A ---+
+B ---+         |
+               +--- ?
+C ---+         |
+     +--- D ---+
+D ---+
+<span class="d">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9…</span></pre></article><div class="t5 peq"><b>05 · EcoRideSharing</b><span>Parkings con cargadores y vehículos, muy cubierto por tests. <span class="techs">Java · JUnit</span></span><pre class="arte " role="img" aria-label="Fila de plazas y cargadores sobre una barra de tests en verde">[P] [P] [C] [C] [P]   <span class="d">P plaza · C cargador</span>
+ |   |   |   |   |
+=====================  <span class="d">JUnit: en verde</span></pre></div><div class="t6 peq"><b>06 · UVash</b><span>Shell de Unix con modo por lotes, redirección y ejecución en paralelo. <span class="techs">C · Unix</span></span><pre class="arte " role="img" aria-label="Tres órdenes en la shell UVash: redirección, ejecución en paralelo y modo por lotes">uvash&gt; ls -l &gt; lista.txt
+uvash&gt; sort lista.txt &amp; wc -l lista.txt &amp;
+uvash&gt; ./uvash lote.txt</pre></div></div></div><div class="vista v-diagrama"><div data-b><pre class="grafo" role="img" aria-label="Diagrama: los seis proyectos unidos por lo que comparten. Java une RMImon, Drafty y EcoRideSharing; seguridad une RMImon y Drafty; C une Computación paralela y UVash; redes une Computación paralela y Movilidad urbana."><span class="bus">---+---------------------+---------------------+-------------------</span> <span class="bus">java</span>
+   <span class="bus">|</span>                     <span class="bus">|</span>                     <span class="bus">|</span>
+<span class="nodo" data-p="rmimon">[ 01 RMIMON ]</span>         <span class="nodo" data-p="drafty">[ 04 DRAFTY ]</span>         <span class="nodo" data-p="eco">[ 05 ECORIDESHARING ]</span>
+  <span class="sub">reto CTF · RMI</span>        <span class="sub">JWT · MariaDB</span>         <span class="sub">parkings · JUnit</span>
+   <span class="bus">|</span>                     <span class="bus">|</span>
+<span class="bus">---+---------------------+</span> <span class="bus">seguridad</span>
+
+<span class="nodo" data-p="paralela">[ 02 PARALELA ]</span>       <span class="nodo" data-p="movilidad">[ 03 MOVILIDAD ]</span>      <span class="nodo" data-p="uvash">[ 06 UVASH ]</span>
+  <span class="sub">OpenMP·MPI·CUDA</span>       <span class="sub">D3.js · Python</span>        <span class="sub">shell de Unix</span>
+   <span class="bus">|</span>                     <span class="bus">|</span>                     <span class="bus">|</span>
+<span class="bus">---+---------------------|---------------------+-------------------</span> <span class="bus">c</span>
+   <span class="bus">|</span>                     <span class="bus">|</span>
+<span class="bus">---+---------------------+</span> <span class="bus">redes</span></pre>
+<ol class="fichas"><li data-p="rmimon" tabindex="0"><b>01 · RMImon</b><p>Reto CTF de dos niveles con Java RMI para una asociación universitaria, con autenticación reto-respuesta y un cliente ofuscado. El fallo está en que el servidor se fía de los objetos serializados que le manda el cliente.</p><span class="techs">Java 21 · Gradle · Docker</span><pre class="arte " role="img" aria-label="Volcado de un objeto Java serializado con la cabecera ac ed 00 05 en rojo, y la dificultad de los dos niveles"><span class="x">ac ed 00 05</span> 73 72 00 0f  <span class="d">....sr..</span>
+72 6d 69 6d 6f 6e 2e 43  <span class="d">rmimon.C</span>
+72 69 61 74 75 72 61 02  <span class="d">riatura.</span>
+
+nivel 01  [####......]  reto-respuesta
+nivel 02  [##########]  cliente ofuscado</pre></li><li data-p="paralela" tabindex="0"><b>02 · Computación paralela</b><p>Simulación de apagones en cascada sobre una red de un millón de estaciones, paralelizada tres veces: OpenMP, MPI y CUDA. Speedups de 4,1×, 3,7× y 29× frente a la versión secuencial.</p><span class="techs">C · OpenMP · MPI · CUDA</span><pre class="arte " role="img" aria-label="Red de estaciones con nodos caídos en rojo y barras de speedup: OpenMP 4,1, MPI 3,7 y CUDA 29 veces">o---o---o---o---o---o    secuencial |#            1,0×
+|   |   |   |   |   |    OpenMP     |####         4,1×
+o---o---<span class="x">X</span>---<span class="x">X</span>---o---o    MPI        |####         3,7×
+|   |   |   |   |   |    CUDA       |############ 29×
+o---<span class="x">X</span>---<span class="x">X</span>---<span class="x">X</span>---o---o
+|   |   |   |   |   |    <span class="d">1 000 000 estaciones</span>
+o---o---<span class="x">X</span>---o---o---o    <span class="d">una cae y arrastra a sus vecinas</span></pre></li><li data-p="movilidad" tabindex="0"><b>03 · Movilidad urbana</b><p>Dashboard de movilidad municipal en España con cuatro vistas enlazadas.</p><span class="techs">D3.js · Python</span></li><li data-p="drafty" tabindex="0"><b>04 · Drafty</b><p>Competiciones deportivas en equipo; suya la autenticación JWT y la capa de datos.</p><span class="techs">Java EE · JSP · MariaDB</span></li><li data-p="eco" tabindex="0"><b>05 · EcoRideSharing</b><p>Parkings con cargadores y vehículos, muy cubierto por tests.</p><span class="techs">Java · JUnit</span></li><li data-p="uvash" tabindex="0"><b>06 · UVash</b><p>Shell de Unix con modo por lotes, redirección y ejecución en paralelo.</p><span class="techs">C · Unix</span></li></ol></div></div>
+</section>
+<section class="sec" id="formacion" aria-labelledby="s2">
+  <div class="cab" data-b><span class="regla" aria-hidden="true" data-etq="02 · formación y experiencia" data-mod="MOD-02"></span><h2 id="s2" class="titular" data-pincel="FORMACION"><span class="sr">Formación y experiencia</span><span class="ascii" aria-hidden="true"></span></h2></div>
+  <div class="dos">
+    <div class="caja" data-b><p class="etq"><span class="ind-i">MOD-21 · </span>formación</p>
+<pre class="linea-t" role="img" aria-label="Recorrido: Ingeniería Informática en la UVa, intercambio SICUE en la FIB-UPC en 2026-27 y, después, prácticas en empresa">
+  UVa ──────●──────────●──────────○
+            │          │          │
+            │          │          └─ <b>prácticas</b>
+            │          │             programa de empresas FIB
+            │          └─ <b>SICUE · FIB-UPC</b>
+            │             Barcelona · 2026-27
+            └─ <b>Ingeniería Informática</b>
+               Valladolid · último curso</pre>
+      <p style="margin-top:14px;max-width:52ch">Grado en Ingeniería Informática en la Universidad de Valladolid, en el último curso. Este año, de intercambio SICUE en la Facultat d'Informàtica de Barcelona. El acuerdo de prácticas se firma con la UVa.</p></div>
+    <div class="caja suave" data-b><p class="etq"><span class="ind-i">MOD-22 · </span>experiencia</p>
+      <ul class="exp" style="margin-top:12px">
+        <li><b>RMImon · asociación universitaria</b><span>Diseño de un reto CTF de dos niveles, desde el fallo hasta el cliente ofuscado y su despliegue con Docker.</span></li>
+        <li><b>Drafty · trabajo en equipo</b><span>Responsable de la autenticación con JWT y de la capa de datos sobre MariaDB.</span></li>
+        <li><b>Primera empresa</b><span>Es lo que busco: prácticas por el programa de empresas de la FIB.</span></li>
+      </ul></div>
+  </div>
+</section>
+<section class="sec" id="contacto" aria-labelledby="s3">
+  <div class="cab" data-b><span class="regla" aria-hidden="true" data-etq="03 · contacto" data-mod="MOD-03"></span><h2 id="s3" class="titular" data-pincel="ESCRIBEME"  data-texto="ESCRÍBEME"><span class="sr">Contacto</span><span class="ascii" aria-hidden="true"></span></h2></div>
+  <div class="caja" data-b><div class="contacto"><p>Si tu equipo busca a alguien en prácticas que disfrute rompiendo y arreglando sistemas, escríbeme.</p><nav aria-label="Contacto"><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 1 · </span>escribirme →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 2 · </span>github →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 3 · </span>cv.pdf →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 4 · </span>linkedin →<span aria-hidden="true"> ]</span></a></nav></div>
+<pre class="conector ind" aria-hidden="true">  ( o )------( o )------( o )------( o )
+  correo     github     cv.pdf     linkedin      E/S · 4 PUERTOS · SIN CABLES SUELTOS</pre></div>
+</section>
+</main>
+<footer class="env" data-b><span class="regla" aria-hidden="true" data-etq="fin" data-mod="SSF-01"></span><p class="serie">Samuel San José Faulín · Valladolid › Barcelona <span class="ind-i">· S/N SSF-2027-FIB · MONTADO A MANO CON CARACTERES</span></p></footer>
+<button class="btn" type="button" id="ajustes" aria-expanded="false" aria-controls="panel"><span aria-hidden="true">[ </span>ajustes · probar combinaciones<span aria-hidden="true"> ]</span></button>
+<div id="panel" role="region" aria-label="Probar combinaciones" hidden><h2>Probar combinaciones · no es parte de la web final</h2></div>
+<script>
+(()=>{
+const R=document.documentElement,CFG=window.CFG,quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sistema=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';
+const CLAVES=['rot','txt','mono','ascii','proy','ind','ida','vuelta','entrada','cursor','vivo'];
+const q=new URLSearchParams(location.search);
+CLAVES.forEach(k=>R.dataset[k]=q.get(k)||CFG[k]);
+const inv=document.getElementById('invertir');
+const fijar=t=>{R.dataset.t=t;inv.setAttribute('aria-pressed',String(t!==sistema));document.dispatchEvent(new Event('tema'))};
+fijar(q.get('t')||sistema);
+const PINCEL='RMIMON·OPENMP·MPI·CUDA·D3.JS·DRAFTY·JWT·ECORIDESHARING·JUNIT·UVASH·';
+const FUENTE={u:'900 {}px Unbounded',d:'900 {}px Doto',t:'400 {}px "Tilt Warp"'};
+const movil=()=>innerWidth<820;
+const cache={};
+function celda(el){const cs=getComputedStyle(el),f=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,k=f+cs.lineHeight;
+  if(!cache[k]){const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:'+f;s.textContent='M'.repeat(40);document.body.append(s);cache[k]=[s.getBoundingClientRect().width/40,parseFloat(cs.lineHeight)];s.remove()}
+  return cache[k]}
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const fuente=fs=>FUENTE[R.dataset.rot].replace('{}',fs);
+const ancho=(t,fs)=>{cx.setTransform(1,0,0,1,0,0);cx.font=fuente(fs);return cx.measureText(t).width};
+function raster(lineas,fs,cw,lh,izq){
+  cx.setTransform(1,0,0,1,0,0);cx.font=fuente(fs);let w=0,asc=0,des=0;
+  lineas.forEach(t=>{const m=cx.measureText(t);w=Math.max(w,m.width);asc=Math.max(asc,m.actualBoundingBoxAscent);des=Math.max(des,m.actualBoundingBoxDescent)});
+  const paso=asc+des+fs*.08,cols=Math.ceil(w/cw)+2,filas=Math.ceil(lineas.length*paso/lh)+1,S=3;
+  cv.width=cols*S;cv.height=filas*S;cx.setTransform(S/cw,0,0,S/lh,0,0);cx.font=fuente(fs);cx.fillStyle=cx.strokeStyle='#000';cx.lineJoin='round';cx.lineWidth=fs*.1;const doto=R.dataset.rot==='d';
+  lineas.forEach((t,i)=>{const X=cw+(izq?0:(w-cx.measureText(t).width)/2),Y=i*paso+asc+lh*.4;cx.fillText(t,X,Y);if(doto)cx.strokeText(t,X,Y)});
+  const d=cx.getImageData(0,0,cv.width,cv.height).data,cob=new Float32Array(cols*filas);
+  for(let y=0;y<filas;y++)for(let x=0;x<cols;x++){let s=0;for(let j=0;j<S;j++)for(let i=0;i<S;i++)s+=d[((y*S+j)*cv.width+x*S+i)*4+3];cob[y*cols+x]=s/(255*S*S)}
+  let mx=0;for(const v of cob)mx=Math.max(mx,v);if(mx>0&&mx<.95)for(let i=0;i<cob.length;i++)cob[i]/=mx;
+  return{cols,filas,cob}}
+const CAMPO={denso:[.42,'.:-=+*:.'],medio:[.06,'.+.'],trazo:[0,'']};
+function caracteres(r,pincel,campo){
+  const modo=R.dataset.ascii,{cols,filas,cob}=r,th=.5,den=i=>cob[i]>th;let k=0,h='';
+  const [p,set]=CAMPO[modo];
+  const neg=modo==='denso';let run=false;
+  for(let y=0;y<filas;y++){for(let x=0;x<cols;x++){const i=y*cols+x;let ch='';
+    if(den(i)){const borde=x==0||y==0||x==cols-1||y==filas-1||!den(i-1)||!den(i+1)||!den(i-cols)||!den(i+cols);if(modo!=='trazo'||borde)ch=pincel[k++%pincel.length]}
+    else if(cob[i]>th*.3&&modo!=='trazo')ch=modo==='denso'?'<b>:</b>':'<b>.</b>';
+    const letra=den(i)&&ch&&ch[0]!=='<';if(neg&&letra&&!run){h+='<u>';run=true}else if(run&&!letra){h+='</u>';run=false}
+    if(!ch){const hs=((x*73856093)^(y*19349663))>>>0;ch=(hs%1000)/1000<p*campo?'<i>'+set[hs%set.length]+'</i>':' '}
+    h+=ch}if(run){h+='</u>';run=false}h+='\n'}
+  return h}
+/* rótulo del hero */
+let vivos=[];
+function hero(){
+  const el=document.getElementById('rotulo');if(!el)return;el.style.fontSize=el.style.lineHeight=(movil()?5:+(el.dataset.celda||10))+'px';
+  const [cw,lh]=celda(el),C=Math.floor(el.parentElement.clientWidth/cw),izq=el.dataset.align==='izq';
+  const lineas=el.dataset.lineas.split('|');const w=Math.max(...lineas.map(t=>ancho(t,100)));
+  const r=raster(lineas,100*(C-(izq?2:6))*cw/w,cw,lh,izq),F=r.filas+(movil()?4:6),ox=izq?0:Math.floor((C-r.cols)/2),oy=Math.floor((F-r.filas)/2);
+  const cob=new Float32Array(C*F);for(let y=0;y<r.filas;y++)for(let x=0;x<r.cols;x++)if(x+ox<C)cob[(y+oy)*C+x+ox]=r.cob[y*r.cols+x];
+  el.innerHTML=caracteres({cols:C,filas:F,cob},PINCEL,1);el.style.width=C*cw+'px';vivos=[...el.querySelectorAll('i')];
+  const cota=document.getElementById('cota');if(cota){const cc=Math.floor(el.parentElement.clientWidth/6.6),t=` ${C} col × ${F} filas · ${el.dataset.lineas.replace('|',' / ')} `,n=Math.max(0,cc-t.length-4);
+  cota.textContent='|<'+'-'.repeat(Math.floor(n/2))+t+'-'.repeat(Math.ceil(n/2))+'>|'}}
+/* titulares */
+function titulares(){document.querySelectorAll('.titular').forEach(h=>{
+  const el=h.querySelector('.ascii'),[cw,lh]=celda(el),max=Math.floor(h.clientWidth/cw)-1,txt=(h.dataset.texto||h.querySelector('.sr').textContent).toUpperCase();
+  if(max<6)return;let fs=+(h.dataset.alto||210)*(movil()?.6:1);const lim=(max-2)*cw;
+  const lineas=[];txt.split(' ').forEach(p=>{const l=lineas.length?lineas[lineas.length-1]+' '+p:p;if(lineas.length&&ancho(l,fs)<=lim)lineas[lineas.length-1]=l;else lineas.push(p)});
+  const w=Math.max(...lineas.map(t=>ancho(t,fs)));if(w>lim)fs*=lim/w;
+  const pin=(h.dataset.pincel||'#')+'·';el.innerHTML=caracteres(raster(lineas,fs,cw,lh,h.dataset.align==='izq'),pin,R.dataset.ascii==='denso'?.5:0)})}
+/* reglas */
+function reglas(){const ind=R.dataset.ind==='si',m=R.dataset.ascii,c=m==='denso'?'=':m==='trazo'?'.':'-';
+  document.querySelectorAll('.regla').forEach(el=>{const [cw]=celda(el),cols=Math.floor(el.clientWidth/cw);
+    const ini=`+${c}${c} ${el.dataset.etq} `,fin=ind?` ${el.dataset.mod||''} +`:'+';let mid='';
+    for(let i=0;i<cols-ini.length-fin.length;i++)mid+=ind?((ini.length+i)%10==0?'|':(ini.length+i)%5==0?"'":c):c;
+    el.textContent=ini+mid+fin})}
+/* marcos */
+function marco(el){let m=el.querySelector(':scope>.marco');if(!m){m=document.createElement('span');m.className='marco';m.setAttribute('aria-hidden','true');el.prepend(m)}
+  const [cw,lh]=celda(m),cols=Math.floor(el.clientWidth/cw),filas=Math.floor(el.clientHeight/lh);if(cols<4||filas<2){m.textContent='';return}
+  const md=R.dataset.ascii,ind=R.dataset.ind==='si',h=md==='denso'?'=':md==='trazo'?'.':'-',v=md==='denso'?'#':md==='trazo'?':':'|',e=md==='denso'?'#':md==='trazo'?'.':'+';
+  const borde=ind?'(+)'+h.repeat(cols-6)+'(+)':e+h.repeat(cols-2)+e,fila=v+' '.repeat(cols-2)+v;
+  m.textContent=[borde,...Array(filas-2).fill(fila),borde].join('\n');m.style.left=(el.clientWidth-cols*cw)/2+'px';m.style.top=(el.clientHeight-filas*lh)/2+'px'}
+const ro=new ResizeObserver(es=>es.forEach(e=>marco(e.target)));
+/* fondo: campo de caracteres de toda la página */
+function fondo(){const f=document.getElementById('fondo');if(!f)return;const m=R.dataset.ascii;
+  if(m==='trazo'){f.textContent='';return}
+  const [cw,lh]=celda(f),W=document.documentElement.clientWidth,H=document.body.scrollHeight,C=Math.ceil(W/cw),F=Math.ceil(H/lh);
+  const p=m==='denso'?.5:.05,set=m==='denso'?'.:-=+*/\\|':'.+';let s='';
+  for(let y=0;y<F;y++){for(let x=0;x<C;x++){const hs=((x*73856093)^(y*19349663)^(x*y*83492791))>>>0;s+=(hs%1000)/1000<p?set[hs%set.length]:' '}s+='\n'}
+  f.textContent=s;f.style.width=W+'px';f.style.height=H+'px'}
+/* volcado hexadecimal (si la página lo usa) */
+const enc=new TextEncoder();let off0=0;
+function volcado(){const xor=R.dataset.t==='oscuro';off0=0;document.querySelectorAll('[data-hex]').forEach(b=>{let g=b.querySelector(':scope>.hex');if(!g)return;
+  const src=b.querySelector(":scope>.cont")||b,by=enc.encode(src.innerText.replace(/\s+/g,' ').trim()),filas=Math.max(1,Math.min(Math.floor((b.clientHeight-20)/16),Math.ceil(by.length/8),+(b.dataset.hex||14)));let s='';
+  for(let f=0;f<filas;f++){s+=(off0+f*8).toString(16).padStart(8,'0')+'  ';for(let i=0;i<8;i++){const v=by[f*8+i];s+=v===undefined?'   ':((xor?v^255:v).toString(16).padStart(2,'0')+' ')}s+='\n'}
+  off0+=by.length;g.textContent=s})}
+document.addEventListener('tema',()=>volcado());
+/* placa (industrial) */
+function placa(){const el=document.getElementById('placa');if(el)el.textContent=[
+  'MODELO ........ SSF / PORTFOLIO','FUNCIÓN ....... BUSCA PRÁCTICAS','ORIGEN ........ UVA > FIB-UPC','MÓDULOS ....... 06 PROYECTOS',
+  'PIEZA 01 ...... RMIMON · JAVA RMI','PIEZA 02 ...... PARALELA · 29×','ESTADO ........ DISPONIBLE'].join('\n')}
+/* entrada */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);revelar(e.target)}}),{threshold:.2});
+function revelar(el){if(quieto)return;const m=R.dataset.entrada;
+  if(m==='escribe')el.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:'steps(36)'});
+  else if(m==='recarga')el.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:700,easing:'steps(14)'})}
+function observar(){document.querySelectorAll('.titular .ascii,#rotulo,.arte').forEach(e=>io.observe(e))}
+/* cursor pincel */
+let ult=0;addEventListener('pointermove',e=>{if(quieto||R.dataset.cursor!=='pincel'||e.pointerType!=='mouse')return;const t=performance.now();if(t-ult<35)return;ult=t;
+  const s=document.createElement('span');s.className='chispa';s.setAttribute('aria-hidden','true');s.textContent=PINCEL[Math.floor(t/35)%PINCEL.length];
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);s.animate([{opacity:1},{opacity:0}],{duration:600,easing:'steps(4)',fill:'forwards'}).onfinish=()=>s.remove()});
+/* campo vivo */
+setInterval(()=>{if(quieto||R.dataset.vivo!=='si'||!vivos.length)return;const set='.:-=+*';for(let i=0;i<40;i++){const v=vivos[Math.floor(Math.random()*vivos.length)];v.textContent=set[Math.floor(Math.random()*set.length)]}},140);
+function todo(){hero();titulares();reglas();placa();document.querySelectorAll('.caja').forEach(marco);requestAnimationFrame(()=>{fondo();volcado()})}
+/* invertir */
+const enVista=b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+const pse=(p,kf,o)=>R.animate(kf,{...o,fill:'forwards',pseudoElement:`::view-transition-${p}(root)`});
+function vt(n,clase,anima){if(!document.startViewTransition)return fijar(n);if(clase)R.classList.add(clase);
+  const t=document.startViewTransition(()=>fijar(n));t.ready.then(anima).catch(()=>{});t.finished.finally(()=>clase&&R.classList.remove(clase))}
+function barrido(n,clase,banda,pasos,dur){const H=innerHeight,o={duration:dur,easing:`steps(${pasos})`};
+  vt(n,clase,()=>{pse('new',[{clipPath:`inset(0 0 ${H}px 0)`},{clipPath:'inset(0 0 0 0)'}],o);pse('old',[{clipPath:`inset(${banda}px 0 0 0)`},{clipPath:`inset(${H+banda}px 0 0 0)`}],o)})}
+const INV={
+  v1(n){const bs=[...document.querySelectorAll('[data-b]')],vis=bs.filter(enVista),P='perspective(1600px) ';
+    bs.filter(b=>!vis.includes(b)).forEach(b=>b.dataset.t=n);
+    vis.forEach((b,i)=>setTimeout(()=>{b.animate([{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],{duration:200,easing:'cubic-bezier(.6,0,1,1)'}).onfinish=()=>{
+      b.classList.add('canto');b.dataset.t=n;setTimeout(()=>b.classList.remove('canto'),70);
+      b.animate([{transform:P+'rotateY(-90deg)'},{transform:P+'rotateY(0)'}],{duration:260,easing:'cubic-bezier(0,0,.3,1.2)'})}},i*70));
+    setTimeout(()=>{fijar(n);bs.forEach(b=>delete b.dataset.t)},vis.length*70+560)},
+  v2(n){const c=document.createElement('div');c.className='cortina';const k=innerWidth<600?10:24;let max=0;
+    for(let i=0;i<k;i++){const d=document.createElement('div');d.style.background=n==='oscuro'?'#000':'#fff';const dl=Math.random()*260;max=Math.max(max,dl);
+      d.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:420,delay:dl,easing:'steps(12)',fill:'forwards'});c.append(d)}
+    document.body.append(c);setTimeout(()=>{c.classList.add('llena');fijar(n);c.animate([{opacity:1},{opacity:0}],{duration:160,easing:'steps(3)',fill:'forwards'}).onfinish=()=>c.remove()},max+440)},
+  v3(n){const f=Math.ceil(innerHeight/28);barrido(n,'vt-sel',28,f,f*45)},
+  v4(n,o){const r=o.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    vt(n,null,()=>pse('new',[{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${rad}px at ${x}px ${y}px)`}],{duration:900,easing:'steps(14)'}))},
+  v5(n){const o=document.createElement('div');o.className='ese';o.setAttribute('aria-hidden','true');const s=document.createElement('span');s.className='ascii';o.append(s);document.body.append(o);
+    const [cw,lh]=celda(s);s.innerHTML=caracteres(raster(['S'],Math.min(innerHeight*.75,innerWidth*1.1),cw,lh),PINCEL,0);
+    o.animate([{opacity:0},{opacity:1}],{duration:160,easing:'steps(4)',fill:'forwards'});
+    s.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:1100,delay:160,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+    setTimeout(()=>fijar(n),710);setTimeout(()=>o.animate([{opacity:1},{opacity:0}],{duration:200,easing:'steps(4)',fill:'forwards'}).onfinish=()=>o.remove(),1420)},
+  v6(n){barrido(n,'vt-foto',Math.round(innerHeight*.14),24,900)}};
+let ocupado=false;
+function invertir(origen){if(ocupado)return;const n=R.dataset.t==='claro'?'oscuro':'claro';if(quieto)return fijar(n);
+  let a=R.dataset[n==='oscuro'?'ida':'vuelta'];if(a==='azar')a='v'+(1+Math.floor(Math.random()*6));
+  ocupado=true;setTimeout(()=>ocupado=false,1700);INV[a](n,origen)}
+inv.addEventListener('click',()=>invertir(inv));
+/* panel de ajustes */
+const OP={rot:['rótulo',[['u','Unbounded'],['d','Doto'],['t','Tilt Warp']]],txt:['texto',[['fg','Familjen'],['sg','Schibsted'],['ss','Spline']]],mono:['mono',[['jb','JetBrains'],['az','Azeret'],['ss','Spline']]],
+  ascii:['ascii',[['denso','denso'],['medio','medio'],['trazo','trazo']]],proy:['proyectos',[['lista','lista'],['tarjetas','tarjetas'],['diagrama','diagrama']]],ind:['industrial',[['no','no'],['si','sí']]],
+  ida:['invertir: ida',[['v1','V1 moneda'],['v2','V2 ecualizador'],['v3','V3 selección'],['v4','V4 cascada'],['v5','V5 la S'],['v6','V6 fotocopia'],['azar','al azar']]],
+  vuelta:['invertir: vuelta',[['v1','V1 moneda'],['v2','V2 ecualizador'],['v3','V3 selección'],['v4','V4 cascada'],['v5','V5 la S'],['v6','V6 fotocopia'],['azar','al azar']]],
+  entrada:['entrada',[['escribe','se escribe'],['recarga','recarga'],['nada','nada']]],cursor:['cursor',[['pincel','pincel'],['nada','nada']]],vivo:['campo vivo',[['si','sí'],['no','no']]]};
+const TRIO={a:{rot:'u',txt:'fg',mono:'jb'},b:{rot:'d',txt:'sg',mono:'az'},c:{rot:'t',txt:'ss',mono:'ss'}};
+const panel=document.getElementById('panel'),abre=document.getElementById('ajustes');
+let h=`<div class="fila"><span>trío entero</span>${Object.keys(TRIO).map(k=>`<button class="btn" type="button" data-trio="${k}">[${k.toUpperCase()}]</button>`).join('')}</div>`;
+for(const k in OP)h+=`<div class="fila" role="group" aria-label="${OP[k][0]}" data-ctl="${k}"><span>${OP[k][0]}</span>${OP[k][1].map(([v,t])=>`<button class="btn" type="button" data-v="${v}">[${t}]</button>`).join('')}</div>`;
+h+=`<div class="fila"><button class="btn" type="button" id="probar">[ probar invertir ]</button><button class="btn" type="button" id="reset">[ recomendada ]</button></div><p class="etq">La combinación queda en la dirección de la página: copia el enlace para compararla.</p>`;
+panel.insertAdjacentHTML('beforeend',h);
+function sincroniza(){panel.querySelectorAll('[data-ctl]').forEach(g=>g.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(R.dataset[g.dataset.ctl]===b.dataset.v))));
+  panel.querySelectorAll('[data-trio]').forEach(b=>{const t=TRIO[b.dataset.trio];b.setAttribute('aria-pressed',String(Object.keys(t).every(k=>R.dataset[k]===t[k])))});
+  const u=new URLSearchParams();CLAVES.forEach(k=>{if(R.dataset[k]!==CFG[k])u.set(k,R.dataset[k])});history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
+function cambia(){sincroniza();todo();observar()}
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){R.dataset[b.closest('[data-ctl]').dataset.ctl]=b.dataset.v;cambia()}
+  else if(b.dataset.trio){Object.assign(R.dataset,TRIO[b.dataset.trio]);cambia()}
+  else if(b.id==='reset'){CLAVES.forEach(k=>R.dataset[k]=CFG[k]);cambia()}
+  else if(b.id==='probar')invertir(b)});
+abre.addEventListener('click',()=>{const a=panel.hidden;panel.hidden=!a;abre.setAttribute('aria-expanded',String(a))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;abre.setAttribute('aria-expanded','false');abre.focus()}});
+/* diagrama: nodo y ficha se señalan entre sí */
+document.querySelectorAll('[data-p]').forEach(n=>{const on=v=>document.querySelectorAll(`[data-p="${n.dataset.p}"]`).forEach(x=>x.classList.toggle('luz',v));
+  n.addEventListener('pointerenter',()=>on(true));n.addEventListener('pointerleave',()=>on(false));n.addEventListener('focusin',()=>on(true));n.addEventListener('focusout',()=>on(false))});
+sincroniza();
+Promise.all(['900 40px Unbounded','900 40px Doto','40px "Tilt Warp"','16px "JetBrains Mono"','16px "Azeret Mono"','16px "Spline Sans Mono"'].map(f=>document.fonts.load(f))).then(()=>{todo();observar();document.querySelectorAll('.caja').forEach(c=>ro.observe(c));new ResizeObserver(()=>{clearTimeout(window.__f);window.__f=setTimeout(()=>{fondo();volcado()},120)}).observe(document.querySelector('main'))});
+let rz,w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;clearTimeout(rz);rz=setTimeout(todo,150)});
+})();
+
+</script>
+</body>
+</html>

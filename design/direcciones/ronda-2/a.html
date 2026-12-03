@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección A · Cara y cruz · ronda 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--amarillo:#FFC400;--rojo:#D71921}
+[data-t=claro]{--papel:#FFFFFF;--tinta:#000000;--gris:#6B6B6B;--deco:#BDBDBD}
+[data-t=oscuro]{--papel:#000000;--tinta:#FFFFFF;--gris:#949494;--deco:#424242}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:400 18px/1.5 "Familjen Grotesk",sans-serif;-webkit-font-smoothing:antialiased;perspective:1800px}
+.mono{font-family:"JetBrains Mono",monospace}
+[data-ficha]{background:var(--papel);color:var(--tinta);transform-style:preserve-3d;backface-visibility:hidden}
+[data-ficha].canto{background:var(--amarillo)!important;color:#000}
+a{color:inherit}
+.regla{font:400 13px/1 "JetBrains Mono",monospace;color:var(--deco);white-space:nowrap;overflow:hidden;user-select:none}
+.regla::before{content:"+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+"}
+.envoltura{padding:0 24px}
+.cab{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:72px 0 40px}
+.etq{font:400 12px/1.5 "JetBrains Mono",monospace;color:var(--gris);text-transform:lowercase}
+h2{font:900 clamp(40px,6vw,72px)/1 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:24px}
+.intro h1{font:900 clamp(56px,10vw,150px)/.9 Unbounded,sans-serif;letter-spacing:-.04em}
+.intro p{max-width:40ch;font-size:22px;margin-top:20px}
+.intro em{font-style:normal;background:var(--tinta);color:var(--papel);padding:0 .2em}
+section{padding:56px 0}
+/* paleta */
+.muestras{display:grid;grid-template-columns:2fr 2fr 1fr 1fr 1.3fr 1.3fr;border:1px solid var(--tinta)}
+.muestra{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;border-right:1px solid var(--tinta);font:400 12px/1.5 "JetBrains Mono",monospace}
+.muestra:last-child{border-right:0}
+.muestra b{font-size:14px;display:block}
+/* tipografia */
+.escala{display:grid;gap:0}
+.fila-t{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:22px 0;border-top:1px dashed var(--deco)}
+.t-rotulo{font:900 112px/.9 Unbounded,sans-serif;letter-spacing:-.04em}
+.t-tit{font:700 48px/1.05 Unbounded,sans-serif;letter-spacing:-.02em}
+.t-sub{font:500 26px/1.3 "Familjen Grotesk",sans-serif}
+.t-par{font:400 18px/1.55 "Familjen Grotesk",sans-serif;max-width:60ch}
+.t-mono{font:400 13px/1.5 "JetBrains Mono",monospace;letter-spacing:.02em}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;border:1px solid var(--tinta);overflow:hidden}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;font:400 13px/1 "JetBrains Mono",monospace}
+.hero nav ul{display:flex;gap:20px;list-style:none}
+.hero nav a{text-decoration:none}
+.hero nav a:hover,.hero nav a:focus-visible{text-decoration:underline}
+button.vuelta{white-space:nowrap;font:700 13px/1 "JetBrains Mono",monospace;background:var(--tinta);color:var(--papel);border:0;padding:10px 14px;border-radius:999px;cursor:pointer}
+button.vuelta:focus-visible,a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--amarillo)}
+.rotulo-caja{display:flex;align-items:center;justify-content:center;padding:8px 18px}
+pre.rotulo{font:800 11px/10px "JetBrains Mono",monospace;letter-spacing:0;color:var(--tinta);white-space:pre;user-select:none}
+pre.rotulo span{background:var(--amarillo);color:#000}
+.hero-texto{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;padding:18px;align-items:end}
+.hero-texto h1{font:700 15px/1.3 "JetBrains Mono",monospace;margin-bottom:10px}
+.hero-texto p{font:400 clamp(22px,2.4vw,34px)/1.2 "Familjen Grotesk",sans-serif;max-width:26ch}
+.enlaces{list-style:none;font:400 15px/2 "JetBrains Mono",monospace;justify-self:end;text-align:right}
+.punto{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--rojo);margin-right:.5em;vertical-align:.05em;animation:rec 2s steps(1) infinite}
+@keyframes rec{50%{opacity:0}}
+.estado{font:400 13px/1.4 "JetBrains Mono",monospace;padding:0 18px 14px;color:var(--gris)}
+/* proyecto */
+.proy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--tinta)}
+.proy-txt{padding:24px;border-right:1px solid var(--tinta);display:flex;flex-direction:column;gap:18px}
+.proy-num{font:900 120px/.8 Unbounded,sans-serif;letter-spacing:-.05em}
+.proy-txt h3{font:700 44px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.proy-txt p{max-width:42ch}
+.techs{font:400 13px/1.5 "JetBrains Mono",monospace;color:var(--gris)}
+.proy-ascii{padding:24px;display:flex;flex-direction:column;gap:20px;overflow-x:auto}
+.proy-ascii pre{font:400 14px/1.35 "JetBrains Mono",monospace;white-space:pre}
+.proy-ascii pre .x{background:var(--rojo);color:#fff}
+.lista{list-style:none;border:1px solid var(--tinta);border-top:0;font:400 15px/1 "JetBrains Mono",monospace}
+.lista li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:16px 24px;border-top:1px dashed var(--deco)}
+.lista li:first-child{border-top:0}
+.lista li span:last-child{color:var(--gris)}
+.lista li:hover{background:var(--amarillo);color:#000}
+.lista li:hover span:last-child{color:#000}
+/* movimiento */
+.mov{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.mov ol{padding-left:1.2em;display:grid;gap:14px;max-width:60ch}
+.demo{border:1px solid var(--tinta);min-height:300px;display:grid;place-items:center;perspective:600px}
+.moneda{width:140px;height:140px;position:relative;transform-style:preserve-3d;animation:giro 3.2s cubic-bezier(.7,0,.3,1) infinite}
+.moneda div{position:absolute;inset:0;display:grid;place-items:center;font:900 64px/1 Unbounded,sans-serif;backface-visibility:hidden;border:1px solid #000}
+.moneda .c1{background:#fff;color:#000}
+.moneda .c2{background:#000;color:#fff;transform:rotateY(180deg)}
+@keyframes giro{0%,30%{transform:rotateY(0)}50%,80%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.moneda,.punto{animation:none}html{scroll-behavior:auto}}
+@media (max-width:760px){
+  .envoltura{padding:0 14px}
+  .cab,.fila-t{grid-template-columns:1fr;gap:8px}
+  .muestras{grid-template-columns:1fr 1fr}
+  .muestra{min-height:120px;border-bottom:1px solid var(--tinta)}
+  .t-rotulo{font-size:64px}.t-tit{font-size:32px}
+  .hero nav ul{display:none}
+  .hero-texto{grid-template-columns:1fr}
+  .enlaces{justify-self:start;text-align:left}
+  .proy{grid-template-columns:1fr}
+  .proy-txt{border-right:0;border-bottom:1px solid var(--tinta)}
+  .proy-num{font-size:80px}.proy-txt h3{font-size:32px}
+  .proy-ascii pre{font-size:11px}
+  .mov{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-t="claro">
+
+<div class="envoltura">
+<header class="cab intro" data-ficha>
+  <p class="etq">dirección a<br>ronda 2</p>
+  <div>
+    <h1>Cara y cruz</h1>
+    <p>La página es una moneda hecha de caracteres: <em>al invertir el tema cada bloque gira sobre sí mismo</em> y cae del otro lado, en negativo, con un canto amarillo que solo se ve mientras gira.</p>
+  </div>
+</header>
+<div class="regla"></div>
+
+<section aria-labelledby="pal">
+  <div class="cab" style="padding:0 0 24px" data-ficha>
+    <p class="etq">01 · paleta</p>
+    <h2 id="pal">Paleta</h2>
+  </div>
+  <div class="muestras" data-ficha>
+    <div class="muestra" style="background:#fff;color:#000"><b>#FFFFFF</b>papel en la cara · tinta en la cruz</div>
+    <div class="muestra" style="background:#000;color:#fff"><b>#000000</b>tinta en la cara · papel en la cruz</div>
+    <div class="muestra" style="background:#6B6B6B;color:#fff"><b>#6B6B6B</b>texto secundario · 5,3:1<br>negativo #949494 · 6,9:1</div>
+    <div class="muestra" style="background:#BDBDBD;color:#000"><b>#BDBDBD</b>reglas ASCII · solo decoración<br>negativo #424242</div>
+    <div class="muestra" style="background:#FFC400;color:#000"><b>#FFC400</b>el canto de la moneda y el pincel del cursor · negro encima 13:1</div>
+    <div class="muestra" style="background:#D71921;color:#fff"><b>#D71921</b>punto de grabación y nodos caídos · blanco encima 5,2:1</div>
+  </div>
+</section>
+<div class="regla"></div>
+
+<section aria-labelledby="tipo">
+  <div class="cab" style="padding:0 0 24px" data-ficha>
+    <p class="etq">02 · tipografía<br>escala 1,5 · base 18</p>
+    <h2 id="tipo">Tipografía</h2>
+  </div>
+  <div class="escala" data-ficha>
+    <div class="fila-t"><p class="etq">Unbounded 900 · 112 px · rótulo</p><p class="t-rotulo">Faulín</p></div>
+    <div class="fila-t"><p class="etq">Unbounded 700 · 48 px · titulares</p><p class="t-tit">Un millón de estaciones</p></div>
+    <div class="fila-t"><p class="etq">Familjen Grotesk 500 · 26 px · subtítulo</p><p class="t-sub">Speedups de 4,1×, 3,7× y 29× frente a la versión secuencial</p></div>
+    <div class="fila-t"><p class="etq">Familjen Grotesk 400 · 18 px · párrafo</p><p class="t-par">Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021, con cuatro vistas enlazadas (mapa, diagrama de cuerdas, serie temporal y comparación) y un pipeline en Python sobre datos abiertos.</p></div>
+    <div class="fila-t"><p class="etq">JetBrains Mono 400/700 · 13 px · rótulos y pincel ASCII</p><p class="t-mono">JAVA 21 · GRADLE · DOCKER · OPENMP · MPI · CUDA · D3.JS</p></div>
+  </div>
+</section>
+<div class="regla"></div>
+
+<section aria-labelledby="her">
+  <div class="cab" style="padding:0 0 24px" data-ficha>
+    <p class="etq">03 · hero a tamaño real<br>prueba el botón</p>
+    <h2 id="her">Hero</h2>
+  </div>
+  <div class="hero">
+    <nav data-ficha aria-label="principal">
+      <span>samuel/san-josé-faulín</span>
+      <ul><li><a href="#proy">proyectos</a></li><li><a href="#mov">formación</a></li><li><a href="#her">contacto</a></li></ul>
+      <button class="vuelta" type="button" aria-pressed="false">dar la vuelta ↻</button>
+    </nav>
+    <div class="rotulo-caja" data-ficha><pre class="rotulo" aria-hidden="true" id="rotulo"></pre></div>
+    <div class="hero-texto" data-ficha>
+      <div>
+        <h1>Samuel San José Faulín</h1>
+        <p>Último curso de Ingeniería Informática en la UVa, de intercambio SICUE en la FIB-UPC. Busco prácticas.</p>
+      </div>
+      <ul class="enlaces">
+        <li><span class="punto" aria-hidden="true"></span>disponible para prácticas</li>
+        <li><a href="#">escribirme →</a></li>
+        <li><a href="#">github →</a></li>
+        <li><a href="#">cv.pdf →</a></li>
+      </ul>
+    </div>
+    <p class="estado" data-ficha>el rótulo está pintado con los nombres de sus proyectos · pasa el cursor por encima</p>
+  </div>
+</section>
+<div class="regla"></div>
+
+<section aria-labelledby="proy">
+  <div class="cab" style="padding:0 0 24px" data-ficha>
+    <p class="etq">04 · un proyecto<br>cada uno con su diagrama ASCII</p>
+    <h2 id="proy">Proyecto</h2>
+  </div>
+  <article class="proy" data-ficha>
+    <div class="proy-txt">
+      <p class="proy-num" aria-hidden="true">02</p>
+      <h3>Computación paralela</h3>
+      <p>Simulación de apagones en cascada sobre una red de un millón de estaciones. La misma simulación, paralelizada tres veces y medida contra la versión secuencial.</p>
+      <p class="techs">C · OpenMP · MPI · CUDA</p>
+      <a class="mono" href="#">abrir el repositorio →</a>
+    </div>
+    <div class="proy-ascii">
+<pre aria-label="Esquema de la red: una estación cae y arrastra a sus vecinas">o---o---o---o---o---o---o
+|   |   |   |   |   |   |
+o---o---<span class="x">X</span>---<span class="x">X</span>---o---o---o
+|   |   |   |   |   |   |
+o---<span class="x">X</span>---<span class="x">X</span>---<span class="x">X</span>---<span class="x">X</span>---o---o
+|   |   |   |   |   |   |
+o---o---<span class="x">X</span>---o---o---o---o</pre>
+<pre aria-label="Speedups: OpenMP 4,1 veces, MPI 3,7 veces, CUDA 29 veces">secuencial |#                    1,0×
+OpenMP     |####                 4,1×
+MPI        |####                 3,7×
+CUDA       |#################### 29×</pre>
+    </div>
+  </article>
+  <ul class="lista" data-ficha>
+    <li><span>01</span><span>RMImon</span><span>Java RMI · CTF</span></li>
+    <li><span>03</span><span>Movilidad urbana</span><span>D3.js · Python</span></li>
+    <li><span>04</span><span>Drafty</span><span>Java EE · JWT</span></li>
+  </ul>
+</section>
+<div class="regla"></div>
+
+<section aria-labelledby="mov" id="mov-s">
+  <div class="cab" style="padding:0 0 24px" data-ficha>
+    <p class="etq">05 · movimiento<br>un gesto grande, el resto quieto</p>
+    <h2 id="mov">Movimiento</h2>
+  </div>
+  <div class="mov" data-ficha>
+    <ol>
+      <li><b>La vuelta.</b> Al invertir el tema cada bloque gira 180° sobre su eje vertical, uno detrás de otro en el orden de lectura (70 ms entre bloques). A 90° se ve de canto, en amarillo, y cae del otro lado en negativo. Durante medio segundo la página es un tablero de bloques blancos y negros.</li>
+      <li><b>El rótulo se escribe.</b> Al cargar, el nombre en ASCII aparece columna a columna, como una impresora de líneas. Los caracteres no son ruido: son los nombres de sus proyectos en bucle.</li>
+      <li><b>Pincel amarillo.</b> El cursor sobre el rótulo pinta de amarillo los caracteres que toca. Es el único sitio donde el amarillo aparece sin invertir.</li>
+      <li><b>Punto rojo.</b> Junto a «disponible para prácticas» parpadea un punto rojo, como el de grabación de un móvil Nothing.</li>
+      <li><b>Sin movimiento reducido.</b> Con <code>prefers-reduced-motion</code> el tema cambia de golpe, el rótulo aparece entero y el punto no parpadea.</li>
+    </ol>
+    <div class="demo" aria-hidden="true"><div class="moneda"><div class="c1">S</div><div class="c2">S</div></div></div>
+  </div>
+</section>
+</div>
+
+<script>
+(()=>{
+const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pre=document.getElementById('rotulo');
+const pincel='RMIMON·OPENMP·MPI·CUDA·D3.JS·DRAFTY·JWT·ECORIDESHARING·JUNIT·UVASH·';
+let celdas=[];
+function pintar(){
+  const cw=parseFloat(getComputedStyle(pre).fontSize)*.6,lhpx=parseFloat(getComputedStyle(pre).lineHeight);
+  pre.dataset.cw=cw;pre.dataset.lh=lhpx;
+  const ancho=pre.parentElement.clientWidth-36;
+  const cols=Math.max(30,Math.floor(ancho/cw));
+  const lineas=cols<110?['SAM','UEL','FAU','LÍN']:['SAMUEL','FAULÍN'];
+  const asp=cw/lhpx;
+  const c=document.createElement('canvas');let x=c.getContext('2d');
+  x.font='900 100px Unbounded';const w=Math.max(...lineas.map(t=>x.measureText(t).width));
+  const fs=100*cols*.98/w,lh=fs*.86;const filas=Math.ceil(lh*asp*lineas.length+fs*.1*asp)+1;
+  c.width=cols;c.height=filas;x=c.getContext('2d');x.fillStyle='#000';x.font=`900 ${fs}px Unbounded`;x.scale(1,asp);
+  lineas.forEach((t,i)=>x.fillText(t,(cols-x.measureText(t).width)/2,i*lh+fs*.83));
+  const d=x.getImageData(0,0,cols,filas).data;let k=0,s='';celdas=[];
+  for(let y=0;y<filas;y++){for(let i=0;i<cols;i++){const a=d[(y*cols+i)*4+3];
+    let ch=' ';if(a>200){ch=pincel[k++%pincel.length]}else if(a>90){ch=':'}else if(a>20){ch='.'}
+    s+=ch}s+='\n'}
+  pre.textContent=s;pre.dataset.base=s;
+}
+function escribir(){
+  if(reducido)return;
+  const base=pre.dataset.base.split('\n');const cols=base[0].length;let c=0;
+  const t=setInterval(()=>{c+=3;pre.textContent=base.map(l=>l.slice(0,c)).join('\n');if(c>=cols){clearInterval(t);pre.textContent=pre.dataset.base}},16);
+}
+document.fonts.load('900 40px Unbounded').then(()=>{pintar();escribir()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(pintar,150)});
+pre.parentElement.addEventListener('pointermove',e=>{
+  const r=pre.getBoundingClientRect();const cx=Math.floor((e.clientX-r.left)/pre.dataset.cw),cy=Math.floor((e.clientY-r.top)/pre.dataset.lh);
+  const ls=pre.dataset.base.split('\n');
+  pre.innerHTML=ls.map((l,y)=>[...l].map((ch,i)=>{const esc=ch.replace('&','&amp;').replace('<','&lt;');return (ch!==' '&&Math.hypot((i-cx)*.66,y-cy)<4)?'<span>'+esc+'</span>':esc}).join('')).join('\n');
+});
+pre.parentElement.addEventListener('pointerleave',()=>{pre.textContent=pre.dataset.base});
+const btn=document.querySelector('.vuelta');
+const sistema=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';
+const fichas=[...document.querySelectorAll('[data-ficha]')];
+function aplicar(t){document.body.dataset.t=t;fichas.forEach(f=>f.dataset.t=t);btn.setAttribute('aria-pressed',t!==sistema)}
+aplicar(sistema);
+btn.addEventListener('click',()=>{
+  const nuevo=document.body.dataset.t==='claro'?'oscuro':'claro';
+  if(reducido){aplicar(nuevo);return}
+  setTimeout(()=>{document.body.dataset.t=nuevo},fichas.length*35);
+  fichas.forEach((f,i)=>setTimeout(()=>{
+    f.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)'}],{duration:200,easing:'cubic-bezier(.6,0,1,1)'}).onfinish=()=>{
+      f.classList.add('canto');f.dataset.t=nuevo;
+      setTimeout(()=>f.classList.remove('canto'),60);
+      f.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],{duration:260,easing:'cubic-bezier(0,0,.3,1.2)'});
+    };
+  },i*70));
+  btn.setAttribute('aria-pressed',nuevo!==sistema);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de arte en texto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taller técnico, claro, sin adornos; la imagen manda.
+   IDEA: una mesa de luz de impresor que compara pruebas de la misma plancha.
+   PICTURE: el propio render en texto, grande, sobre fondo de terminal.
+   COLOUR and TYPE: blanco y negro con un único azul de señal; Figtree para la interfaz, JetBrains Mono para el arte.
+   LAYOUT: controles arriba en una franja, lienzo a todo el ancho, rejilla variable debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f4);--mute:light-dark(#5b636d,#9aa4ae);--line:light-dark(#dde2e7,#262c33);--chip:light-dark(#f1f3f5,#171b21);--acc:#0a5cff;--accInk:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto}
+.ctrl{display:grid;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{font-size:13px;color:var(--mute);width:84px;flex:none}
+button,.file{font:600 14px Figtree,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.file{display:inline-flex;align-items:center}.file input{display:none}
+.sl{display:flex;align-items:center;gap:8px;flex:1 1 220px}
+.sl span{font-size:13px;color:var(--mute);white-space:nowrap}.sl b{font:600 13px 'JetBrains Mono',monospace;min-width:34px;text-align:right}
+input[type=range]{flex:1;accent-color:var(--acc);min-height:32px}
+select{font:600 14px Figtree,sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 10px}
+.stage{background:#0b0d10;border-radius:14px;padding:14px;margin-top:18px}
+.paper .stage{background:#fff;border:1px solid var(--line)}
+canvas{display:block;width:100%}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-top:12px}
+.meta p{margin:0;max-width:75ch}.meta small{color:var(--mute);font:13px 'JetBrains Mono',monospace}
+.grid{display:grid;gap:14px;margin-top:18px}
+.tile{background:#0b0d10;border-radius:12px;padding:10px;color:#eef1f4}
+.paper .tile{background:#fff;color:#111;border:1px solid var(--line)}
+.tile header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;font-size:14px}
+.tile header button{min-height:32px;font-size:13px;padding:0 10px;background:transparent;color:inherit;border-color:#3a414a}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(max-width:600px){.lab{width:100%}.grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="band wrap">
+  <h1>Taller de arte en texto</h1>
+  <p class="sub">El mismo objeto convertido a texto con diez técnicas distintas, para comparar nitidez y tono. Todo se calcula aquí mismo y puedes copiar el texto de cada resultado.</p>
+</div>
+<div class="band wrap" style="padding-top:0">
+  <div class="ctrl">
+    <div class="row"><span class="lab">Objeto</span><div class="row" id="objs"></div>
+      <label class="file">Tu imagen<input type="file" id="file" accept="image/*"></label></div>
+    <div class="row"><span class="lab">Vista</span>
+      <button id="vSingle" aria-pressed="true">Uno a uno</button><button id="vGrid" aria-pressed="false">Rejilla</button>
+      <select id="perRow" aria-label="Estilos por fila" hidden><option value="2">2 por fila</option><option value="3" selected>3 por fila</option><option value="4">4 por fila</option></select>
+      <button id="allOn" hidden>Todos</button><button id="allOff" hidden>Ninguno</button></div>
+    <div class="row"><span class="lab" id="styLab">Estilo</span><div class="row" id="stys"></div></div>
+    <div class="row">
+      <label class="sl"><span>Columnas</span><input type="range" id="cols" min="24" max="180" step="1" value="90"><b id="colsV">90</b></label>
+      <label class="sl"><span>Contraste</span><input type="range" id="con" min="-50" max="80" step="1" value="0"><b id="conV">0</b></label>
+      <label class="sl"><span>Luz (3D)</span><input type="range" id="light" min="0" max="360" step="5" value="210"><b id="lightV">210°</b></label>
+    </div>
+    <div class="row">
+      <label class="sl"><span>Realce (por forma)</span><input type="range" id="enh" min="1" max="3" step="0.1" value="1.8"><b id="enhV">1.8</b></label>
+      <label class="sl" style="flex:0 1 auto"><span>Tramado</span><select id="dith"><option value="atk" selected>Atkinson</option><option value="fs">Floyd–Steinberg</option><option value="bayer">Bayer</option><option value="none">Sin tramado</option></select></label>
+      <label class="sl" style="flex:0 1 auto"><span>Fondo</span><select id="bg"><option value="term">Terminal (claro sobre negro)</option><option value="paper">Papel (negro sobre blanco)</option></select></label>
+    </div>
+  </div>
+
+  <section id="single">
+    <div class="stage"><canvas id="big" aria-label="Resultado en texto"></canvas></div>
+    <div class="meta"><p id="desc"></p><div class="row"><small id="info"></small><button id="copy">Copiar texto</button></div></div>
+    <p class="note">Flechas izquierda y derecha: estilo anterior o siguiente. Los bloques y el Braille se dibujan con su forma exacta, como en un terminal; al copiar obtienes los caracteres reales.</p>
+  </section>
+  <section id="gridSec" hidden><div class="grid" id="grid"></div></section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const FONT="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace", ASP=0.5;
+const R10=" .:-=+*#%@";
+const R70=" .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+const SH=" ░▒▓█";
+const QD=[' ','▘','▝','▀','▖','▌','▞','▛','▗','▚','▐','▜','▄','▙','▟','█'];
+const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
+const STY=[
+ {id:'r10',n:'Rampa corta',d:'Rampa de 10 caracteres de Paul Bourke. Un solo gris por carácter: rápida, pero con bordes en escalera.'},
+ {id:'r70',n:'Rampa 70',d:'La rampa larga de Bourke, con 70 niveles. Su orden no se midió con esta fuente, así que algunos saltos de gris son irregulares.'},
+ {id:'meas',n:'Rampa medida',d:'Mide la tinta real de los 95 caracteres ASCII en esta fuente y coloca en cada celda el que más se acerca a su gris.'},
+ {id:'shade',n:'Sombras ░▒▓',d:'Caracteres de sombra de Unicode. Solo 5 niveles; da un aspecto compacto y retro.'},
+ {id:'half',n:'Medio bloque ▀▄',d:'Dos píxeles por carácter (1×2). Imágenes cuadradas y limpias, pero de poca resolución horizontal.'},
+ {id:'quad',n:'Cuadrantes ▚',d:'Cuatro subpíxeles por carácter (2×2). El tono sale del tramado.'},
+ {id:'sext',n:'Sextantes 🬗',d:'Seis subpíxeles (2×3), heredados del teletexto (Unicode 13). Al copiar necesitas una fuente que los tenga, como Cascadia o Iosevka.'},
+ {id:'brl',n:'Braille ⣿',d:'Ocho puntos por carácter (2×4): la mayor resolución en blanco y negro. El gris se consigue con tramado.'},
+ {id:'edge',n:'Bordes orientados',d:'Al estilo del shader de Acerola: rampa para el relleno y / | - \\ donde el detector de bordes encuentra un contorno.'},
+ {id:'shape',n:'Por forma',d:'Al estilo de Alex Harri: compara la tinta de cada letra en 6 zonas con las mismas zonas de la celda y elige la que más se parece. Bordes nítidos solo con ASCII.'}];
+const OBJ=[['sphere','Esfera'],['cube','Cubo'],['torus','Toro'],['text','Texto'],['logo','Logo'],['face','Cara'],['chart','Carta de prueba']];
+const st={obj:'sphere',view:'single',sty:'shape',on:new Set(STY.map(s=>s.id)),cols:90,con:0,light:210,enh:1.8,dith:'atk',bg:'term',per:3,upload:null};
+const $=id=>document.getElementById(id);
+
+/* ---------- fuentes de imagen ---------- */
+const SW=480,SHh=360;
+function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}
+function rot(p,a,b){let [x,y,z]=p;let c=Math.cos(a),s=Math.sin(a);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(b);s=Math.sin(b);[x,z]=[x*c+z*s,-x*s+z*c];return [x,y,z]}
+function march(sdf){
+ const out=new Float32Array(SW*SHh),a=st.light*Math.PI/180,L=norm([Math.cos(a),0.7,-0.55+0.45*Math.sin(a)]),e=0.0015;
+ for(let j=0;j<SHh;j++)for(let i=0;i<SW;i++){
+  const d=norm([(i-SW/2)/(SHh/2),-(j-SHh/2)/(SHh/2),2.2]);let t=0,hit=false,p;
+  for(let k=0;k<90&&t<9;k++){p=[d[0]*t,d[1]*t,d[2]*t-4.6];const h=sdf(p);if(h<0.001){hit=true;break}t+=h}
+  if(!hit){out[j*SW+i]=0.015*(j/SHh);continue}
+  const n=norm([sdf([p[0]+e,p[1],p[2]])-sdf([p[0]-e,p[1],p[2]]),sdf([p[0],p[1]+e,p[2]])-sdf([p[0],p[1]-e,p[2]]),sdf([p[0],p[1],p[2]+e])-sdf([p[0],p[1],p[2]-e])]);
+  const df=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);const hv=norm([L[0]-d[0],L[1]-d[1],L[2]-d[2]]);
+  const sp=Math.pow(Math.max(0,n[0]*hv[0]+n[1]*hv[1]+n[2]*hv[2]),36);
+  out[j*SW+i]=Math.min(1,0.06+0.78*df+0.55*sp)}
+ return {w:SW,h:SHh,lum:out}}
+function canvasSrc(draw,w=SW,h=SHh){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);draw(x,w,h);return lumOf(x,w,h)}
+function lumOf(x,w,h){const d=x.getImageData(0,0,w,h).data,l=new Float32Array(w*h);for(let i=0;i<w*h;i++)l[i]=(0.2126*d[i*4]+0.7152*d[i*4+1]+0.0722*d[i*4+2])/255;return {w,h,lum:l}}
+const SRC={
+ sphere:()=>march(p=>Math.hypot(...p)-1.25),
+ cube:()=>march(p=>{const q=rot(p,0.62,0.78).map(v=>Math.abs(v)-0.95);return Math.hypot(...q.map(v=>Math.max(v,0)))+Math.min(Math.max(...q),0)-0.04}),
+ torus:()=>march(p=>{const q=rot(p,1.1,0.35);return Math.hypot(Math.hypot(q[0],q[2])-1.15,q[1])-0.45}),
+ text:()=>canvasSrc((x,w,h)=>{x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font="800 190px Figtree,sans-serif";x.fillText('Aa&',w/2,h*0.42);x.font="600 46px Figtree,sans-serif";x.fillText('texto pequeño 123',w/2,h*0.85)}),
+ logo:()=>canvasSrc((x,w,h)=>{x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=22;x.beginPath();x.arc(w/2,h/2,140,0,7);x.stroke();x.beginPath();x.moveTo(w/2-45,h/2-80);x.lineTo(w/2+80,h/2);x.lineTo(w/2-45,h/2+80);x.closePath();x.fill();x.fillStyle='#888';x.beginPath();x.arc(w/2,h/2,105,0,7);x.lineWidth=6;x.strokeStyle='#888';x.stroke()}),
+ face:()=>canvasSrc((x,w,h)=>{const E=(cx,cy,rx,ry,f)=>{x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fillStyle=f;x.fill()};
+  x.fillStyle='#030303';x.fillRect(0,0,w,h);E(240,410,200,95,'#5a5a5a');x.fillStyle='#8c8c8c';x.fillRect(205,250,70,90);
+  E(240,160,125,150,'#2a2a2a');E(130,190,16,28,'#9a9a9a');E(350,190,16,28,'#9a9a9a');
+  const g=x.createRadialGradient(205,140,10,240,180,150);g.addColorStop(0,'#e6e6e6');g.addColorStop(1,'#6e6e6e');E(240,180,108,132,g);
+  E(240,72,112,48,'#262626');E(200,172,22,12,'#f6f6f6');E(282,172,22,12,'#f6f6f6');E(202,172,8,8,'#111');E(284,172,8,8,'#111');
+  x.strokeStyle='#222';x.lineCap='round';x.lineWidth=8;x.beginPath();x.moveTo(176,148);x.quadraticCurveTo(200,136,222,146);x.moveTo(258,146);x.quadraticCurveTo(282,136,306,148);x.stroke();
+  x.strokeStyle='#555';x.lineWidth=5;x.beginPath();x.moveTo(242,185);x.lineTo(230,228);x.lineTo(250,232);x.stroke();
+  x.strokeStyle='#3a3a3a';x.lineWidth=7;x.beginPath();x.moveTo(205,262);x.quadraticCurveTo(242,286,280,262);x.stroke()}),
+ chart:()=>canvasSrc((x,w,h)=>{const g=x.createLinearGradient(20,0,w-20,0);g.addColorStop(0,'#000');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(20,16,w-40,70);
+  for(let i=0;i<10;i++){const v=Math.round(i/9*255);x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(20+i*(w-40)/10,98,(w-40)/10,52)}
+  x.fillStyle='#fff';for(let i=0;i<6;i++)x.fillRect(30+i*34,175,1+i,165);
+  x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(130,255,30,0,7);x.stroke();
+  const cx=360,cy=258,r=88;x.fillStyle='#fff';for(let k=0;k<24;k+=2){x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,k/24*Math.PI*2,(k+1)/24*Math.PI*2);x.closePath();x.fill()}})};
+
+/* ---------- medición de glifos en esta fuente ---------- */
+let GL=null;
+function measure(){
+ const gw=30,gh=60,c=document.createElement('canvas');c.width=gw;c.height=gh;const x=c.getContext('2d',{willReadFrequently:true});
+ x.font=`${gw/0.6}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';const g=[];
+ for(let k=32;k<127;k++){const ch=String.fromCharCode(k);x.clearRect(0,0,gw,gh);x.fillStyle='#fff';x.fillText(ch,gw/2,gh/2);
+  const d=x.getImageData(0,0,gw,gh).data,v=[0,0,0,0,0,0];let ink=0;
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const a=d[(j*gw+i)*4+3]/255;ink+=a;v[Math.min(2,Math.floor(j/(gh/3)))*2+(i<gw/2?0:1)]+=a}
+  g.push({ch,ink:ink/(gw*gh),v:v.map(a=>a/(gw*gh/6))})}
+ const mi=Math.max(...g.map(q=>q.ink));g.forEach(q=>q.ni=q.ink/mi);
+ for(let d=0;d<6;d++){const m=Math.max(...g.map(q=>q.v[d]));g.forEach(q=>q.v[d]/=m)}
+ const lut=[];for(let i=0;i<256;i++){const t=i/255;let b=g[0],bd=9;for(const q of g){const dd=Math.abs(q.ni-t);if(dd<bd){bd=dd;b=q}}lut.push(b.ch)}
+ GL={g,lut}}
+
+/* ---------- preparación: tinta + integral + gradientes ---------- */
+let base=null,prep=null;
+function getBase(){if(st.upload)return st.upload;return SRC[st.obj]()}
+function prepare(){
+ const {w,h,lum}=base,k=Math.pow(2,st.con/40),ink=new Float32Array(w*h);
+ for(let i=0;i<w*h;i++){let v=(lum[i]-0.5)*k+0.5;v=v<0?0:v>1?1:v;ink[i]=st.bg==='term'?v:1-v}
+ const I=new Float64Array((w+1)*(h+1));
+ for(let j=0;j<h;j++){let r=0;for(let i=0;i<w;i++){r+=ink[j*w+i];I[(j+1)*(w+1)+i+1]=I[j*(w+1)+i+1]+r}}
+ const bl=new Float32Array(w*h);for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){let s=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)s+=ink[(j+b)*w+i+a];bl[j*w+i]=s/9}
+ const gx=new Float32Array(w*h),gy=new Float32Array(w*h);
+ for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const p=(a,b)=>bl[(j+b)*w+i+a];
+  gx[j*w+i]=p(1,-1)+2*p(1,0)+p(1,1)-p(-1,-1)-2*p(-1,0)-p(-1,1);gy[j*w+i]=p(-1,1)+2*p(0,1)+p(1,1)-p(-1,-1)-2*p(0,-1)-p(1,-1)}
+ prep={w,h,I,gx,gy}}
+function box(x0,y0,x1,y1){const {w,h,I}=prep;x0=Math.max(0,Math.min(w-1,Math.round(x0)));y0=Math.max(0,Math.min(h-1,Math.round(y0)));
+ x1=Math.max(x0+1,Math.min(w,Math.round(x1)));y1=Math.max(y0+1,Math.min(h,Math.round(y1)));const W=w+1;
+ return (I[y1*W+x1]-I[y0*W+x1]-I[y1*W+x0]+I[y0*W+x0])/((x1-x0)*(y1-y0))}
+
+/* ---------- tramado ---------- */
+function dither(a,w,h,m){const o=new Uint8Array(w*h);
+ if(m==='none'||m==='bayer'){for(let j=0;j<h;j++)for(let i=0;i<w;i++)o[j*w+i]=a[j*w+i]>(m==='none'?0.5:B4[(j%4)*4+i%4])?1:0;return o}
+ const e=Float32Array.from(a),add=(i,j,v)=>{if(i>=0&&i<w&&j<h)e[j*w+i]+=v};
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=e[j*w+i],b=v>0.5?1:0;o[j*w+i]=b;const r=v-b;
+  if(m==='fs'){add(i+1,j,r*7/16);add(i-1,j+1,r*3/16);add(i,j+1,r*5/16);add(i+1,j+1,r/16)}
+  else{const q=r/8;add(i+1,j,q);add(i+2,j,q);add(i-1,j+1,q);add(i,j+1,q);add(i+1,j+1,q);add(i,j+2,q)}}
+ return o}
+
+/* ---------- conversión ---------- */
+const SUB={half:[1,2],quad:[2,2],sext:[2,3],brl:[2,4]};
+function convert(id){
+ const {w,h}=prep,C=st.cols,cw=w/C,chh=cw/ASP,R=Math.max(2,Math.floor(h/chh)),y0=(h-R*chh)/2,cells=[];let text='';
+ if(SUB[id]){const [sx,sy]=SUB[id],SWd=C*sx,SHd=R*sy,a=new Float32Array(SWd*SHd);
+  for(let j=0;j<SHd;j++)for(let i=0;i<SWd;i++)a[j*SWd+i]=box(i*cw/sx,y0+j*chh/sy,(i+1)*cw/sx,y0+(j+1)*chh/sy);
+  const b=dither(a,SWd,SHd,st.dith);
+  for(let r=0;r<R;r++){for(let c=0;c<C;c++){const bits=[];for(let yy=0;yy<sy;yy++)for(let xx=0;xx<sx;xx++)bits.push(b[(r*sy+yy)*SWd+c*sx+xx]);
+   cells.push(bits);let ch;
+   if(id==='half')ch=[' ','▀','▄','█'][bits[0]+2*bits[1]];
+   else if(id==='quad')ch=QD[bits[0]+2*bits[1]+4*bits[2]+8*bits[3]];
+   else if(id==='sext'){const p=bits.reduce((s,v,i)=>s+(v<<i),0);ch=p===0?' ':p===63?'█':p===21?'▌':p===42?'▐':String.fromCodePoint(0x1FB00+p-1-(p>21)-(p>42))}
+   else{const M=[0,3,1,4,2,5,6,7];let cp=0;bits.forEach((v,i)=>{if(v)cp|=1<<M[i]});ch=String.fromCharCode(0x2800+cp)}
+   text+=ch}text+='\n'}
+  return {C,R,cells,text,sub:[sx,sy]}}
+ const out=[];
+ for(let r=0;r<R;r++){for(let c=0;c<C;c++){const X=c*cw,Y=y0+r*chh;let ch;
+  if(id==='shape'){const v=[];for(let k=0;k<6;k++){const qx=k%2,qy=Math.floor(k/2);v.push(box(X+qx*cw/2,Y+qy*chh/3,X+(qx+1)*cw/2,Y+(qy+1)*chh/3))}
+   const m=Math.max(...v);if(m>0)for(let k=0;k<6;k++)v[k]=Math.pow(v[k]/m,st.enh)*m;
+   let best=' ',bd=1e9;for(const q of GL.g){let d=0;for(let k=0;k<6;k++){const t=q.v[k]-v[k];d+=t*t}if(d<bd){bd=d;best=q.ch}}ch=best}
+  else if(id==='edge'){const {gx,gy,w:pw}=prep;let C2=0,S2=0,n=0,area=0;
+   for(let j=Math.floor(Y);j<Math.min(h,Y+chh);j++)for(let i=Math.floor(X);i<Math.min(w,X+cw);i++){area++;const a=gx[j*pw+i],b=gy[j*pw+i],mg=Math.hypot(a,b);
+    if(mg>0.45){n++;const an=Math.atan2(-a,-b);C2+=Math.cos(2*an)*mg;S2+=Math.sin(2*an)*mg}}
+   if(area&&n/area>0.12){let an=Math.atan2(S2,C2)/2;if(an<0)an+=Math.PI;const k=Math.round(an/(Math.PI/4))%4;ch=['-','/','|','\\'][k]}
+   else{const v=box(X,Y,X+cw,Y+chh);ch=R10[Math.min(9,Math.round(v*9))]}}
+  else{const v=box(X,Y,X+cw,Y+chh);
+   if(id==='r10')ch=R10[Math.min(9,Math.round(v*9))];
+   else if(id==='r70'){const s=R70;ch=s[Math.min(s.length-1,Math.round(v*(s.length-1)))]}
+   else if(id==='shade')ch=SH[Math.min(4,Math.round(v*4))];
+   else ch=GL.lut[Math.min(255,Math.round(v*255))]}
+  out.push(ch);text+=ch}text+='\n'}
+ return {C,R,chars:out,text}}
+
+/* ---------- dibujo ---------- */
+function draw(cv,res){
+ const dpr=window.devicePixelRatio||1,Wc=cv.clientWidth||600,cw=Wc/res.C,chh=cw/ASP,Hc=Math.round(chh*res.R);
+ cv.style.height=Hc+'px';cv.width=Math.round(Wc*dpr);cv.height=Math.round(Hc*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ const term=st.bg==='term';x.fillStyle=term?'#0b0d10':'#ffffff';x.fillRect(0,0,Wc,Hc);x.fillStyle=term?'#eef1f4':'#111418';
+ if(res.sub){const [sx,sy]=res.sub,bw=cw/sx,bh=chh/sy,isB=sx===2&&sy===4,rad=Math.min(bw,bh)*0.36;
+  res.cells.forEach((bits,k)=>{const c=k%res.C,r=Math.floor(k/res.C);bits.forEach((v,i)=>{if(!v)return;const xx=i%sx,yy=Math.floor(i/sx);
+   if(isB){x.beginPath();x.arc(c*cw+(xx+.5)*bw,r*chh+(yy+.5)*bh,rad,0,7);x.fill()}
+   else{const X0=Math.floor(c*cw+xx*bw),Y0=Math.floor(r*chh+yy*bh);x.fillRect(X0,Y0,Math.ceil(c*cw+(xx+1)*bw)-X0,Math.ceil(r*chh+(yy+1)*bh)-Y0)}})});return}
+ x.font=`${cw/0.6}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';
+ res.chars.forEach((ch,k)=>{if(ch===' ')return;const c=k%res.C,r=Math.floor(k/res.C);x.fillText(ch,c*cw+cw/2,r*chh+chh/2)})}
+
+/* ---------- interfaz ---------- */
+let lastText='',raf=0,needBase=true;
+function schedule(rebase){needBase=needBase||rebase;cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+function render(){
+ if(needBase){base=getBase();needBase=false}prepare();
+ document.body.classList.toggle('paper',st.bg==='paper');
+ if(st.view==='single'){const res=convert(st.sty);draw($('big'),res);lastText=res.text;const s=STY.find(q=>q.id===st.sty);
+  $('desc').textContent=s.d;const sb=SUB[st.sty];$('info').textContent=`${res.C}×${res.R} caracteres`+(sb?` · ${res.C*sb[0]}×${res.R*sb[1]} puntos`:'')}
+ else{const g=$('grid');g.style.gridTemplateColumns=`repeat(${st.per},minmax(0,1fr))`;const ids=STY.filter(s=>st.on.has(s.id));
+  if(!ids.length){g.innerHTML='<p class="note">Activa al menos un estilo arriba para compararlo.</p>';return}
+  g.innerHTML=ids.map(s=>`<div class="tile"><header><span>${s.n}</span><button data-big="${s.id}">Ver grande</button></header><canvas data-c="${s.id}"></canvas></div>`).join('');
+  ids.forEach(s=>draw(g.querySelector(`[data-c="${s.id}"]`),convert(s.id)))}}
+function paintButtons(){
+ $('objs').innerHTML=OBJ.map(([id,n])=>`<button data-o="${id}" aria-pressed="${!st.upload&&st.obj===id}">${n}</button>`).join('');
+ $('stys').innerHTML=STY.map(s=>`<button data-s="${s.id}" aria-pressed="${st.view==='single'?st.sty===s.id:st.on.has(s.id)}">${s.n}</button>`).join('');
+ $('vSingle').setAttribute('aria-pressed',st.view==='single');$('vGrid').setAttribute('aria-pressed',st.view==='grid');
+ ['perRow','allOn','allOff'].forEach(i=>$(i).hidden=st.view!=='grid');$('styLab').textContent=st.view==='grid'?'Comparar':'Estilo';
+ $('single').hidden=st.view!=='single';$('gridSec').hidden=st.view!=='grid'}
+function setView(v){st.view=v;paintButtons();schedule(false)}
+$('objs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;st.obj=b.dataset.o;st.upload=null;$('file').value='';paintButtons();schedule(true)});
+$('stys').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
+ if(st.view==='single')st.sty=id;else st.on.has(id)?st.on.delete(id):st.on.add(id);paintButtons();schedule(false)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;st.sty=b.dataset.big;setView('single');window.scrollTo({top:$('single').offsetTop-20})});
+$('vSingle').onclick=()=>setView('single');$('vGrid').onclick=()=>setView('grid');
+$('allOn').onclick=()=>{STY.forEach(s=>st.on.add(s.id));paintButtons();schedule(false)};$('allOff').onclick=()=>{st.on.clear();paintButtons();schedule(false)};
+$('perRow').onchange=e=>{st.per=+e.target.value;schedule(false)};
+const sl=(id,key,fmt,rebase)=>{$(id).addEventListener('input',e=>{st[key]=+e.target.value;$(id+'V').textContent=fmt(st[key]);schedule(rebase)})};
+sl('cols','cols',v=>v,false);sl('con','con',v=>v,false);sl('enh','enh',v=>v.toFixed(1),false);
+$('light').addEventListener('input',e=>{st.light=+e.target.value;$('lightV').textContent=st.light+'°'});
+$('light').addEventListener('change',()=>schedule(['sphere','cube','torus'].includes(st.obj)&&!st.upload));
+$('dith').onchange=e=>{st.dith=e.target.value;schedule(false)};$('bg').onchange=e=>{st.bg=e.target.value;schedule(false)};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const w=480,h=Math.max(60,Math.min(900,Math.round(w*im.height/im.width)));
+ st.upload=canvasSrc(x=>x.drawImage(im,0,0,w,h),w,h);URL.revokeObjectURL(im.src);paintButtons();schedule(true)};im.src=URL.createObjectURL(f)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);toast('Texto copiado')}catch(_){toast('Tu navegador no deja copiar aquí')}};
+function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,1600)}
+document.addEventListener('keydown',e=>{if(st.view!=='single'||/INPUT|SELECT/.test(document.activeElement.tagName))return;
+ const i=STY.findIndex(s=>s.id===st.sty);if(e.key==='ArrowRight'){st.sty=STY[(i+1)%STY.length].id}else if(e.key==='ArrowLeft'){st.sty=STY[(i-1+STY.length)%STY.length].id}else return;paintButtons();schedule(false)});
+const ro=new ResizeObserver(()=>schedule(false));ro.observe(document.querySelector('.wrap'));
+paintButtons();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{measure();schedule(true)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección C · Volcado · ronda 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&family=Spline+Sans+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--amarillo:#FFC400;--rojo:#D71921}
+[data-t=claro]{--papel:#FFFFFF;--tinta:#000000;--gris:#6B6B6B;--deco:#B8B8B8}
+[data-t=oscuro]{--papel:#000000;--tinta:#FFFFFF;--gris:#949494;--deco:#474747}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:400 16px/1.55 "Spline Sans Mono",monospace;-webkit-font-smoothing:antialiased}
+::selection{background:var(--amarillo);color:#000}
+a{color:inherit}
+.fila{display:grid;grid-template-columns:96px minmax(0,380px) minmax(0,1fr);gap:28px;padding:10px 24px;background:var(--papel);color:var(--tinta);border-top:1px solid var(--deco)}
+.fila.scan{background:var(--amarillo)!important;color:#000!important}
+.fila.scan .hex,.fila.scan .off{color:#000!important}
+.off{font-size:12px;color:var(--gris);padding-top:4px}
+.hex{font-size:12px;line-height:1.7;color:var(--deco);white-space:pre;overflow:hidden;user-select:none;padding-top:2px}
+.hex b{font-weight:400;background:var(--rojo);color:#fff}
+.txt{min-width:0}
+.cabecera{position:sticky;top:0;z-index:5;font-size:12px;color:var(--gris);border-top:0;border-bottom:1px solid var(--tinta)}
+.cabecera .txt{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.cabecera .hex{color:var(--gris)}
+.rot{font:400 clamp(60px,10.5vw,168px)/.86 "Tilt Warp",sans-serif;letter-spacing:-.02em}
+.tit{font:400 clamp(40px,5.5vw,80px)/.95 "Tilt Warp",sans-serif;letter-spacing:-.01em}
+.etq{font-size:12px;color:var(--gris)}
+p.idea{font-size:20px;max-width:46ch;margin-top:20px}
+section .fila{padding-top:28px;padding-bottom:28px}
+/* paleta */
+.muestras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--tinta)}
+.muestra{padding:14px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.45;border-right:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
+.muestra:nth-child(3n){border-right:0}.muestra:nth-child(n+4){border-bottom:0}
+.muestra b{font:400 30px/1 "Tilt Warp",sans-serif}
+/* tipo */
+.t-rot{font:400 128px/.86 "Tilt Warp",sans-serif}
+.t-tit{font:400 56px/.95 "Tilt Warp",sans-serif}
+.t-sub{font:500 24px/1.3 "Spline Sans Mono",monospace;letter-spacing:-.02em}
+.t-par{font:400 16px/1.6 "Spline Sans Mono",monospace;max-width:62ch}
+.t-nota{font:italic 400 16px/1.5 "Spline Sans Mono",monospace;color:var(--gris)}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;border:1px solid var(--tinta)}
+.hero .fila{flex:0 0 auto}
+.hero .crece{flex:1;align-items:end}
+.hero h1 .rot{display:block}
+.hero p.frase{font:500 clamp(20px,2.2vw,30px)/1.25 "Spline Sans Mono",monospace;letter-spacing:-.02em;max-width:34ch}
+.enlaces{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.enlaces a{font-weight:700}
+button.xor{font:700 12px/1 "Spline Sans Mono",monospace;background:var(--tinta);color:var(--papel);border:0;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--amarillo)}
+.cursor{display:inline-block;width:.3em;height:.78em;margin-left:.08em;background:var(--rojo);vertical-align:0;animation:parp 1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+/* proyecto */
+.proy .txt{display:grid;gap:14px}
+.proy p{max-width:54ch}
+.nota-hex{font-size:13px;color:var(--gris);font-style:italic;max-width:54ch}
+.chip{display:inline-block;background:var(--tinta);color:var(--papel);padding:0 6px}
+.lista .fila{padding-top:14px;padding-bottom:14px}
+.lista .fila:hover{background:var(--amarillo);color:#000}
+.lista .fila:hover .hex,.lista .fila:hover .off{color:#000}
+.lista .txt{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.lista .txt span:first-child{font:400 26px/1 "Tilt Warp",sans-serif}
+.lista .txt span:last-child{font-size:12px;color:var(--gris)}
+.lista .fila:hover .txt span:last-child{color:#000}
+.mov ol{padding-left:1.3em;display:grid;gap:14px;max-width:68ch}
+.demo{border:1px solid var(--tinta);margin-top:24px;font-size:13px;overflow:hidden;max-width:640px}
+.demo div{padding:6px 12px;border-top:1px solid var(--deco);animation:barrido 3s steps(1) infinite;white-space:nowrap;overflow:hidden}
+.demo div:nth-child(2){animation-delay:.12s}.demo div:nth-child(3){animation-delay:.24s}.demo div:nth-child(4){animation-delay:.36s}.demo div:nth-child(5){animation-delay:.48s}
+@keyframes barrido{0%{background:#fff;color:#000}8%{background:#FFC400;color:#000}16%,60%{background:#000;color:#fff}68%{background:#FFC400;color:#000}76%,100%{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){.cursor,.demo div{animation:none}}
+@media (max-width:900px){
+  .fila{grid-template-columns:64px minmax(0,1fr);gap:14px;padding-left:12px;padding-right:12px}
+  .fila .hex{grid-column:2;grid-row:2;font-size:10px;max-height:3.4em}
+  .fila .txt{grid-column:2;grid-row:1}
+  .cabecera .hex{display:none}
+  .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .muestra b{font-size:22px}
+  .fila > .etq:not(.txt){grid-column:2;grid-row:2}
+  .demo div{font-size:11px}
+  .muestra{border-right:1px solid var(--tinta)!important;border-bottom:1px solid var(--tinta)!important}
+  .muestra:nth-child(2n){border-right:0!important}
+  .t-rot{font-size:72px}.t-tit{font-size:38px}
+}
+</style>
+</head>
+<body data-t="claro">
+
+<div class="fila cabecera" data-fila>
+  <span class="off">offset</span>
+  <span class="hex">00 01 02 03 04 05 06 07  08 09 0a 0b 0c 0d 0e 0f</span>
+  <span class="txt"><span>dirección c · ronda 2 · la arriesgada</span><button class="xor" type="button" aria-pressed="false">xor 0xff</button></span>
+</div>
+
+<header class="fila" data-fila>
+  <span class="off">00000000</span><span class="hex" data-de="t0"></span>
+  <div class="txt" id="t0"><h1 class="rot" style="font-size:clamp(60px,9vw,140px)">Volcado</h1>
+  <p class="idea">La página entera es el volcado hexadecimal de sí misma. A la izquierda, los bytes reales de cada texto; a la derecha, la columna que se puede leer. El modo oscuro es literal: XOR 0xFF, todos los bits al revés.</p></div>
+</header>
+
+<section aria-labelledby="pal">
+  <div class="fila" data-fila>
+    <span class="off">00000100</span><span class="hex" data-de="t1"></span>
+    <div class="txt" id="t1"><p class="etq">01 · paleta</p><h2 class="tit" id="pal">Paleta</h2></div>
+  </div>
+  <div class="fila" data-fila>
+    <span class="off">00000140</span><span class="hex" aria-hidden="true">ff ff ff  00 00 00  6b 6b 6b
+b8 b8 b8  ff c4 00  d7 19 21</span>
+    <div class="txt"><div class="muestras">
+      <div class="muestra" style="background:#fff;color:#000"><b>#FFFFFF</b>papel · en el negativo, tinta</div>
+      <div class="muestra" style="background:#000;color:#fff"><b>#000000</b>tinta · en el negativo, papel</div>
+      <div class="muestra" style="background:#6B6B6B;color:#fff"><b>#6B6B6B</b>offsets y notas · 5,3:1 · negativo #949494 6,9:1</div>
+      <div class="muestra" style="background:#B8B8B8;color:#000"><b>#B8B8B8</b>bytes de fondo, solo decoración · negativo #474747</div>
+      <div class="muestra" style="background:#FFC400;color:#000"><b>#FFC400</b>la selección del editor hexadecimal · negro 13:1</div>
+      <div class="muestra" style="background:#D71921;color:#fff"><b>#D71921</b>bytes peligrosos y el cursor · blanco 5,2:1</div>
+    </div></div>
+  </div>
+</section>
+
+<section aria-labelledby="tipo">
+  <div class="fila" data-fila>
+    <span class="off">00000200</span><span class="hex" data-de="t2"></span>
+    <div class="txt" id="t2"><p class="etq">02 · tipografía · escala 1,5 · base 16</p><h2 class="tit" id="tipo">Tipografía</h2></div>
+  </div>
+  <div class="fila" data-fila><span class="off">00000240</span><span class="etq">Tilt Warp · 128 px · rótulo</span><p class="t-rot txt">Faulín</p></div>
+  <div class="fila" data-fila><span class="off">00000280</span><span class="etq">Tilt Warp · 56 px · titulares</span><p class="t-tit txt">Un servidor que se fía de quien no debe</p></div>
+  <div class="fila" data-fila><span class="off">000002c0</span><span class="etq">Spline Sans Mono 500 · 24 px · subtítulo</span><p class="t-sub txt">Speedups de 4,1×, 3,7× y 29× frente a la secuencial</p></div>
+  <div class="fila" data-fila><span class="off">00000300</span><span class="etq">Spline Sans Mono 400 · 16 px · párrafo</span><p class="t-par txt">Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021, con cuatro vistas enlazadas (mapa, diagrama de cuerdas, serie temporal y comparación) y un pipeline en Python sobre datos abiertos.</p></div>
+  <div class="fila" data-fila><span class="off">00000340</span><span class="etq">Spline Sans Mono cursiva · 16 px · notas</span><p class="t-nota txt">ac ed 00 05: así empieza todo objeto Java serializado.</p></div>
+</section>
+
+<section aria-labelledby="her">
+  <div class="fila" data-fila>
+    <span class="off">00000400</span><span class="hex" data-de="t3"></span>
+    <div class="txt" id="t3"><p class="etq">03 · hero a tamaño real · prueba «xor 0xff» arriba</p><h2 class="tit" id="her">Hero</h2></div>
+  </div>
+  <div class="hero">
+    <div class="fila crece" data-fila>
+      <span class="off">00000000</span><span class="hex" data-de="h1"></span>
+      <h1 class="txt" id="h1"><span class="rot">Samuel</span><span class="rot">San José</span><span class="rot">Faulín<span class="cursor" aria-hidden="true"></span></span></h1>
+    </div>
+    <div class="fila" data-fila>
+      <span class="off">00000030</span><span class="hex" data-de="h2"></span>
+      <p class="txt frase" id="h2">Último curso de Ingeniería Informática en la UVa, de intercambio SICUE en la FIB-UPC. Busco prácticas.</p>
+    </div>
+    <div class="fila" data-fila>
+      <span class="off">000000a0</span><span class="hex" data-de="h3"></span>
+      <ul class="txt enlaces" id="h3" style="list-style:none"><li><a href="#">escribirme</a></li><li><a href="#">github</a></li><li><a href="#">cv.pdf</a></li><li><a href="#proy">proyectos ↓</a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="proy">
+  <div class="fila" data-fila>
+    <span class="off">00000500</span><span class="hex" data-de="t4"></span>
+    <div class="txt" id="t4"><p class="etq">04 · un proyecto · pasa el cursor por los bytes</p><h2 class="tit" id="proy">Proyecto</h2></div>
+  </div>
+  <article class="fila proy" data-fila>
+    <span class="off">00000540</span>
+    <span class="hex" id="rmi" aria-hidden="true"></span>
+    <div class="txt">
+      <p class="etq">01 / 06 · reto CTF · Java 21 · Gradle · Docker</p>
+      <h3 class="tit">RMImon</h3>
+      <p>Un reto de dos niveles con Java RMI para una asociación universitaria: autenticación reto-respuesta y un cliente ofuscado. El fallo es que el servidor se fía de los objetos serializados que le manda el cliente.</p>
+      <p class="nota-hex">Los bytes de la izquierda son un objeto serializado. Los cuatro primeros, <span class="chip">ac ed 00 05</span>, son la cabecera que el servidor acepta sin preguntar.</p>
+      <a href="#">abrir el repositorio →</a>
+    </div>
+  </article>
+  <div class="lista">
+    <div class="fila" data-fila><span class="off">00000600</span><span class="hex" data-de="l1"></span><p class="txt" id="l1"><span>Computación paralela</span><span>OpenMP · MPI · CUDA</span></p></div>
+    <div class="fila" data-fila><span class="off">00000640</span><span class="hex" data-de="l2"></span><p class="txt" id="l2"><span>Movilidad urbana</span><span>D3.js · Python</span></p></div>
+    <div class="fila" data-fila><span class="off">00000680</span><span class="hex" data-de="l3"></span><p class="txt" id="l3"><span>UVash</span><span>C · Unix</span></p></div>
+  </div>
+</section>
+
+<section aria-labelledby="mov">
+  <div class="fila" data-fila>
+    <span class="off">00000700</span><span class="hex" data-de="t5"></span>
+    <div class="txt" id="t5"><p class="etq">05 · movimiento</p><h2 class="tit" id="mov">Movimiento</h2></div>
+  </div>
+  <div class="fila mov" data-fila>
+    <span class="off">00000740</span><span class="etq">una barra de selección, de arriba abajo</span>
+    <div class="txt">
+      <ol>
+        <li><b>XOR 0xFF.</b> Al invertir, una barra de selección amarilla baja por la página fila a fila (45 ms por fila), como el cursor de un editor hexadecimal. Cada fila que toca pasa a negativo y sus bytes se cambian por su complemento: 53 pasa a ac, 61 a 9e. El tema oscuro no es otra paleta: son los mismos datos con los bits al revés.</li>
+        <li><b>Bytes que se escriben.</b> Al cargar, la columna hexadecimal se rellena de izquierda a derecha antes de que aparezca el texto, como si la página se estuviera leyendo de disco.</li>
+        <li><b>Bytes peligrosos.</b> Al pasar el cursor por RMImon, la cabecera <span class="chip">ac ed 00 05</span> se marca en rojo. Es el único rojo de la página, junto con el cursor que parpadea tras el nombre.</li>
+        <li><b>Selección amarilla.</b> Seleccionar cualquier texto lo pinta de amarillo, el color del editor.</li>
+        <li><b>Movimiento reducido.</b> El tema cambia de golpe y los bytes aparecen ya escritos.</li>
+      </ol>
+      <div class="demo" aria-hidden="true">
+        <div>00000000  53 61 6d 75 65 6c  Samuel</div>
+        <div>00000010  53 61 6e 20 4a 6f  San Jo</div>
+        <div>00000020  73 c3 a9 20 46 61  sé Fa</div>
+        <div>00000030  75 6c c3 ad 6e 2e  ulín.</div>
+        <div>00000040  42 75 73 63 6f 20  Busco</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{
+const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const enc=new TextEncoder();
+let xor=false;
+const hx=n=>n.toString(16).padStart(2,'0');
+function volcar(bytes,max){const ls=[];for(let i=0;i<bytes.length&&ls.length<max;i+=16){const l=[...bytes.slice(i,i+16)].map(b=>hx(xor?b^255:b));ls.push(l.slice(0,8).join(' ')+(l.length>8?'  '+l.slice(8).join(' '):''))}return ls.join('\n')}
+const fuentes=[...document.querySelectorAll('[data-de]')];
+fuentes.forEach(h=>{h.setAttribute('aria-hidden','true');const t=document.getElementById(h.dataset.de);h._b=enc.encode(t.textContent.replace(/\s+/g,' ').trim())});
+function pintar(h){const lh=parseFloat(getComputedStyle(h).lineHeight)||20;const alto=h.parentElement.clientHeight;h.textContent=volcar(h._b,Math.max(1,Math.floor(alto/lh)-1))}
+const rmi=document.getElementById('rmi');
+const obj=[0xac,0xed,0x00,0x05,0x73,0x72,0x00,0x0f,...enc.encode('rmimon.Criatura'),0x8f,0x3a,0x1c,0x7e,0x52,0x09,0xd1,0x44,0x02,0x00,0x02,0x49,0x00,0x05,...enc.encode('nivel'),0x4c,0x00,0x06,...enc.encode('nombre'),0x74,0x00,0x12,...enc.encode('Ljava/lang/String;'),0x78,0x70,0x00,0x00,0x00,0x02,0x74,0x00,0x07,...enc.encode('flag{?}')];
+function pintarRmi(peligro){const t=volcar(obj,12);rmi.innerHTML=peligro?t.replace(/^(\w\w \w\w \w\w \w\w)/,'<b>$1</b>'):t}
+function todo(){fuentes.forEach(pintar);pintarRmi(false)}
+document.fonts.ready.then(()=>{todo();
+  if(!reducido)fuentes.forEach(h=>{const fin=h.textContent;let i=0;h.textContent='';const t=setInterval(()=>{i+=12;h.textContent=fin.slice(0,i);if(i>=fin.length)clearInterval(t)},20)})});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(todo,150)});
+const proy=document.querySelector('.proy');
+proy.addEventListener('pointerenter',()=>pintarRmi(true));proy.addEventListener('pointerleave',()=>pintarRmi(false));
+const filas=[...document.querySelectorAll('[data-fila]')];
+const btn=document.querySelector('.xor');
+const sistema=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';
+function aplicar(t){document.body.dataset.t=t;filas.forEach(f=>f.dataset.t=t)}
+aplicar(sistema);xor=sistema==='oscuro';todo();
+btn.addEventListener('click',()=>{
+  const nuevo=document.body.dataset.t==='claro'?'oscuro':'claro';xor=nuevo==='oscuro';
+  btn.setAttribute('aria-pressed',nuevo!==sistema);
+  if(reducido){aplicar(nuevo);todo();return}
+  const vis=filas.filter(f=>{const r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+  const resto=filas.filter(f=>!vis.includes(f));
+  resto.forEach(f=>f.dataset.t=nuevo);
+  vis.forEach((f,i)=>setTimeout(()=>{f.classList.add('scan');
+    setTimeout(()=>{f.dataset.t=nuevo;f.classList.remove('scan');const h=f.querySelector('[data-de]');if(h)pintar(h);if(f===proy)pintarRmi(false)},90)},i*45));
+  setTimeout(()=>{document.body.dataset.t=nuevo;todo()},vis.length*45+100);
+});
+})();
+</script>
+</body>
+</html>

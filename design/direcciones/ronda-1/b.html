@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección B · Doble lectura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #ffffff; --tinta: #000000; --gris: #767676; --rejilla: #d9d9d9;
+    --acento: #ffc400; /* oro: solo en el reverso de las piezas, con texto negro */
+    --grotesca: "Hanken Grotesk", sans-serif; --mono: "DM Mono", monospace;
+    --serif: "Instrument Serif", serif; --rotulo: "Bagel Fat One", sans-serif;
+  }
+  [data-tema="oscuro"] { --papel: #000000; --tinta: #ffffff; --gris: #898989; --rejilla: #262626; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema]) { --papel:#000; --tinta:#fff; --gris:#898989; --rejilla:#262626; } }
+
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--papel); color: var(--tinta); font: 300 18px/1.5 var(--grotesca);
+    background-image: linear-gradient(to right, var(--rejilla) 1px, transparent 1px);
+    background-size: 25% 100%; background-position: 4px 0;
+    transition: background-color .9s, color .9s;
+  }
+  a { color: inherit; }
+  em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .mono { font: 400 13px/1.4 var(--mono); }
+  .gris { color: var(--gris); }
+  .envoltorio { padding: 0 4px; }
+  .bloque { padding: 96px 0 96px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .bloque > .rotulo-bloque { padding: 0 12px; font: 500 13px/1.4 var(--mono); }
+  .bloque > .cuerpo { grid-column: 2 / -1; padding: 0 12px; }
+  h2 { font: 300 clamp(40px, 6vw, 84px)/1 var(--grotesca); letter-spacing: -.02em; margin-bottom: 32px; }
+
+  /* ficha */
+  .ficha h1 { font: 300 clamp(48px, 9vw, 136px)/.92 var(--grotesca); letter-spacing: -.03em; }
+  .ficha p { font-size: 22px; max-width: 34ch; margin-top: 24px; }
+
+  /* paleta */
+  .paleta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 12px; }
+  .muestra { display: grid; gap: 8px; }
+  .muestra .disco { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--tinta); }
+  .muestra span { font: 400 13px/1.4 var(--mono); }
+
+  /* tipografía */
+  .t { display: grid; gap: 36px; }
+  .t div { display: grid; gap: 6px; }
+  .t-display { font: 300 clamp(48px, 7vw, 96px)/.95 var(--grotesca); letter-spacing: -.03em; }
+  .t-sub { font: 500 24px/1.25 var(--grotesca); }
+  .t-par { font: 300 18px/1.55 var(--grotesca); max-width: 58ch; }
+  .t-serif { font: italic 400 40px/1 var(--serif); }
+
+  /* hero */
+  .hero { position: relative; min-height: 100vh; overflow: hidden; border-block: 1px solid var(--tinta); display: grid; grid-template-rows: auto 1fr auto; }
+  .hero-barra { display: grid; grid-template-columns: repeat(4, 1fr); padding: 12px 0; position: relative; z-index: 2; }
+  .hero-barra > * { padding: 0 12px; font: 500 13px/1.4 var(--mono); }
+  .hero-barra a { text-decoration: none; }
+  .hero-barra a:hover, .hero-barra a:focus-visible { text-decoration: underline; }
+  .invertir { justify-self: end; background: none; border: 1px solid var(--tinta); color: inherit; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: 500 13px/1 var(--mono); }
+  .invertir:focus-visible, a:focus-visible, .girar:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+  .ese { position: absolute; left: 64%; top: 50%; translate: -50% -52%; font: 400 8px/8px var(--mono); white-space: pre; user-select: none; transition: transform 1.4s cubic-bezier(.7,0,.2,1); }
+  [data-tema="oscuro"] .ese { transform: rotate(180deg); }
+  .leyenda { position: absolute; left: 12px; top: 22%; width: 22%; font: italic 400 22px/1.15 var(--serif); z-index: 2; }
+  .hero-texto { position: relative; z-index: 2; align-self: end; max-width: 75%; padding: 0 12px 20px; font: 300 clamp(34px, 5.6vw, 84px)/1.02 var(--grotesca); letter-spacing: -.025em;
+    text-shadow: 0 0 8px var(--papel), 0 0 8px var(--papel), 0 0 16px var(--papel); }
+  .hero-texto .nombre { font-weight: 500; }
+  .hero-pie { display: grid; grid-template-columns: repeat(4, 1fr); padding: 12px 0; position: relative; z-index: 2; background: var(--papel); border-top: 1px solid var(--tinta); }
+  .hero-pie > * { padding: 0 12px; font: 400 13px/1.4 var(--mono); }
+
+  /* piezas de doble cara */
+  .pieza { display: grid; grid-template-columns: 1fr 3fr; border-top: 1px solid var(--tinta); padding-top: 16px; margin-bottom: 64px; perspective: 1600px; }
+  .pieza .num { font: italic 400 64px/1 var(--serif); padding: 0 12px; }
+  .caras { display: grid; padding: 0 12px; }
+  .cara { grid-area: 1 / 1; backface-visibility: hidden; transition: transform .9s cubic-bezier(.7,0,.2,1); padding: 4px 0 20px; display: grid; grid-template-columns: 1fr auto; gap: 24px; }
+  .cara-b { transform: rotateX(180deg); background: var(--acento); color: #000; padding: 20px; }
+  .pieza[data-girada="true"] .cara-a { transform: rotateX(-180deg); }
+  .pieza[data-girada="true"] .cara-b { transform: rotateX(0); }
+  .cara h3 { font: 300 clamp(36px, 5vw, 72px)/1 var(--grotesca); letter-spacing: -.025em; }
+  .cara h3 small { display: block; font: 500 13px/1.4 var(--mono); letter-spacing: 0; margin-bottom: 12px; }
+  .cara p { margin-top: 16px; max-width: 52ch; }
+  .cara-b ul { margin-top: 12px; padding-left: 1.1em; font: 400 15px/1.6 var(--mono); }
+  .girar { margin-top: 20px; justify-self: start; font: 500 13px/1 var(--mono); background: var(--tinta); color: var(--papel); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+  .cara-b .girar { background: #000; color: #ffc400; }
+  .pieza pre { font: 400 6px/6px var(--mono); align-self: start; }
+  .pieza.menor .cara h3 { font-size: clamp(28px, 3.4vw, 48px); }
+  .indice { list-style: none; padding: 0; border-top: 1px solid var(--tinta); }
+  .indice li { display: grid; grid-template-columns: 1fr 2fr 1fr; padding: 12px 0; border-bottom: 1px solid var(--tinta); }
+  .indice li > * { padding: 0 12px; }
+  .indice b { font-weight: 500; }
+
+  /* movimiento */
+  .mov { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  .mov ol { padding-left: 1.2em; display: grid; gap: 14px; }
+  .demo { width: 100%; max-width: 260px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--tinta); font: 400 160px/1 var(--rotulo); }
+  .demo span { display: block; animation: vuelta 5s cubic-bezier(.7,0,.2,1) infinite; }
+  @keyframes vuelta { 0%, 35% { transform: rotate(0); } 50%, 85% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+
+  @media (max-width: 720px) {
+    body { background-size: 50% 100%; }
+    .bloque { grid-template-columns: 1fr; padding: 64px 0; }
+    .bloque > .cuerpo { grid-column: 1; margin-top: 16px; }
+    .hero { min-height: 92vh; }
+    .hero-barra, .hero-pie { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+    .leyenda { display: none; }
+    .ese { position: relative; left: auto; top: auto; translate: none; justify-self: center; margin: 16px 0; }
+    .hero-texto { max-width: none; }
+    .pieza { grid-template-columns: 1fr; }
+    .pieza .num { font-size: 44px; margin-bottom: 8px; }
+    .cara { grid-template-columns: 1fr; }
+    .pieza pre { display: none; }
+    .indice li { grid-template-columns: 1fr; }
+    .mov { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .cara { grid-area: auto; transform: none !important; backface-visibility: visible; }
+    .cara-b { margin-top: 8px; }
+    .girar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+  <header class="bloque ficha">
+    <span class="rotulo-bloque">Dirección B<br>ronda 1</span>
+    <div class="cuerpo">
+      <h1>Doble lectura</h1>
+      <p>Una sola forma de grano en un vacío enorme, como el cisne de ULTRASWAN: <em>cada pieza tiene dos caras</em>, y la página entera se da la vuelta al invertirla.</p>
+    </div>
+  </header>
+
+  <section class="bloque" aria-labelledby="h-paleta">
+    <span class="rotulo-bloque">01 · Paleta</span>
+    <div class="cuerpo">
+      <h2 id="h-paleta">Paleta</h2>
+      <div class="paleta">
+        <div class="muestra"><div class="disco" style="background:#ffffff"></div><span>#FFFFFF<br>Papel y vacío.</span></div>
+        <div class="muestra"><div class="disco" style="background:#000000"></div><span>#000000<br>Tinta y grano.</span></div>
+        <div class="muestra"><div class="disco" style="background:#d9d9d9"></div><span>#D9D9D9 / #262626<br>Líneas de la rejilla. Solo decorativo.</span></div>
+        <div class="muestra"><div class="disco" style="background:#767676"></div><span>#767676 / #898989<br>Notas al margen (4,5:1 y 6:1).</span></div>
+        <div class="muestra"><div class="disco" style="background:#ffc400"></div><span>#FFC400<br>Oro oculto: el reverso de cada pieza. Texto negro, 13:1.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-tipos">
+    <span class="rotulo-bloque">02 · Tipografía<br><span class="gris">escala 1,5 · base 18 px</span></span>
+    <div class="cuerpo">
+      <h2 id="h-tipos">Tipografía</h2>
+      <div class="t">
+        <div><span class="mono gris">Bagel Fat One · solo como forma, pintada en ASCII</span><span style="font:400 120px/1 var(--rotulo)">S</span></div>
+        <div><span class="mono gris">Hanken Grotesk 300 · 96 px · titulares</span><span class="t-display">Un servidor que se fía de quien no debe</span></div>
+        <div><span class="mono gris">Hanken Grotesk 500 · 24 px · subtítulo</span><span class="t-sub">Speedups de 4,1×, 3,7× y 29× frente a la versión secuencial</span></div>
+        <div><span class="mono gris">Hanken Grotesk 300 · 18 px · párrafo</span><p class="t-par">Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021, con cuatro vistas enlazadas y un pipeline en Python sobre datos abiertos.</p></div>
+        <div><span class="mono gris">Instrument Serif cursiva · 40 px · acotaciones</span><span class="t-serif">(la segunda lectura)</span></div>
+        <div><span class="mono gris">DM Mono · 13 px · rótulos y caracteres</span><span class="mono">JAVA RMI — OPENMP — MPI — CUDA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-hero">
+    <h2 class="sr" id="h-hero">Hero de ejemplo</h2>
+    <div class="hero">
+      <div class="hero-barra">
+        <span>Samuel San José Faulín</span>
+        <a href="#h-proy">proyectos</a>
+        <a href="#h-proy">formación</a>
+        <button class="invertir" type="button" aria-pressed="false">dar la vuelta</button>
+      </div>
+      <pre class="ese" id="ese" aria-hidden="true"></pre>
+      <p class="leyenda">(dale la vuelta a la página: la S sigue siendo una S)</p>
+      <p class="hero-texto"><span class="nombre">Samuel San José Faulín.</span> Último curso de Ingeniería Informática <em>(UVa)</em>, de intercambio SICUE en la FIB‑UPC. Busco prácticas.</p>
+      <div class="hero-pie">
+        <a href="#">escribirme ↗</a>
+        <a href="#">github ↗</a>
+        <a href="#">cv en pdf ↗</a>
+        <span class="gris">Barcelona · 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-proy">
+    <span class="rotulo-bloque">03 · Proyectos<br><span class="gris">cara: la idea<br>reverso: lo técnico</span></span>
+    <div class="cuerpo">
+      <h2 id="h-proy">Proyectos</h2>
+
+      <article class="pieza" data-girada="false">
+        <span class="num">(01)</span>
+        <div class="caras">
+          <div class="cara cara-a">
+            <div>
+              <h3><small>RMImon · reto CTF · Java 21</small>Un servidor que se fía de quien no debe.</h3>
+              <p>Reto de dos niveles para una asociación universitaria. Para ganar hay que mandarle al servidor un objeto que no espera.</p>
+              <button class="girar" type="button" aria-expanded="false">ver el reverso ↻</button>
+            </div>
+            <pre id="mini1" aria-hidden="true"></pre>
+          </div>
+          <div class="cara cara-b">
+            <div>
+              <h3><small>RMImon · lectura técnica</small>Deserialización insegura en Java RMI.</h3>
+              <ul>
+                <li>El servidor acepta objetos serializados del cliente sin validarlos.</li>
+                <li>Autenticación reto-respuesta y cliente ofuscado.</li>
+                <li>Java 21, Gradle y Docker.</li>
+              </ul>
+              <button class="girar" type="button" aria-expanded="true">volver a la cara ↻</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pieza menor" data-girada="false">
+        <span class="num">(02)</span>
+        <div class="caras">
+          <div class="cara cara-a">
+            <div>
+              <h3><small>Computación paralela · OpenMP · MPI · CUDA</small>Un millón de estaciones se apagan en cadena. 29 veces más rápido.</h3>
+              <button class="girar" type="button" aria-expanded="false">ver el reverso ↻</button>
+            </div>
+          </div>
+          <div class="cara cara-b">
+            <div>
+              <h3><small>Computación paralela · lectura técnica</small>Speedups de 4,1× (OpenMP), 3,7× (MPI) y 29× (CUDA).</h3>
+              <button class="girar" type="button" aria-expanded="true">volver a la cara ↻</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <ol class="indice" start="3">
+        <li><span class="mono">(03)</span><b>Movilidad urbana</b><span class="mono gris">D3.js · Python</span></li>
+        <li><span class="mono">(04)</span><b>Drafty</b><span class="mono gris">Java EE · JWT</span></li>
+        <li><span class="mono">(05)</span><b>EcoRideSharing</b><span class="mono gris">Java · JUnit</span></li>
+        <li><span class="mono">(06)</span><b>UVash</b><span class="mono gris">C · Unix</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-mov">
+    <span class="rotulo-bloque">04 · Movimiento<br><span class="gris">lento, pesado, pocas veces</span></span>
+    <div class="cuerpo">
+      <h2 id="h-mov">Movimiento</h2>
+      <div class="mov">
+        <ol>
+          <li><b>La vuelta.</b> El botón «dar la vuelta» invierte los colores y gira la S 180° en 1,4 s con una curva pesada. Es el gesto del cisne que se vuelve elefante, y el único movimiento grande de la página.</li>
+          <li><b>Grano que respira.</b> Los bordes de la S cambian de mancha cada medio segundo, como dos fotocopias seguidas del mismo original.</li>
+          <li><b>Piezas de dos caras.</b> Cada proyecto gira sobre su eje horizontal: delante la idea en una frase, detrás lo técnico sobre oro. Con teclado se gira con el botón; sin movimiento, las dos caras se ven una debajo de otra.</li>
+          <li><b>Nada más.</b> Sin parallax ni apariciones al hacer scroll: el vacío es parte del diseño.</li>
+        </ol>
+        <div class="demo" aria-hidden="true"><span>S</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const raiz = document.documentElement, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  raiz.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+  const inv = document.querySelector('.invertir');
+  inv.addEventListener('click', () => {
+    raiz.dataset.tema = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+    inv.setAttribute('aria-pressed', raiz.dataset.tema === 'oscuro');
+  });
+  document.querySelectorAll('.pieza').forEach(p => p.querySelectorAll('.girar').forEach(b => b.addEventListener('click', () => {
+    const g = p.dataset.girada !== 'true'; p.dataset.girada = g;
+    p.querySelector(g ? '.cara-b .girar' : '.cara-a .girar').focus({ preventScroll: true });
+  })));
+
+  function rasterizar(texto, cols, aspecto) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), F = '200px "Bagel Fat One"';
+    x.font = F; const m = x.measureText(texto);
+    const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    const filas = Math.round(h * cols / w * aspecto), S = 3;
+    c.width = cols * S; c.height = filas * S;
+    x.setTransform(c.width / w, 0, 0, c.height / h, 0, 0); x.font = F;
+    x.fillText(texto, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
+    const d = x.getImageData(0, 0, c.width, c.height).data, cob = new Float32Array(cols * filas);
+    for (let f = 0; f < filas; f++) for (let k = 0; k < cols; k++) {
+      let s = 0; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) s += d[((f * S + j) * c.width + k * S + i) * 4 + 3];
+      cob[f * cols + k] = s / (255 * S * S);
+    }
+    return { cob, cols, filas };
+  }
+  // Umbral a dos tonos con grano: dentro, caracteres densos; en el borde, manchas; fuera, motas sueltas
+  function umbral(pre, texto, alto) {
+    const s = document.createElement('span'); s.textContent = 'M'.repeat(50); pre.append(s);
+    const cw = s.getBoundingClientRect().width / 50, ch = parseFloat(getComputedStyle(pre).lineHeight); s.remove();
+    const aspecto = cw / ch;
+    let cols = 40, r = rasterizar(texto, cols, aspecto);
+    cols = Math.round(cols * (alto / ch) / r.filas); r = rasterizar(texto, cols, aspecto);
+    const DENSO = '#@%&$8', SUELTO = '.,:;\'`';
+    const pintar = () => {
+      let out = '';
+      for (let f = 0; f < r.filas; f++) {
+        for (let k = 0; k < r.cols; k++) {
+          const v = r.cob[f * r.cols + k] + (Math.random() - .5) * .7;
+          out += v > .5 ? DENSO[(Math.random() * 6) | 0] : v > .25 && Math.random() < .5 ? SUELTO[(Math.random() * 6) | 0] : Math.random() < .004 ? '.' : ' ';
+        }
+        out += '\n';
+      }
+      pre.textContent = out;
+    };
+    pintar();
+    if (!quieto) setInterval(pintar, 500);
+  }
+  document.fonts.load('200px "Bagel Fat One"').then(() => {
+    const movil = innerWidth < 720;
+    umbral(document.getElementById("ese"), "S", movil ? innerHeight * .4 : innerHeight * .78);
+    umbral(document.getElementById('mini1'), 'RMI', 120);
+  });
+})();
+</script>
+</body>
+</html>
