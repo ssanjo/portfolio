@@ -1,0 +1,2735 @@
+<!doctype html>
+<html lang="es" data-t="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel San José Faulín · Fotocopia · ronda 4 a</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700;800&family=Doto:ROND,wght@0..100,100..900&family=Schibsted+Grotesk:wght@400;500;700&family=Azeret+Mono:wght@400;600;700&family=Tilt+Warp&family=Spline+Sans+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script>window.CFG={"rot":"u","txt":"sg","mono":"jb","dens":"media","neg":"negativo","luz":"raton","entrada":"escaneo","ind":"no","ida":"v4","vuelta":"v6"};(function(R){for(var k in CFG)R.dataset[k]=CFG[k];new URLSearchParams(location.search).forEach(function(v,k){R.dataset[k]=v})})(document.documentElement)</script>
+<style>
+/* fijo: colores */
+:root{--amarillo:#FFC400;--rojo:#D71921}
+[data-t=claro]{--papel:#FFFFFF;--tinta:#000000;--gris:#6B6B6B;--deco:#B8B8B8}
+[data-t=oscuro]{--papel:#000000;--tinta:#FFFFFF;--gris:#949494;--deco:#474747}
+/* fijo: ocho familias; abierto: cómo se mezclan */
+[data-rot=u]{--f-rot:Unbounded,sans-serif;--w-rot:900;--fvs:normal;--ls-rot:-.03em}
+[data-rot=d]{--f-rot:Doto,monospace;--w-rot:900;--fvs:"ROND" 100;--ls-rot:0}
+[data-rot=t]{--f-rot:"Tilt Warp",sans-serif;--w-rot:400;--fvs:normal;--ls-rot:-.01em}
+[data-txt=fg]{--f-txt:"Familjen Grotesk",sans-serif;--s-txt:18px}
+[data-txt=sg]{--f-txt:"Schibsted Grotesk",sans-serif;--s-txt:18px}
+[data-txt=ss]{--f-txt:"Spline Sans Mono",monospace;--s-txt:16px}
+[data-mono=jb]{--f-mono:"JetBrains Mono",monospace}
+[data-mono=az]{--f-mono:"Azeret Mono",monospace}
+[data-mono=ss]{--f-mono:"Spline Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--papel);color:var(--tinta);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 var(--s-txt)/1.55 var(--f-txt);-webkit-font-smoothing:antialiased;position:relative;min-height:100vh;overflow-x:hidden}
+::selection{background:var(--amarillo);color:#000}
+a{color:inherit}
+ul,ol{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.etq{font:400 12px/1.5 var(--f-mono);color:var(--gris)}
+[data-ind=si] .etq{text-transform:uppercase;letter-spacing:.08em}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--amarillo)}
+[data-b]{background:var(--papel);color:var(--tinta)}
+.canto{background:var(--amarillo)!important;color:#000!important}
+
+/* ---- arte del paquete: siempre JetBrains Mono, celda 1:2 ---- */
+.arte{display:block;font:400 var(--fs,8px)/1.2 "JetBrains Mono",monospace;letter-spacing:0;white-space:pre;overflow:hidden;color:var(--tinta);user-select:none;font-variant-ligatures:none}
+#fondo{position:absolute;top:0;left:0;z-index:0;--fs:12px;color:var(--deco);pointer-events:none}
+main,.cabecera,footer{position:relative;z-index:1}
+
+/* reglas y marcos */
+.regla{display:block;font:400 13px/20px var(--f-mono);white-space:pre;overflow:hidden;color:var(--gris);user-select:none}
+.caja{position:relative;padding:30px 34px}
+.marco{position:absolute;font:400 14px/18px var(--f-mono);white-space:pre;pointer-events:none;color:var(--tinta);user-select:none}
+.caja.suave>.marco{color:var(--gris)}
+
+/* botones */
+.btn{font:700 14px/1 var(--f-mono);background:none;border:0;color:inherit;padding:9px 4px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--amarillo);color:#000}
+.btn[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.btn.lleno{background:var(--tinta);color:var(--papel);padding:10px 12px}
+.btn.lleno:hover{background:var(--amarillo);color:#000}
+.rec{color:var(--rojo);animation:rec 1.6s steps(1) infinite}
+@keyframes rec{50%{opacity:0}}
+.techs{font:400 13px/1.5 var(--f-mono);color:var(--gris)}
+
+/* industrial (opcional) */
+.ind,.ind-i{display:none}
+[data-ind=si] .ind{display:block}
+[data-ind=si] .ind-i{display:inline}
+.cota{color:var(--gris);font:400 11px/14px var(--f-mono);white-space:pre;overflow:hidden;user-select:none}
+
+/* cabecera */
+.cabecera{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:10px 28px}
+.cabecera .quien{font:400 13px/1.4 var(--f-mono)}
+.cabecera nav{display:flex;gap:4px;flex-wrap:wrap}
+.cabecera nav .btn{font-weight:400;font-size:13px}
+
+/* panel de ajustes (no es parte de la web final) */
+#ajustes{position:fixed;right:14px;bottom:14px;z-index:40;font-size:12px;background:var(--papel);border:1px solid var(--tinta);padding:8px 10px}
+#ajustes[aria-expanded=true]{background:var(--tinta);color:var(--papel)}
+#panel{position:fixed;right:14px;bottom:56px;z-index:40;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 80px);overflow:auto;background:var(--papel);color:var(--tinta);border:1px solid var(--tinta);padding:14px 16px;display:grid;gap:4px;box-shadow:6px 6px 0 var(--deco)}
+#panel[hidden]{display:none}
+#panel .fila{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;padding:3px 0;border-top:1px dashed var(--deco)}
+#panel .fila>span{font:400 12px/1 var(--f-mono);color:var(--gris);width:120px}
+#panel .btn{font-size:12px;font-weight:400;padding:6px 4px}
+#panel .btn[aria-pressed=true]{font-weight:700}
+#panel h2{font:700 13px/1.3 var(--f-mono)}
+#medidas{font:400 11px/1.5 var(--f-mono);color:var(--gris);white-space:pre-wrap}
+
+/* invertir: piezas */
+.cortina{position:fixed;inset:0;display:flex;z-index:50;pointer-events:none}
+.cortina div{flex:1;transform-origin:bottom;transform:scaleY(0);-webkit-mask:radial-gradient(circle,#000 5px,transparent 5.5px) 0 0/14px 14px;mask:radial-gradient(circle,#000 5px,transparent 5.5px) 0 0/14px 14px}
+.cortina.llena div{-webkit-mask:none;mask:none}
+.ese{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--papel);pointer-events:none;opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-sel::view-transition-image-pair(root){background:#FFC400}
+html.vt-foto::view-transition-image-pair(root){background:repeating-linear-gradient(0deg,#B8B8B8 0 2px,#FFFFFF 2px 5px)}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+@media (max-width:820px){
+  .cabecera{padding:8px 14px}
+  .cabecera nav{order:3;width:100%}
+  .caja{padding:26px 20px}
+  #panel .fila>span{width:100%;padding:4px 0 2px}
+}
+
+/* ---- propio de esta página ---- */
+
+.env{max-width:1440px;margin:0 auto;padding:0 28px}
+.hero{padding:8px 0 30px;position:relative}
+.hero .cota{margin-bottom:6px}
+.hero-pie{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px;align-items:end;margin-top:10px;padding:22px 26px}
+.hero h1{font:700 14px/1.3 var(--f-mono);margin-bottom:10px}
+.frase{font:500 clamp(22px,2.4vw,34px)/1.2 var(--f-txt);letter-spacing:-.01em;max-width:28ch}
+.enlaces{display:grid;justify-items:end;gap:2px;font-family:var(--f-mono)}
+.disp{font:400 14px/1 var(--f-mono);padding:9px 4px}
+.sec{padding:80px 0 0}
+.cab{display:grid;gap:12px;margin-bottom:26px;padding:14px 0}
+.titular{display:block}
+.proy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pz h3{font:var(--w-rot) clamp(26px,3vw,44px)/1.02 var(--f-rot);font-variation-settings:var(--fvs);letter-spacing:var(--ls-rot);margin:6px 0 12px}
+.pz p{max-width:54ch}
+.pz.grande{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:34px;align-items:center}
+.pz.grande.der .fig{order:2}
+.pz.grande .txt .btn{margin-top:14px}
+.pz.media{display:grid;gap:4px;align-content:start}
+.pz.media .fig{margin:6px 0 14px}
+.pz.media h3{font-size:clamp(24px,2.4vw,34px)}
+.pz.peq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;padding:18px 0;border-top:1px dashed var(--deco)}
+.pz.peq h3{font-size:24px;margin:4px 0 6px}
+.pz.peq p{font-size:16px}
+.fig{display:grid;justify-items:start;gap:4px}
+.lam{width:100%;transform-origin:50% 50%}
+.girar{font-weight:400;font-size:12px;color:var(--gris)}
+.dos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.linea-t{font:400 15px/1.6 var(--f-mono);white-space:pre;overflow-x:auto}
+.linea-t b{font-weight:700}
+.exp{display:grid;gap:14px;margin-top:12px}
+.exp li{display:grid;gap:2px;padding-top:12px;border-top:1px dashed var(--deco)}
+.exp li:first-child{border:0;padding-top:0}
+.exp b{font:700 15px/1.3 var(--f-mono)}
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contacto p{font:500 clamp(20px,2vw,28px)/1.25 var(--f-txt);max-width:30ch}
+.contacto nav{display:grid;justify-items:end}
+.contacto .btn{font-size:16px}
+footer{padding:40px 0 90px}
+.serie{font:400 12px/1.5 var(--f-mono);color:var(--gris);margin-top:8px;display:inline-block;background:var(--papel);padding:2px 6px}
+@media (max-width:820px){
+  .env{padding:0 14px}
+  .hero-pie,.dos,.contacto,.proy,.pz.grande,.pz.peq{grid-template-columns:minmax(0,1fr)}
+  .hero-pie{padding:18px 16px;gap:16px}
+  .pz.grande.der .fig{order:0}
+  .pz.grande{gap:14px}
+  .enlaces,.contacto nav{justify-items:start}
+  .sec{padding-top:56px}
+  .linea-t{font-size:11px}
+}
+</style>
+</head>
+<body>
+<a class="btn sr" href="#proyectos">Saltar a los proyectos</a>
+<span class="arte" id="fondo" aria-hidden="true"></span>
+<header class="cabecera" data-b>
+<span class="quien">samuel san josé faulín <span class="ind-i">· SSF-01 · REV. 2027</span></span>
+<nav aria-label="Secciones"><a class="btn" href="#proyectos"><span aria-hidden="true">[ </span>proyectos<span aria-hidden="true"> ]</span></a><a class="btn" href="#formacion"><span aria-hidden="true">[ </span>formación<span aria-hidden="true"> ]</span></a><a class="btn" href="#contacto"><span aria-hidden="true">[ </span>contacto<span aria-hidden="true"> ]</span></a></nav>
+<button class="btn lleno" type="button" id="invertir" aria-pressed="false"><span aria-hidden="true">[ </span>invertir ◐<span aria-hidden="true"> ]</span></button>
+</header>
+<main class="env">
+<section class="hero" aria-labelledby="nombre">
+  <span class="cota ind" id="cota" aria-hidden="true"></span>
+  <span class="arte" id="rotulo" data-lineas="SAMUEL|FAULÍN" aria-hidden="true"></span>
+  <div class="hero-pie caja" data-b>
+    <div><h1 id="nombre">Samuel San José Faulín</h1><p class="frase">Último curso de Ingeniería Informática en la UVa, de intercambio SICUE en la FIB-UPC. Busco prácticas.</p></div>
+    <div class="enlaces"><span class="disp"><span class="rec" aria-hidden="true">●</span> disponible para prácticas</span><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 1 · </span>escribirme →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 2 · </span>github →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 3 · </span>cv.pdf →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 4 · </span>linkedin →<span aria-hidden="true"> ]</span></a></div>
+  </div>
+</section>
+<section class="sec" id="proyectos" aria-labelledby="s1">
+  <div class="cab" data-b><span class="regla" aria-hidden="true" data-etq="01 · proyectos · seis piezas, dos lecturas" data-mod="MOD-01"></span><h2 id="s1" class="titular"><span class="sr">Proyectos</span><span class="arte" data-texto="PROYECTOS" aria-hidden="true"></span></h2></div>
+  <div class="proy">
+    <article class="pz grande caja" data-b aria-labelledby="h-rmimon">
+  <div class="fig"><div class="lam" id="lam-rmimon" role="img" aria-label="Un candado abierto con una grieta por la que se escapan bytes" data-alt1="Un candado abierto con una grieta por la que se escapan bytes" data-alt2="La cabecera de un objeto Java serializado, AC ED 00 05, y los dos niveles del reto"><span class="arte" data-dib="rmimon" data-lados="2" data-lado="1" data-ar="0.56" data-fs="8"></span></div><button class="btn girar" type="button" aria-controls="lam-rmimon" aria-pressed="false"><span aria-hidden="true">[ </span>girar · otra lectura ↻<span aria-hidden="true"> ]</span></button></div>
+  <div class="txt"><p class="etq"><span class="ind-i">MOD-11 · </span>01 / 06 · reto CTF · Java 21 · Gradle · Docker</p><h3 id="h-rmimon">RMImon</h3><p>Reto CTF de dos niveles con Java RMI para una asociación universitaria. Autenticación reto-respuesta y un cliente ofuscado. El fallo está en que el servidor se fía de los objetos serializados que le manda el cliente.</p><a class="btn" href="#"><span aria-hidden="true">[ </span>abrir el repositorio →<span aria-hidden="true"> ]</span></a></div>
+</article>
+    <article class="pz grande caja der" data-b aria-labelledby="h-paralela">
+  <div class="fig"><div class="lam" id="lam-paralela" role="img" aria-label="Una red de estaciones en rejilla con una zona caída que se extiende en círculo" data-alt1="Una red de estaciones en rejilla con una zona caída que se extiende en círculo" data-alt2="Barras de speedup: secuencial 1×, OpenMP 4,1×, MPI 3,7× y CUDA 29×"><span class="arte" data-dib="paralela" data-lados="2" data-lado="1" data-ar="0.56" data-fs="8"></span></div><button class="btn girar" type="button" aria-controls="lam-paralela" aria-pressed="false"><span aria-hidden="true">[ </span>girar · otra lectura ↻<span aria-hidden="true"> ]</span></button></div>
+  <div class="txt"><p class="etq"><span class="ind-i">MOD-12 · </span>02 / 06 · HPC · C · OpenMP · MPI · CUDA</p><h3 id="h-paralela">Computación paralela</h3><p>Simulación de apagones en cascada sobre una red de un millón de estaciones, paralelizada tres veces. Frente a la versión secuencial: 4,1× con OpenMP, 3,7× con MPI y 29× con CUDA.</p><a class="btn" href="#"><span aria-hidden="true">[ </span>abrir el repositorio →<span aria-hidden="true"> ]</span></a></div>
+</article>
+    <article class="pz media caja suave" data-b aria-labelledby="h-movilidad"><p class="etq"><span class="ind-i">MOD-13 · </span>03 / 06 · visualización · D3.js · Python</p><h3 id="h-movilidad">Movilidad urbana</h3><div class="fig"><div class="lam" id="lam-movilidad" role="img" aria-label="Un diagrama de cuerdas con flujos entre municipios" data-alt1="Un diagrama de cuerdas con flujos entre municipios" data-alt2="Serie temporal de viajes de 2020 a 2021 con la caída de la primavera de 2020"><span class="arte" data-dib="movilidad" data-lados="2" data-lado="1" data-ar="0.5" data-fs="7"></span></div><button class="btn girar" type="button" aria-controls="lam-movilidad" aria-pressed="false"><span aria-hidden="true">[ </span>girar · otra lectura ↻<span aria-hidden="true"> ]</span></button></div><p>Dashboard en D3.js de la movilidad municipal en España entre 2020 y 2021, con cuatro vistas enlazadas: mapa, diagrama de cuerdas, serie temporal y comparación. Pipeline en Python con datos abiertos.</p></article>
+    <article class="pz media caja suave" data-b aria-labelledby="h-drafty"><p class="etq"><span class="ind-i">MOD-14 · </span>04 / 06 · web · Java EE · JSP · MariaDB</p><h3 id="h-drafty">Drafty</h3><div class="fig"><div class="lam" id="lam-drafty" role="img" aria-label="Un balón junto a las letras JWT" data-alt1="Un balón junto a las letras JWT" data-alt2="Un cuadro de eliminatorias de ocho equipos hasta la final"><span class="arte" data-dib="drafty" data-lados="2" data-lado="1" data-ar="0.5" data-fs="7"></span></div><button class="btn girar" type="button" aria-controls="lam-drafty" aria-pressed="false"><span aria-hidden="true">[ </span>girar · otra lectura ↻<span aria-hidden="true"> ]</span></button></div><p>Web de competiciones deportivas en equipo. Suya la autenticación con JWT y la capa de datos sobre MariaDB.</p></article>
+    <article class="pz peq" data-b aria-labelledby="h-eco"><div class="fig"><div class="lam" id="lam-eco" role="img" aria-label="Un coche enchufado a un cargador" data-alt1="Un coche enchufado a un cargador"><span class="arte" data-dib="eco" data-lados="1" data-lado="1" data-ar="0.42" data-fs="6"></span></div></div><div><p class="etq"><span class="ind-i">MOD-15 · </span>05 / 06 · modelo · Java · JUnit</p><h3 id="h-eco">EcoRideSharing</h3><p>Modelo de parkings con cargadores y vehículos, muy cubierto por tests JUnit.</p></div></article>
+    <article class="pz peq" data-b aria-labelledby="h-uvash"><div class="fig"><div class="lam" id="lam-uvash" role="img" aria-label="El prompt de la shell, uvash>, con el cursor" data-alt1="El prompt de la shell, uvash>, con el cursor"><span class="arte" data-dib="uvash" data-lados="1" data-lado="1" data-ar="0.42" data-fs="6"></span></div></div><div><p class="etq"><span class="ind-i">MOD-16 · </span>06 / 06 · sistemas · C · Unix</p><h3 id="h-uvash">UVash</h3><p>Shell de Unix con modo por lotes, redirección y ejecución en paralelo.</p></div></article>
+  </div>
+</section>
+<section class="sec" id="formacion" aria-labelledby="s2">
+  <div class="cab" data-b><span class="regla" aria-hidden="true" data-etq="02 · formación y experiencia" data-mod="MOD-02"></span><h2 id="s2" class="titular"><span class="sr">Formación y experiencia</span><span class="arte" data-texto="FORMACIÓN" aria-hidden="true"></span></h2></div>
+  <div class="dos">
+    <div class="caja" data-b><p class="etq"><span class="ind-i">MOD-21 · </span>formación</p>
+<pre class="linea-t" role="img" aria-label="Recorrido: Ingeniería Informática en la UVa, intercambio SICUE en la FIB-UPC en 2026-27 y, después, prácticas en empresa">
+  UVa ──────●──────────●──────────○
+            │          │          │
+            │          │          └─ <b>prácticas</b>
+            │          │             programa de empresas FIB
+            │          └─ <b>SICUE · FIB-UPC</b>
+            │             Barcelona · 2026-27
+            └─ <b>Ingeniería Informática</b>
+               Valladolid · último curso</pre>
+      <p style="margin-top:14px;max-width:52ch">Grado en Ingeniería Informática en la Universidad de Valladolid, en el último curso. Este año, de intercambio SICUE en la Facultat d'Informàtica de Barcelona. El acuerdo de prácticas se firma con la UVa.</p></div>
+    <div class="caja suave" data-b><p class="etq"><span class="ind-i">MOD-22 · </span>experiencia</p>
+      <ul class="exp">
+        <li><b>RMImon · asociación universitaria</b><span>Diseño de un reto CTF de dos niveles, desde el fallo hasta el cliente ofuscado y su despliegue con Docker.</span></li>
+        <li><b>Drafty · trabajo en equipo</b><span>Responsable de la autenticación con JWT y de la capa de datos sobre MariaDB.</span></li>
+        <li><b>Primera empresa</b><span>Es lo que busco: prácticas por el programa de empresas de la FIB.</span></li>
+      </ul></div>
+  </div>
+</section>
+<section class="sec" id="contacto" aria-labelledby="s3">
+  <div class="cab" data-b><span class="regla" aria-hidden="true" data-etq="03 · contacto" data-mod="MOD-03"></span><h2 id="s3" class="titular"><span class="sr">Contacto</span><span class="arte" data-texto="ESCRÍBEME" aria-hidden="true"></span></h2></div>
+  <div class="caja" data-b><div class="contacto"><p>Si tu equipo busca a alguien en prácticas que disfrute rompiendo y arreglando sistemas, escríbeme.</p><nav aria-label="Contacto"><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 1 · </span>escribirme →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 2 · </span>github →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 3 · </span>cv.pdf →<span aria-hidden="true"> ]</span></a><a class="btn" href="#"><span aria-hidden="true">[ </span><span class="ind-i">PUERTO 4 · </span>linkedin →<span aria-hidden="true"> ]</span></a></nav></div></div>
+</section>
+</main>
+<footer class="env" data-b><span class="regla" aria-hidden="true" data-etq="fin" data-mod="SSF-01"></span><p class="serie">Samuel San José Faulín · Valladolid › Barcelona · dibujado con arte-texto-confianza 0.0.1-provisional</p></footer>
+<button class="btn" type="button" id="ajustes" aria-expanded="false" aria-controls="panel"><span aria-hidden="true">[ </span>ajustes · probar combinaciones<span aria-hidden="true"> ]</span></button>
+<div id="panel" role="region" aria-label="Probar combinaciones" hidden><h2>Probar combinaciones · no es parte de la web final</h2></div>
+<script>
+/* arte-texto-confianza 0.0.1-provisional, empaquetado sin cambios desde node_modules */
+var ATC = (function(exports) {
+	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+	// node_modules/arte-texto-confianza/index.js
+	/** Proporción ancho/alto de la celda de carácter. */
+	var ASP = .5;
+	/** Rampa de 10 de Paul Bourke (de vacío a lleno). */
+	var R10 = " .:-=+*#%@";
+	/** Rampa de 70 de Paul Bourke, en el orden del taller (de vacío a lleno). */
+	var R70 = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+	/** Sombras Unicode. */
+	var SH = " ░▒▓█";
+	/** Cuadrantes 2×2 indexados por bits (b0 + 2·b1 + 4·b2 + 8·b3). */
+	var QD = [
+		" ",
+		"▘",
+		"▝",
+		"▀",
+		"▖",
+		"▌",
+		"▞",
+		"▛",
+		"▗",
+		"▚",
+		"▐",
+		"▜",
+		"▄",
+		"▙",
+		"▟",
+		"█"
+	];
+	/** Matriz de Bayer 4×4 normalizada a (v+0,5)/16. */
+	var B4 = [
+		0,
+		8,
+		2,
+		10,
+		12,
+		4,
+		14,
+		6,
+		3,
+		11,
+		1,
+		9,
+		15,
+		7,
+		13,
+		5
+	].map((v) => (v + .5) / 16);
+	Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i));
+	/** Subpíxeles por celda de los estilos de bloques y Braille: [sx, sy]. */
+	var SUB = {
+		half: [1, 2],
+		quad: [2, 2],
+		sext: [2, 3],
+		brl: [2, 4]
+	};
+	/** Orden de los puntos Braille: bit i de la celda (fila a fila, 2 columnas) → bit M[i] de U+2800. */
+	var BRAILLE_M = [
+		0,
+		3,
+		1,
+		4,
+		2,
+		5,
+		6,
+		7
+	];
+	/** Medio bloque indexado por b0 + 2·b1. */
+	var MEDIO = [
+		" ",
+		"▀",
+		"▄",
+		"█"
+	];
+	/**
+	* Port fiel de prepare() del taller:
+	* contraste → tinta (según fondo) → imagen integral → desenfoque 3×3 → Sobel.
+	*/
+	function preparar(base, o) {
+		const { w, h, lum } = base;
+		const k = Math.pow(2, o.con / 40);
+		const ink = new Float32Array(w * h);
+		for (let i = 0; i < w * h; i++) {
+			let v = (lum[i] - .5) * k + .5;
+			v = v < 0 ? 0 : v > 1 ? 1 : v;
+			ink[i] = o.bg === "term" ? v : 1 - v;
+		}
+		const I = integral(ink, w, h);
+		const bl = new Float32Array(w * h);
+		for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+			let s = 0;
+			for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) s += ink[(j + b) * w + i + a];
+			bl[j * w + i] = s / 9;
+		}
+		const gx = new Float32Array(w * h);
+		const gy = new Float32Array(w * h);
+		for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+			const p = (a, b) => bl[(j + b) * w + i + a];
+			gx[j * w + i] = p(1, -1) + 2 * p(1, 0) + p(1, 1) - p(-1, -1) - 2 * p(-1, 0) - p(-1, 1);
+			gy[j * w + i] = p(-1, 1) + 2 * p(0, 1) + p(1, 1) - p(-1, -1) - 2 * p(0, -1) - p(1, -1);
+		}
+		const p = {
+			w,
+			h,
+			ink,
+			I,
+			gx,
+			gy
+		};
+		if (base.muestreo) p.muestreo = base.muestreo;
+		return p;
+	}
+	/** Imagen integral (w+1)×(h+1). */
+	function integral(a, w, h) {
+		const I = new Float64Array((w + 1) * (h + 1));
+		for (let j = 0; j < h; j++) {
+			let r = 0;
+			for (let i = 0; i < w; i++) {
+				r += a[j * w + i];
+				I[(j + 1) * (w + 1) + i + 1] = I[j * (w + 1) + i + 1] + r;
+			}
+		}
+		return I;
+	}
+	/**
+	* Media de la tinta en la caja [x0,x1)×[y0,y1), con el mismo redondeo y
+	* recorte que box() del taller (la caja nunca queda vacía).
+	*/
+	function caja(p, x0, y0, x1, y1) {
+		const { w, h, I } = p;
+		if (p.muestreo === "exacto") {
+			const r = cajaExacta(p, x0, y0, x1, y1);
+			if (r !== null) return r;
+		}
+		x0 = Math.max(0, Math.min(w - 1, Math.round(x0)));
+		y0 = Math.max(0, Math.min(h - 1, Math.round(y0)));
+		x1 = Math.max(x0 + 1, Math.min(w, Math.round(x1)));
+		y1 = Math.max(y0 + 1, Math.min(h, Math.round(y1)));
+		const W = w + 1;
+		return (I[y1 * W + x1] - I[y0 * W + x1] - I[y1 * W + x0] + I[y0 * W + x0]) / ((x1 - x0) * (y1 - y0));
+	}
+	/** Integral de la imagen sobre [0,x)×[0,y) con x, y fraccionarios: interpolación bilineal de la integral (exacta). */
+	function integralEn(I, w, h, x, y) {
+		const W = w + 1;
+		const i = Math.min(w - 1, Math.floor(x));
+		const j = Math.min(h - 1, Math.floor(y));
+		const fx = x - i;
+		const fy = y - j;
+		const a = I[j * W + i];
+		const b = I[j * W + i + 1];
+		const c = I[(j + 1) * W + i];
+		const d = I[(j + 1) * W + i + 1];
+		return a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy;
+	}
+	/** Media con pesos de área fraccionarios en la caja [x0,x1)×[y0,y1) (recortada a la imagen). null si es degenerada. */
+	function cajaExacta(p, x0, y0, x1, y1) {
+		const { w, h, I } = p;
+		x0 = Math.max(0, Math.min(w, x0));
+		x1 = Math.max(0, Math.min(w, x1));
+		y0 = Math.max(0, Math.min(h, y0));
+		y1 = Math.max(0, Math.min(h, y1));
+		if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) return null;
+		const S = (x, y) => integralEn(I, w, h, x, y);
+		return (S(x1, y1) - S(x0, y1) - S(x1, y0) + S(x0, y0)) / ((x1 - x0) * (y1 - y0));
+	}
+	/** Misma geometría que convert() del taller: C columnas, filas centradas en vertical. */
+	function calcularRejilla(w, h, cols) {
+		const C = cols;
+		const cw = w / C;
+		const chh = cw / ASP;
+		const R = Math.max(2, Math.floor(h / chh));
+		return {
+			C,
+			R,
+			cw,
+			chh,
+			y0: (h - R * chh) / 2
+		};
+	}
+	/** Une los caracteres en filas separadas por '\n' (con salto final, como el taller). */
+	function aTexto$1(chars, C) {
+		let t = "";
+		for (let k = 0; k < chars.length; k++) {
+			t += chars[k];
+			if (k % C === C - 1) t += "\n";
+		}
+		return t;
+	}
+	/** Port fiel de dither() del taller. Devuelve 0/1 por muestra. */
+	function tramar(a, w, h, m) {
+		const o = new Uint8Array(w * h);
+		if (m === "none" || m === "bayer") {
+			for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) o[j * w + i] = a[j * w + i] > (m === "none" ? .5 : B4[j % 4 * 4 + i % 4]) ? 1 : 0;
+			return o;
+		}
+		const e = Float32Array.from(a);
+		const add = (i, j, v) => {
+			if (i >= 0 && i < w && j < h) e[j * w + i] += v;
+		};
+		for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+			const v = e[j * w + i];
+			const b = v > .5 ? 1 : 0;
+			o[j * w + i] = b;
+			const r = v - b;
+			if (m === "fs") {
+				add(i + 1, j, r * 7 / 16);
+				add(i - 1, j + 1, r * 3 / 16);
+				add(i, j + 1, r * 5 / 16);
+				add(i + 1, j + 1, r / 16);
+			} else {
+				const q = r / 8;
+				add(i + 1, j, q);
+				add(i + 2, j, q);
+				add(i - 1, j + 1, q);
+				add(i, j + 1, q);
+				add(i + 1, j + 1, q);
+				add(i, j + 2, q);
+			}
+		}
+		return o;
+	}
+	/**
+	* Registro de estilos: port fiel de convert() de reference/taller-v1.html.
+	* Fase F5: añadir el modo "Forma + confianza".
+	*/
+	/** Recorre las celdas y elige un carácter por celda (estilos de un carácter por celda). */
+	function porCelda(p, o, elegir) {
+		const rejilla = calcularRejilla(p.w, p.h, o.cols);
+		const { C, R, cw, chh, y0 } = rejilla;
+		const chars = [];
+		for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) chars.push(elegir(c * cw, y0 + r * chh, rejilla));
+		return {
+			rejilla,
+			chars,
+			text: aTexto$1(chars, C)
+		};
+	}
+	/** Carácter de una rampa (de vacío a lleno) para un gris 0..1, como el taller. */
+	function deRampa(rampa, v) {
+		return rampa[Math.min(rampa.length - 1, Math.round(v * (rampa.length - 1)))];
+	}
+	var media = (p, X, Y, r) => caja(p, X, Y, X + r.cw, Y + r.chh);
+	function exigirMedidas(o, id) {
+		if (!o.medidas) throw new Error(`El estilo ${id} necesita opciones.medidas (medirGlifos(atlas)).`);
+		return o.medidas;
+	}
+	var rampa10 = {
+		id: "r10",
+		nombre: "Rampa corta",
+		descripcion: "Rampa de 10 caracteres de Paul Bourke. Un solo gris por carácter: rápida, pero con bordes en escalera.",
+		ascii: true,
+		convertir: (p, o) => porCelda(p, o, (X, Y, r) => deRampa(R10, media(p, X, Y, r)))
+	};
+	var rampa70 = {
+		id: "r70",
+		nombre: "Rampa 70",
+		descripcion: "La rampa larga de Bourke, con 70 niveles. Su orden no se midió con esta fuente, así que algunos saltos de gris son irregulares.",
+		ascii: true,
+		convertir: (p, o) => porCelda(p, o, (X, Y, r) => deRampa(R70, media(p, X, Y, r)))
+	};
+	var rampaMedida = {
+		id: "meas",
+		nombre: "Rampa medida",
+		descripcion: "Mide la tinta real de los 95 caracteres ASCII en esta fuente y coloca en cada celda el que más se acerca a su gris.",
+		ascii: true,
+		convertir(p, o) {
+			const { lut } = exigirMedidas(o, "meas");
+			return porCelda(p, o, (X, Y, r) => lut[Math.min(255, Math.round(media(p, X, Y, r) * 255))]);
+		}
+	};
+	var sombras = {
+		id: "shade",
+		nombre: "Sombras ░▒▓",
+		descripcion: "Caracteres de sombra de Unicode. Solo 5 niveles; da un aspecto compacto y retro.",
+		ascii: false,
+		convertir: (p, o) => porCelda(p, o, (X, Y, r) => deRampa(SH, media(p, X, Y, r)))
+	};
+	/** Carácter de sextante para un patrón de 6 bits (bit i = subpíxel i, fila a fila). */
+	function sextante(pat) {
+		if (pat === 0) return " ";
+		if (pat === 63) return "█";
+		if (pat === 21) return "▌";
+		if (pat === 42) return "▐";
+		return String.fromCodePoint(129792 + pat - 1 - (pat > 21 ? 1 : 0) - (pat > 42 ? 1 : 0));
+	}
+	/** Carácter Braille para 8 bits de celda 2×4 (bit i = punto i, fila a fila). */
+	function braille(bits) {
+		let cp = 0;
+		for (let i = 0; i < 8; i++) if (bits[i]) cp |= 1 << BRAILLE_M[i];
+		return String.fromCharCode(10240 + cp);
+	}
+	/** Carácter de un estilo de subpíxeles a partir de los bits de la celda. */
+	function caracterSub(id, b) {
+		if (id === "half") return MEDIO[b[0] + 2 * b[1]];
+		if (id === "quad") return QD[b[0] + 2 * b[1] + 4 * b[2] + 8 * b[3]];
+		if (id === "sext") {
+			let pat = 0;
+			for (let i = 0; i < 6; i++) pat += b[i] << i;
+			return sextante(pat);
+		}
+		return braille(b);
+	}
+	/** Muestrea C·sx × R·sy cajas, las trama y elige el carácter por bits. */
+	function convertirSub(id, p, o) {
+		const [sx, sy] = SUB[id];
+		const rejilla = calcularRejilla(p.w, p.h, o.cols);
+		const { C, R, cw, chh, y0 } = rejilla;
+		const SWd = C * sx;
+		const SHd = R * sy;
+		const a = new Float32Array(SWd * SHd);
+		for (let j = 0; j < SHd; j++) for (let i = 0; i < SWd; i++) a[j * SWd + i] = caja(p, i * cw / sx, y0 + j * chh / sy, (i + 1) * cw / sx, y0 + (j + 1) * chh / sy);
+		const t = tramar(a, SWd, SHd, o.dith ?? "atk");
+		const n = sx * sy;
+		const bits = new Uint8Array(C * R * n);
+		const chars = [];
+		for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+			const k = (r * C + c) * n;
+			for (let yy = 0; yy < sy; yy++) for (let xx = 0; xx < sx; xx++) bits[k + yy * sx + xx] = t[(r * sy + yy) * SWd + c * sx + xx];
+			chars.push(caracterSub(id, bits.subarray(k, k + n)));
+		}
+		return {
+			rejilla,
+			chars,
+			text: aTexto$1(chars, C),
+			sub: {
+				sx,
+				sy,
+				bits
+			}
+		};
+	}
+	var sub = (id, nombre, descripcion) => ({
+		id,
+		nombre,
+		descripcion,
+		ascii: false,
+		convertir: (p, o) => convertirSub(id, p, o)
+	});
+	var medioBloque = sub("half", "Medio bloque ▀▄", "Dos píxeles por carácter (1×2). Imágenes cuadradas y limpias, pero de poca resolución horizontal.");
+	var cuadrantes = sub("quad", "Cuadrantes ▚", "Cuatro subpíxeles por carácter (2×2). El tono sale del tramado.");
+	var sextantes = sub("sext", "Sextantes 🬗", "Seis subpíxeles (2×3), heredados del teletexto (Unicode 13). Al copiar necesitas una fuente que los tenga, como Cascadia o Iosevka.");
+	var estiloBraille = sub("brl", "Braille ⣿", "Ocho puntos por carácter (2×4): la mayor resolución en blanco y negro. El gris se consigue con tramado.");
+	var BORDES = [
+		"-",
+		"/",
+		"|",
+		"\\"
+	];
+	var bordes$1 = {
+		id: "edge",
+		nombre: "Bordes orientados",
+		descripcion: "Al estilo del shader de Acerola: rampa para el relleno y / | - \\ donde el detector de bordes encuentra un contorno.",
+		ascii: true,
+		convertir(p, o) {
+			const { w, h, gx, gy } = p;
+			return porCelda(p, o, (X, Y, r) => {
+				let C2 = 0;
+				let S2 = 0;
+				let n = 0;
+				let area = 0;
+				for (let j = Math.floor(Y); j < Math.min(h, Y + r.chh); j++) for (let i = Math.floor(X); i < Math.min(w, X + r.cw); i++) {
+					area++;
+					const a = gx[j * w + i];
+					const b = gy[j * w + i];
+					const mg = Math.hypot(a, b);
+					if (mg > .45) {
+						n++;
+						const an = Math.atan2(-a, -b);
+						C2 += Math.cos(2 * an) * mg;
+						S2 += Math.sin(2 * an) * mg;
+					}
+				}
+				if (area && n / area > .12) {
+					let an = Math.atan2(S2, C2) / 2;
+					if (an < 0) an += Math.PI;
+					return BORDES[Math.round(an / (Math.PI / 4)) % 4];
+				}
+				return deRampa(R10, media(p, X, Y, r));
+			});
+		}
+	};
+	/** Vector de tinta de la celda en 6 zonas (k = fila·2 + col), con el realce del taller. */
+	function vectorZonas(p, X, Y, cw, chh, enh) {
+		const v = [];
+		for (let k = 0; k < 6; k++) {
+			const qx = k % 2;
+			const qy = Math.floor(k / 2);
+			v.push(caja(p, X + qx * cw / 2, Y + qy * chh / 3, X + (qx + 1) * cw / 2, Y + (qy + 1) * chh / 3));
+		}
+		const m = Math.max(...v);
+		if (m > 0) for (let k = 0; k < 6; k++) v[k] = Math.pow(v[k] / m, enh) * m;
+		return v;
+	}
+	var porForma = {
+		id: "shape",
+		nombre: "Por forma",
+		descripcion: "Al estilo de Alex Harri: compara la tinta de cada letra en 6 zonas con las mismas zonas de la celda y elige la que más se parece. Bordes nítidos solo con ASCII.",
+		ascii: true,
+		convertir(p, o) {
+			const { g } = exigirMedidas(o, "shape");
+			const enh = o.enh ?? 1.8;
+			return porCelda(p, o, (X, Y, r) => {
+				const v = vectorZonas(p, X, Y, r.cw, r.chh, enh);
+				let best = " ";
+				let bd = 1e9;
+				for (const q of g) {
+					let d = 0;
+					for (let k = 0; k < 6; k++) {
+						const t = q.v[k] - v[k];
+						d += t * t;
+					}
+					if (d < bd) {
+						bd = d;
+						best = q.ch;
+					}
+				}
+				return best;
+			});
+		}
+	};
+	/** Estilos nuevos que no estaban en el taller original. */
+	var EXPERIMENTALES = [{
+		id: "forma-tono",
+		nombre: "Forma + tono",
+		descripcion: "Por forma, pero teniendo en cuenta también el gris: penaliza que la tinta total del carácter no coincida con la de la celda. El deslizador \"Peso del tono\" va de 0 (igual que Por forma) a 1 (solo tono, como la rampa medida).",
+		ascii: true,
+		convertir(p, o) {
+			const { g } = exigirMedidas(o, "forma-tono");
+			const enh = o.enh ?? 1.8;
+			const w = o.pesoTono ?? .5;
+			return porCelda(p, o, (X, Y, r) => {
+				const v = vectorZonas(p, X, Y, r.cw, r.chh, enh);
+				const t = media(p, X, Y, r);
+				let best = " ";
+				let bd = 1e400;
+				for (const q of g) {
+					let d = 0;
+					for (let k = 0; k < 6; k++) {
+						const e = q.v[k] - v[k];
+						d += e * e;
+					}
+					const dt = q.ni - t;
+					const total = (1 - w) * d / 6 + w * dt * dt;
+					if (total < bd) {
+						bd = total;
+						best = q.ch;
+					}
+				}
+				return best;
+			});
+		}
+	}];
+	/** Los estilos que ofrece la interfaz (y que mide eval por defecto si son ASCII): los 10 del taller y los nuevos. */
+	var ESTILOS_INTERFAZ = [...[
+		rampa10,
+		rampa70,
+		rampaMedida,
+		sombras,
+		medioBloque,
+		cuadrantes,
+		sextantes,
+		estiloBraille,
+		bordes$1,
+		porForma
+	], ...EXPERIMENTALES];
+	function estiloPorId(id) {
+		const e = ESTILOS_INTERFAZ.find((s) => s.id === id);
+		if (!e) throw new Error(`Estilo desconocido: ${id}. Disponibles: ${ESTILOS_INTERFAZ.map((s) => s.id).join(", ")}`);
+		return e;
+	}
+	/** Núcleo gaussiano 1D normalizado, radio = ceil(3·sigma). */
+	function nucleoGaussiano(sigma) {
+		const r = Math.max(1, Math.ceil(3 * sigma));
+		const k = new Float32Array(2 * r + 1);
+		let s = 0;
+		for (let i = -r; i <= r; i++) {
+			const v = Math.exp(-(i * i) / (2 * sigma * sigma));
+			k[i + r] = v;
+			s += v;
+		}
+		for (let i = 0; i < k.length; i++) k[i] /= s;
+		return k;
+	}
+	/** Desenfoque gaussiano separable con bordes replicados. sigma ≤ 0 devuelve una copia. */
+	function desenfocar(a, w, h, sigma) {
+		if (sigma <= 0) return a.slice();
+		const k = nucleoGaussiano(sigma);
+		const r = (k.length - 1) / 2;
+		const t = new Float32Array(w * h);
+		const o = new Float32Array(w * h);
+		for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+			let s = 0;
+			for (let q = -r; q <= r; q++) s += k[q + r] * a[j * w + Math.min(w - 1, Math.max(0, i + q))];
+			t[j * w + i] = s;
+		}
+		for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+			let s = 0;
+			for (let q = -r; q <= r; q++) s += k[q + r] * t[Math.min(h - 1, Math.max(0, j + q)) * w + i];
+			o[j * w + i] = s;
+		}
+		return o;
+	}
+	var c01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+	/** Imagen nueva con la misma geometría (y marca de muestreo) y la luminancia recortada a 0..1. */
+	function salida(img, lum) {
+		for (let i = 0; i < lum.length; i++) lum[i] = c01(lum[i]);
+		const r = {
+			w: img.w,
+			h: img.h,
+			lum
+		};
+		if (img.muestreo) r.muestreo = img.muestreo;
+		return r;
+	}
+	var mapear = (img, f) => salida(img, img.lum.map(f));
+	var px = (lum, w, h, x, y) => lum[Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))];
+	var PREPROCESADOS = Object.fromEntries([
+		{
+			id: "contraste",
+			nombre: "Contraste",
+			porDefecto: { c: 0 },
+			orden: ["c"],
+			aplicar(img, { c }) {
+				const k = Math.pow(2, c / 40);
+				return mapear(img, (v) => (v - .5) * k + .5);
+			}
+		},
+		{
+			id: "gamma",
+			nombre: "Gamma",
+			porDefecto: { g: 1 },
+			orden: ["g"],
+			aplicar(img, { g }) {
+				return mapear(img, (v) => Math.pow(c01(v), g));
+			}
+		},
+		{
+			id: "niveles",
+			nombre: "Auto-niveles",
+			porDefecto: {
+				bajo: 0,
+				alto: 100
+			},
+			orden: ["bajo", "alto"],
+			aplicar(img, { bajo, alto }) {
+				const orden = img.lum.slice().sort();
+				const n = orden.length;
+				const lo = orden[Math.min(n - 1, Math.max(0, Math.floor(bajo / 100 * (n - 1))))];
+				const hi = orden[Math.min(n - 1, Math.max(0, Math.ceil(alto / 100 * (n - 1))))];
+				if (!(hi > lo)) return salida(img, img.lum.slice());
+				const d = hi - lo;
+				return mapear(img, (v) => (v - lo) / d);
+			}
+		},
+		{
+			id: "ecualizar",
+			nombre: "Ecualización global",
+			porDefecto: {},
+			orden: [],
+			aplicar(img) {
+				const n = img.lum.length;
+				const hist = /* @__PURE__ */ new Float64Array(256);
+				for (let i = 0; i < n; i++) hist[Math.round(c01(img.lum[i]) * 255)]++;
+				const cdf = /* @__PURE__ */ new Float64Array(256);
+				let s = 0;
+				let min = 0;
+				for (let b = 0; b < 256; b++) {
+					s += hist[b];
+					cdf[b] = s;
+					if (!min && s > 0) min = s;
+				}
+				if (!(n > min)) return salida(img, img.lum.slice());
+				return mapear(img, (v) => (cdf[Math.round(c01(v) * 255)] - min) / (n - min));
+			}
+		},
+		{
+			id: "clahe",
+			nombre: "Ecualización local (CLAHE)",
+			porDefecto: {
+				rejilla: 8,
+				limite: 4
+			},
+			orden: ["rejilla", "limite"],
+			aplicar(img, { rejilla, limite }) {
+				const { w, h, lum } = img;
+				const gx = Math.max(1, Math.min(w, Math.round(rejilla)));
+				const gy = Math.max(1, Math.min(h, Math.round(rejilla)));
+				const lut = new Float32Array(gx * gy * 256);
+				const hist = /* @__PURE__ */ new Float64Array(256);
+				for (let ty = 0; ty < gy; ty++) for (let tx = 0; tx < gx; tx++) {
+					const xa = Math.floor(tx * w / gx);
+					const xb = Math.floor((tx + 1) * w / gx);
+					const ya = Math.floor(ty * h / gy);
+					const yb = Math.floor((ty + 1) * h / gy);
+					hist.fill(0);
+					for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) hist[Math.round(c01(lum[y * w + x]) * 255)]++;
+					const total = (xb - xa) * (yb - ya);
+					const clip = Math.max(1, limite * total / 256);
+					let exceso = 0;
+					for (let b = 0; b < 256; b++) if (hist[b] > clip) {
+						exceso += hist[b] - clip;
+						hist[b] = clip;
+					}
+					const reparto = exceso / 256;
+					let acum = 0;
+					const base = (ty * gx + tx) * 256;
+					for (let b = 0; b < 256; b++) {
+						acum += hist[b] + reparto;
+						lut[base + b] = total > 0 ? acum / (total + exceso) : b / 255;
+					}
+				}
+				const out = new Float32Array(w * h);
+				for (let y = 0; y < h; y++) {
+					const v = (y + .5) * gy / h - .5;
+					const t0 = Math.floor(v);
+					const fy = v - t0;
+					const y0 = Math.max(0, Math.min(gy - 1, t0));
+					const y1 = Math.max(0, Math.min(gy - 1, t0 + 1));
+					for (let x = 0; x < w; x++) {
+						const u = (x + .5) * gx / w - .5;
+						const s0 = Math.floor(u);
+						const fx = u - s0;
+						const x0 = Math.max(0, Math.min(gx - 1, s0));
+						const x1 = Math.max(0, Math.min(gx - 1, s0 + 1));
+						const b = Math.round(c01(lum[y * w + x]) * 255);
+						const a = lut[(y0 * gx + x0) * 256 + b] * (1 - fx) + lut[(y0 * gx + x1) * 256 + b] * fx;
+						const c = lut[(y1 * gx + x0) * 256 + b] * (1 - fx) + lut[(y1 * gx + x1) * 256 + b] * fx;
+						out[y * w + x] = a * (1 - fy) + c * fy;
+					}
+				}
+				return salida(img, out);
+			}
+		},
+		{
+			id: "suavizar",
+			nombre: "Suavizado gaussiano",
+			porDefecto: { sigma: 0 },
+			orden: ["sigma"],
+			aplicar(img, { sigma }, ctx) {
+				return salida(img, desenfocar(img.lum, img.w, img.h, sigma * ctx.anchoCelda));
+			}
+		},
+		{
+			id: "mediana",
+			nombre: "Mediana",
+			porDefecto: { lado: 1 },
+			orden: ["lado"],
+			aplicar(img, { lado }) {
+				const { w, h, lum } = img;
+				const r = Math.floor(lado / 2);
+				const out = new Float32Array(w * h);
+				const v = new Float32Array((2 * r + 1) ** 2);
+				const mid = v.length >> 1;
+				for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+					let k = 0;
+					for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) v[k++] = px(lum, w, h, x + a, y + b);
+					v.sort();
+					out[y * w + x] = v[mid];
+				}
+				return salida(img, out);
+			}
+		},
+		{
+			id: "bilateral",
+			nombre: "Bilateral",
+			porDefecto: {
+				rango: 0,
+				espacial: 2
+			},
+			orden: ["rango", "espacial"],
+			aplicar(img, { rango, espacial }) {
+				const { w, h, lum } = img;
+				if (!(rango > 0) || !(espacial > 0)) return salida(img, lum.slice());
+				const r = Math.ceil(2 * espacial);
+				const lado = 2 * r + 1;
+				const ws = new Float32Array(lado * lado);
+				for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) ws[(b + r) * lado + a + r] = Math.exp(-(a * a + b * b) / (2 * espacial * espacial));
+				const k = -1 / (2 * rango * rango);
+				const out = new Float32Array(w * h);
+				for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+					const c = lum[y * w + x];
+					let s = 0;
+					let sw = 0;
+					for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) {
+						const q = px(lum, w, h, x + a, y + b);
+						const d = q - c;
+						const wt = ws[(b + r) * lado + a + r] * Math.exp(d * d * k);
+						s += wt * q;
+						sw += wt;
+					}
+					out[y * w + x] = s / sw;
+				}
+				return salida(img, out);
+			}
+		},
+		{
+			id: "enfocar",
+			nombre: "Enfoque (máscara)",
+			porDefecto: {
+				cantidad: 0,
+				radio: 1
+			},
+			orden: ["cantidad", "radio"],
+			aplicar(img, { cantidad, radio }) {
+				const g = desenfocar(img.lum, img.w, img.h, radio);
+				const out = new Float32Array(img.lum.length);
+				for (let i = 0; i < out.length; i++) out[i] = img.lum[i] + cantidad * (img.lum[i] - g[i]);
+				return salida(img, out);
+			}
+		},
+		{
+			id: "bordes",
+			nombre: "Mezcla con mapa de bordes",
+			porDefecto: { mezcla: 0 },
+			orden: ["mezcla"],
+			aplicar(img, { mezcla }) {
+				const { w, h, lum } = img;
+				const mag = new Float32Array(w * h);
+				let max = 0;
+				for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+					const p = (a, b) => px(lum, w, h, x + a, y + b);
+					const sx = p(1, -1) + 2 * p(1, 0) + p(1, 1) - p(-1, -1) - 2 * p(-1, 0) - p(-1, 1);
+					const sy = p(-1, 1) + 2 * p(0, 1) + p(1, 1) - p(-1, -1) - 2 * p(0, -1) - p(1, -1);
+					const m = Math.hypot(sx, sy);
+					mag[y * w + x] = m;
+					if (m > max) max = m;
+				}
+				const out = new Float32Array(w * h);
+				for (let i = 0; i < out.length; i++) out[i] = (1 - mezcla) * lum[i] + mezcla * (max > 0 ? mag[i] / max : 0);
+				return salida(img, out);
+			}
+		},
+		{
+			id: "tramar",
+			nombre: "Tramado previo",
+			porDefecto: { metodo: "atk" },
+			orden: ["metodo"],
+			aplicar(img, { metodo }) {
+				const t = tramar(img.lum, img.w, img.h, metodo);
+				return salida(img, Float32Array.from(t));
+			}
+		},
+		{
+			id: "exacto",
+			nombre: "Muestreo exacto (cajas fraccionarias)",
+			porDefecto: {},
+			orden: [],
+			aplicar(img) {
+				return {
+					w: img.w,
+					h: img.h,
+					lum: img.lum,
+					muestreo: "exacto"
+				};
+			}
+		}
+	].map((p) => [p.id, p]));
+	function preprocesadoPorId(id) {
+		const p = PREPROCESADOS[id];
+		if (!p) throw new Error(`Preprocesado desconocido: «${id}». Disponibles: ${Object.keys(PREPROCESADOS).join(", ")}`);
+		return p;
+	}
+	/** Aplica los pasos en orden. Cadena vacía → la misma imagen. Nunca muta la entrada. La marca `muestreo` se conserva. */
+	function aplicarCadena(img, pasos, ctx) {
+		let actual = img;
+		for (const paso of pasos) {
+			const p = preprocesadoPorId(paso.id);
+			const r = p.aplicar(actual, {
+				...p.porDefecto,
+				...paso.opciones
+			}, ctx);
+			actual = actual.muestreo && !r.muestreo ? {
+				...r,
+				muestreo: actual.muestreo
+			} : r;
+		}
+		return actual;
+	}
+	var aTexto = (v) => String(v);
+	/** `[{gamma,{g:0.8}},{mediana,{lado:3}}]` → `gamma(0.8)>mediana(3)`. Vacía → `ninguno`. */
+	function cadenaATexto(pasos) {
+		if (!pasos.length) return "ninguno";
+		return pasos.map((paso) => {
+			const p = preprocesadoPorId(paso.id);
+			if (!p.orden.length) return p.id;
+			const o = {
+				...p.porDefecto,
+				...paso.opciones
+			};
+			return `${p.id}(${p.orden.map((k) => aTexto(o[k])).join(",")})`;
+		}).join(">");
+	}
+	/** Inversa de cadenaATexto. Las opciones que falten se completan con las del `porDefecto`. */
+	function textoACadena(texto) {
+		const t = texto.trim();
+		if (t === "" || t === "ninguno") return [];
+		return t.split(">").map((trozo) => {
+			const m = /^\s*([a-z0-9-]+)\s*(?:\(([^)]*)\))?\s*$/.exec(trozo);
+			if (!m) throw new Error(`Paso mal escrito: «${trozo}»`);
+			const p = preprocesadoPorId(m[1]);
+			const args = m[2] === void 0 || m[2].trim() === "" ? [] : m[2].split(",").map((s) => s.trim());
+			if (args.length > p.orden.length) throw new Error(`«${p.id}» admite ${p.orden.length} opción(es), recibe ${args.length}`);
+			const opciones = { ...p.porDefecto };
+			args.forEach((a, i) => {
+				const num = Number(a);
+				opciones[p.orden[i]] = a !== "" && Number.isFinite(num) ? num : a;
+			});
+			return {
+				id: p.id,
+				opciones
+			};
+		});
+	}
+	/** Medidas de los 95 glifos ASCII (JetBrains Mono), precalculadas desde assets/glyphs.json. */
+	var MEDIDAS = {
+		g: [
+			{
+				"ch": " ",
+				"ni": 0,
+				"v": [
+					0,
+					0,
+					0,
+					0,
+					0,
+					0
+				]
+			},
+			{
+				"ch": "!",
+				"ni": .3073484142449651,
+				"v": [
+					.30844238813196834,
+					.361343081334888,
+					.22711718541892914,
+					.21797471081989056,
+					.18384798099762464,
+					.17448044355599143
+				]
+			},
+			{
+				"ch": "\"",
+				"ni": .2713039057866641,
+				"v": [
+					.5576791166225064,
+					.6537043456338827,
+					.06707579452082864,
+					.0643199247788911,
+					0,
+					0
+				]
+			},
+			{
+				"ch": "#",
+				"ni": .7387754525685551,
+				"v": [
+					.6328764912375082,
+					.7959852519459238,
+					.7602811302583856,
+					.6950410875718669,
+					.18659936658749005,
+					.17768641798363072
+				]
+			},
+			{
+				"ch": "$",
+				"ni": .9222965912621066,
+				"v": [
+					.853640166238517,
+					.9372892572400975,
+					.6590066184455875,
+					.8247779116347859,
+					.5204077593032459,
+					.5430920680420929
+				]
+			},
+			{
+				"ch": "%",
+				"ni": .8337032957722604,
+				"v": [
+					1,
+					.541896448492106,
+					.6435260127451186,
+					.8570309209688647,
+					.19837688044338872,
+					.4927205521819487
+				]
+			},
+			{
+				"ch": "&",
+				"ni": .8071930865034304,
+				"v": [
+					.6800177536280613,
+					.4663284278196202,
+					.8809499416019507,
+					.7152861438407826,
+					.5237331749802056,
+					.3807188926187154
+				]
+			},
+			{
+				"ch": "'",
+				"ni": .13842243497415882,
+				"v": [
+					.3165794676601521,
+					.29953045725270233,
+					.03721082720324571,
+					.027757372746060206,
+					0,
+					0
+				]
+			},
+			{
+				"ch": "(",
+				"ni": .47982433844502725,
+				"v": [
+					.4401420290244915,
+					.5187659534238808,
+					.6457902178144787,
+					.01610201862897776,
+					.13891528107680123,
+					.6139818202391282
+				]
+			},
+			{
+				"ch": ")",
+				"ni": .47978480047445515,
+				"v": [
+					.4431413161894256,
+					.5167806384520848,
+					.01663832141466713,
+					.6172636362745964,
+					.6426365795724465,
+					.13255761324633206
+				]
+			},
+			{
+				"ch": "*",
+				"ni": .4735716908130691,
+				"v": [
+					.1399039690118491,
+					.1638987804493745,
+					.7529660061881446,
+					.7188023389063559,
+					0,
+					0
+				]
+			},
+			{
+				"ch": "+",
+				"ni": .3547233754130296,
+				"v": [
+					.09436322309047619,
+					.11054737969936662,
+					.5715427330287073,
+					.5463912477105558,
+					0,
+					0
+				]
+			},
+			{
+				"ch": ",",
+				"ni": .16053545708718087,
+				"v": [
+					0,
+					0,
+					.08574267975329386,
+					.07544638047385382,
+					.7231393507521766,
+					.07994191528684046
+				]
+			},
+			{
+				"ch": "-",
+				"ni": .12821034200344503,
+				"v": [
+					0,
+					0,
+					.23255742474847865,
+					.22232343117954156,
+					0,
+					0
+				]
+			},
+			{
+				"ch": ".",
+				"ni": .11029681719336862,
+				"v": [
+					0,
+					0,
+					.09686904493576215,
+					.0927531121754376,
+					.19922802850356286,
+					.1898125447893487
+				]
+			},
+			{
+				"ch": "/",
+				"ni": .444519754864582,
+				"v": [
+					.00234025097174214,
+					.936627485582832,
+					.48484724299735693,
+					.18913015798391758,
+					.616547901821061,
+					0
+				]
+			},
+			{
+				"ch": "0",
+				"ni": .7972041006523753,
+				"v": [
+					.6525534290056622,
+					.7654807298395996,
+					.7547589287543807,
+					.7215055975083019,
+					.3745843230403799,
+					.3568815298155622
+				]
+			},
+			{
+				"ch": "1",
+				"ni": .5664718009545595,
+				"v": [
+					.548089467525655,
+					.5377209844641225,
+					.1435977296477675,
+					.5448633189355425,
+					.5194774346793347,
+					.5622524799155133
+				]
+			},
+			{
+				"ch": "2",
+				"ni": .6423112767940354,
+				"v": [
+					.5671073691006165,
+					.7818201871868401,
+					.3729688748642499,
+					.4453520602552422,
+					.5098574821852729,
+					.5284200203673671
+				]
+			},
+			{
+				"ch": "3",
+				"ni": .6508119404671118,
+				"v": [
+					.47122432785033086,
+					.8076607947562473,
+					.36640165563592375,
+					.688547390278064,
+					.40615597783056206,
+					.33132802775996684
+				]
+			},
+			{
+				"ch": "4",
+				"ni": .5624982349120278,
+				"v": [
+					.18540436577853678,
+					.49262597296190097,
+					.7345962338380839,
+					.6904083291707072,
+					0,
+					.22505940482027686
+				]
+			},
+			{
+				"ch": "5",
+				"ni": .7039989833093273,
+				"v": [
+					.7367352153972369,
+					.4490120694545109,
+					.5427432739790585,
+					.7319758273832266,
+					.3815914489311163,
+					.3586542450873157
+				]
+			},
+			{
+				"ch": "6",
+				"ni": .6645372645372637,
+				"v": [
+					.36119218302376527,
+					.28672044874420943,
+					.813577034198718,
+					.7095662053497104,
+					.37899841646872506,
+					.36304831592049186
+				]
+			},
+			{
+				"ch": "7",
+				"ni": .5352622214691167,
+				"v": [
+					.6538580516738169,
+					.9730721961365146,
+					.16238755814191747,
+					.49539172763690165,
+					.24206254948535222,
+					.009448195224983974
+				]
+			},
+			{
+				"ch": "8",
+				"ni": .7973396594086227,
+				"v": [
+					.6642546838643729,
+					.7776289666908272,
+					.7350060447103663,
+					.7042870155437377,
+					.395684877276326,
+					.37624938709312417
+				]
+			},
+			{
+				"ch": "9",
+				"ni": .6642350814764597,
+				"v": [
+					.676507377170448,
+					.7916837361736996,
+					.4917525561953159,
+					.7203204732661442,
+					.2232185273159144,
+					.034624523818504144
+				]
+			},
+			{
+				"ch": ":",
+				"ni": .19866135728204648,
+				"v": [
+					.13678363438285956,
+					.16079475624743958,
+					.15124070241583507,
+					.14527076660887964,
+					.20130641330166266,
+					.19245275902387515
+				]
+			},
+			{
+				"ch": ";",
+				"ni": .26398655709000474,
+				"v": [
+					.14210972280130718,
+					.1666404058866165,
+					.15868901501956847,
+					.15623071724502693,
+					.70605700712589,
+					.0984988496209407
+				]
+			},
+			{
+				"ch": "<",
+				"ni": .3569233810613116,
+				"v": [
+					.005124342645021583,
+					.36564459710711256,
+					.6096756346945885,
+					.4207191059657783,
+					0,
+					.006279938143552222
+				]
+			},
+			{
+				"ch": "=",
+				"ni": .3365076675421496,
+				"v": [
+					.08176083711046246,
+					.09578356915513819,
+					.5481015511341509,
+					.5239816256770384,
+					0,
+					0
+				]
+			},
+			{
+				"ch": ">",
+				"ni": .3569600948911289,
+				"v": [
+					.3164584201960966,
+					.006003214319478147,
+					.4370428047456096,
+					.582718733778,
+					.006591448931116387,
+					0
+				]
+			},
+			{
+				"ch": "?",
+				"ni": .43889971476178297,
+				"v": [
+					.33640435232881866,
+					.7002174392588157,
+					.36078724668565443,
+					.31676118277358256,
+					.3000593824228028,
+					.061158676875495054
+				]
+			},
+			{
+				"ch": "@",
+				"ni": 1,
+				"v": [
+					.6276983497195728,
+					.793338165316863,
+					.9303116611683712,
+					1,
+					.9045526524148849,
+					.3483008335533515
+				]
+			},
+			{
+				"ch": "A",
+				"ni": .6935468383744231,
+				"v": [
+					.48050463342792904,
+					.5689345476318028,
+					.7670225191074317,
+					.733758410954074,
+					.23863816310372124,
+					.22453136197337165
+				]
+			},
+			{
+				"ch": "B",
+				"ni": .8606964331102258,
+				"v": [
+					.7397614019986284,
+					.7735007720669338,
+					.8037620638075536,
+					.7686559123987511,
+					.5068883610451304,
+					.341945460717384
+				]
+			},
+			{
+				"ch": "C",
+				"ni": .6118585670309801,
+				"v": [
+					.6621968769754265,
+					.6589670059559449,
+					.6725098866872936,
+					.21420386095848148,
+					.3686658749010292,
+					.36698977859917786
+				]
+			},
+			{
+				"ch": "D",
+				"ni": .7704058290265188,
+				"v": [
+					.7467014566044842,
+					.7347398607128228,
+					.6482900641354018,
+					.6576264214145097,
+					.5098574821852729,
+					.27280956511899834
+				]
+			},
+			{
+				"ch": "E",
+				"ni": .7089920641644796,
+				"v": [
+					.7559952119003092,
+					.5015598903349822,
+					.8235251931233728,
+					.2975249512727842,
+					.4940617577197148,
+					.5146154716554144
+				]
+			},
+			{
+				"ch": "F",
+				"ni": .5734022423677582,
+				"v": [
+					.7355650899113665,
+					.48818264897740526,
+					.7979427494211424,
+					.27031606577929274,
+					.23515439429928728,
+					0
+				]
+			},
+			{
+				"ch": "G",
+				"ni": .7482250275353718,
+				"v": [
+					.6621968769754265,
+					.6589670059559449,
+					.7044136630944815,
+					.6575088884318168,
+					.36777513855898647,
+					.3661599969826124
+				]
+			},
+			{
+				"ch": "H",
+				"ni": .7317913524810081,
+				"v": [
+					.5358905730924932,
+					.627800712192355,
+					.8004630862856799,
+					.7652376614854222,
+					.22933491686460802,
+					.21849658658016827
+				]
+			},
+			{
+				"ch": "I",
+				"ni": .562636617809031,
+				"v": [
+					.5593334319645998,
+					.6552642359688653,
+					.34625945126324165,
+					.3310218513403655,
+					.47957244655581927,
+					.4569079319579076
+				]
+			},
+			{
+				"ch": "J",
+				"ni": .5463017876810964,
+				"v": [
+					.14003846619413315,
+					.8654240065546913,
+					.24563039157428837,
+					.6364900733601702,
+					.4707046714172604,
+					.2897257948930714
+				]
+			},
+			{
+				"ch": "K",
+				"ni": .7191674433053735,
+				"v": [
+					.5358905730924932,
+					.7000598745785148,
+					.8008728971579621,
+					.6573130001273276,
+					.22933491686460797,
+					.25476181495869954
+				]
+			},
+			{
+				"ch": "L",
+				"ni": .45816882713434304,
+				"v": [
+					.549420989630267,
+					0,
+					.6648464233756126,
+					.039197249728205,
+					.4589073634204273,
+					.5526345566325955
+				]
+			},
+			{
+				"ch": "M",
+				"ni": .880903160213505,
+				"v": [
+					.8652876222243135,
+					1,
+					.8208921582689586,
+					.7847873142734011,
+					.23622327790973857,
+					.22505940482027686
+				]
+			},
+			{
+				"ch": "N",
+				"ni": .8950295122708907,
+				"v": [
+					.9249774717219668,
+					.6344499417010683,
+					.7984037866524591,
+					.988697244830997,
+					.23135391923990492,
+					.3266322181571305
+				]
+			},
+			{
+				"ch": "O",
+				"ni": .7563048942359282,
+				"v": [
+					.665814851178867,
+					.7790470488135377,
+					.6710345675470768,
+					.6416321413530006,
+					.37464370546318276,
+					.35678723645004345
+				]
+			},
+			{
+				"ch": "P",
+				"ni": .6714394645429121,
+				"v": [
+					.7467014566044842,
+					.8388901143919583,
+					.793486056185071,
+					.3913456547076859,
+					.22933491686460797,
+					0
+				]
+			},
+			{
+				"ch": "Q",
+				"ni": .8485130898924002,
+				"v": [
+					.6689082863714002,
+					.7846405949642332,
+					.6669467040960597,
+					.6372050656715544,
+					.37749406175771955,
+					.97482367140648
+				]
+			},
+			{
+				"ch": "R",
+				"ni": .8123132536925631,
+				"v": [
+					.7467014566044842,
+					.8059118268049038,
+					.7958629592443095,
+					.7635138444059202,
+					.22933491686460797,
+					.2592124618111871
+				]
+			},
+			{
+				"ch": "S",
+				"ni": .6910192323985417,
+				"v": [
+					.6592379389651782,
+					.6247439573945107,
+					.5156342847775753,
+					.6370385606127386,
+					.40288994457640515,
+					.3827179119677141
+				]
+			},
+			{
+				"ch": "T",
+				"ni": .4768053319777448,
+				"v": [
+					.6355260857285037,
+					.7445246273595316,
+					.32063602647378214,
+					.3065260188640436,
+					.11615201900237526,
+					.1106626937728662
+				]
+			},
+			{
+				"ch": "U",
+				"ni": .7061340337202389,
+				"v": [
+					.549420989630267,
+					.6436517190306624,
+					.6675306845890626,
+					.6388309385988113,
+					.3748614410134599,
+					.3586542450873157
+				]
+			},
+			{
+				"ch": "V",
+				"ni": .6303312717105806,
+				"v": [
+					.5604632082957854,
+					.6421390980997699,
+					.6383931315697805,
+					.5893005808088233,
+					.181987331749802,
+					.17155734922490862
+				]
+			},
+			{
+				"ch": "W",
+				"ni": .9875963738032694,
+				"v": [
+					.8477491896544762,
+					.9806983266630959,
+					1,
+					.933290237906346,
+					.3125494853523355,
+					.2968732319993966
+				]
+			},
+			{
+				"ch": "X",
+				"ni": .6666299528368476,
+				"v": [
+					.6102002663044205,
+					.6801436989884347,
+					.6134971210786225,
+					.5995455391335864,
+					.2575019794140934,
+					.2528759476483236
+				]
+			},
+			{
+				"ch": "Y",
+				"ni": .5179784800474457,
+				"v": [
+					.5690172290890504,
+					.6581791825544387,
+					.45106858184947646,
+					.42673287691358414,
+					.11615201900237526,
+					.1106626937728662
+				]
+			},
+			{
+				"ch": "Z",
+				"ni": .608170239204722,
+				"v": [
+					.4115882772255915,
+					.9186335990924276,
+					.5348031883285862,
+					.20308719967874303,
+					.5295724465558193,
+					.5045449402180064
+				]
+			},
+			{
+				"ch": "[",
+				"ni": .5379479793272897,
+				"v": [
+					.7570577396403543,
+					.3282229855355624,
+					.6412720529475651,
+					0,
+					.5842834520981787,
+					.40080337947422057
+				]
+			},
+			{
+				"ch": "\\",
+				"ni": .444519754864582,
+				"v": [
+					.7995050503691942,
+					.0027416254372419884,
+					.19783619859434864,
+					.46351090608135276,
+					0,
+					.58740994983593
+				]
+			},
+			{
+				"ch": "]",
+				"ni": .5379479793272897,
+				"v": [
+					.2801710804158651,
+					.8869000724797536,
+					0,
+					.6130520377280879,
+					.4206848772763263,
+					.5566703126768002
+				]
+			},
+			{
+				"ch": "^",
+				"ni": .29403541472506933,
+				"v": [
+					.4400075318422075,
+					.5117070557463842,
+					.1998852529557609,
+					.19014877716725928,
+					0,
+					0
+				]
+			},
+			{
+				"ch": "_",
+				"ni": .16839786494958867,
+				"v": [
+					0,
+					0,
+					0,
+					0,
+					.5901425178147266,
+					.5622524799155133
+				]
+			},
+			{
+				"ch": "`",
+				"ni": .0702985116778219,
+				"v": [
+					.20017215639332342,
+					.15770648851353475,
+					0,
+					0,
+					0,
+					0
+				]
+			},
+			{
+				"ch": "a",
+				"ni": .647134909203873,
+				"v": [
+					.25335234226842923,
+					.3115368858916585,
+					.6425629571952545,
+					.8039451904524042,
+					.46423198733174964,
+					.4202089540979897
+				]
+			},
+			{
+				"ch": "b",
+				"ni": .7111835973904934,
+				"v": [
+					.6798563570093203,
+					.3262061576277062,
+					.7141056902239625,
+					.6637577253450081,
+					.44374505146476617,
+					.39007279447818066
+				]
+			},
+			{
+				"ch": "c",
+				"ni": .5170888757095644,
+				"v": [
+					.25265295692055234,
+					.31128478240317653,
+					.6953261070016185,
+					.3734120804317383,
+					.3717537608867774,
+					.37304341266548496
+				]
+			},
+			{
+				"ch": "d",
+				"ni": .7107147900251345,
+				"v": [
+					.27844951648262944,
+					.796977909431822,
+					.6942810892772981,
+					.6814268504098969,
+					.4080760095011875,
+					.42277373364010123
+				]
+			},
+			{
+				"ch": "e",
+				"ni": .6128950266881299,
+				"v": [
+					.2476631114578147,
+					.29006081996659633,
+					.8152675040468815,
+					.6116906140118901,
+					.3666864608076007,
+					.37045977445026973
+				]
+			},
+			{
+				"ch": "f",
+				"ni": .5536445536445521,
+				"v": [
+					.4655485467579447,
+					.737733589638547,
+					.720929041247465,
+					.3169276878323983,
+					.20023752969121136,
+					.033266699355033395
+				]
+			},
+			{
+				"ch": "g",
+				"ni": .7720042926939483,
+				"v": [
+					.27465669594221975,
+					.35660038445781983,
+					.7443599778702131,
+					.7466968334655589,
+					.5619358669833731,
+					1
+				]
+			},
+			{
+				"ch": "h",
+				"ni": .6372843062498226,
+				"v": [
+					.6854783392287928,
+					.3222355276841143,
+					.6717210007581508,
+					.6386840223704452,
+					.22933491686460797,
+					.22404103647267382
+				]
+			},
+			{
+				"ch": "i",
+				"ni": .5328108672936238,
+				"v": [
+					.45146669177280696,
+					.39430561245391227,
+					.21601131078007477,
+					.49654746863338517,
+					.5295724465558193,
+					.5947271150001887
+				]
+			},
+			{
+				"ch": "j",
+				"ni": .5683865683865666,
+				"v": [
+					.3118182674072975,
+					.6780008193363377,
+					.032436530541155265,
+					.6274008560318914,
+					.628345209817894,
+					.6804020669105723
+				]
+			},
+			{
+				"ch": "k",
+				"ni": .6433533847326935,
+				"v": [
+					.549420989630267,
+					.2136734629565437,
+					.8042026104952562,
+					.6779498330052208,
+					.23515439429928728,
+					.26026854750499767
+				]
+			},
+			{
+				"ch": "l",
+				"ni": .4805670874636388,
+				"v": [
+					.8582399698726311,
+					.05067280118488639,
+					.5886830727619206,
+					.10297848166975196,
+					.08762866191607281,
+					.5796590351902842
+				]
+			},
+			{
+				"ch": "m",
+				"ni": .7110282696489592,
+				"v": [
+					.36861642748584383,
+					.364841017237576,
+					.8696903878859898,
+					.8305174389563067,
+					.31199524940617557,
+					.29725040546147175
+				]
+			},
+			{
+				"ch": "n",
+				"ni": .558888983026913,
+				"v": [
+					.30705706715444275,
+					.32412630384772945,
+					.672929942831384,
+					.6400454460866422,
+					.22933491686460797,
+					.22404103647267382
+				]
+			},
+			{
+				"ch": "o",
+				"ni": .5920246265073843,
+				"v": [
+					.24965366975561837,
+					.2915576844294583,
+					.6952236542835477,
+					.663062321864073,
+					.3662707838479809,
+					.34896088711198286
+				]
+			},
+			{
+				"ch": "p",
+				"ni": .7115337908441351,
+				"v": [
+					.3003725571949265,
+					.3276084832823875,
+					.7158268958875487,
+					.6628174614834621,
+					1,
+					.3915060536340663
+				]
+			},
+			{
+				"ch": "q",
+				"ni": .7091671608912982,
+				"v": [
+					.27539643044478196,
+					.3532285002993728,
+					.6920578652951658,
+					.6814268504098969,
+					.4060570071258906,
+					.9538528269150987
+				]
+			},
+			{
+				"ch": "r",
+				"ni": .4177694936315622,
+				"v": [
+					.27796532662640694,
+					.3570573220306936,
+					.6898858676720686,
+					.248082743219816,
+					.23622327790973857,
+					0
+				]
+			},
+			{
+				"ch": "s",
+				"ni": .57075602248016,
+				"v": [
+					.2683487780930987,
+					.33920524375256056,
+					.5779665184517344,
+					.59966307211628,
+					.4074623911322245,
+					.4223588428318184
+				]
+			},
+			{
+				"ch": "t",
+				"ni": .5324183117286563,
+				"v": [
+					.7303196998022886,
+					.44842908013739635,
+					.6440075405200494,
+					.10677871477683425,
+					.11636975455265239,
+					.49266397616263735
+				]
+			},
+			{
+				"ch": "u",
+				"ni": .5390352735180309,
+				"v": [
+					.15978265255342883,
+					.18718684019790124,
+					.667438477142799,
+					.6383020401766918,
+					.36692399049881225,
+					.3442462188360428
+				]
+			},
+			{
+				"ch": "v",
+				"ni": .47487079556045,
+				"v": [
+					.1633468278839557,
+					.18901459048939592,
+					.6516095322008895,
+					.6026209855140603,
+					.18685669041963573,
+					.17798815675329088
+				]
+			},
+			{
+				"ch": "w",
+				"ni": .6910164082577878,
+				"v": [
+					.22802652284434619,
+					.25943024611603066,
+					.9426162326086519,
+					.8850625373412081,
+					.2851741884402216,
+					.2732055972541773
+				]
+			},
+			{
+				"ch": "x",
+				"ni": .5206190516535334,
+				"v": [
+					.18469153071243138,
+					.21479217218668264,
+					.662756387926972,
+					.6352951547027884,
+					.27017022961203463,
+					.25989137404292245
+				]
+			},
+			{
+				"ch": "y",
+				"ni": .5550735688666711,
+				"v": [
+					.17495393471506754,
+					.19930356411306843,
+					.6504825523021126,
+					.6201333999353569,
+					.6450514647664288,
+					.21678044732772603
+				]
+			},
+			{
+				"ch": "z",
+				"ni": .5251179078765277,
+				"v": [
+					.33925569259323984,
+					.3932814420319542,
+					.43813904882896526,
+					.39669340542022913,
+					.5194774346793347,
+					.4949270169350886
+				]
+			},
+			{
+				"ch": "{",
+				"ni": .5569544466096183,
+				"v": [
+					.08055036246990623,
+					.9908612485425271,
+					.393664323914514,
+					.4673503168493327,
+					.05178147268408549,
+					.7464451401199408
+				]
+			},
+			{
+				"ch": "|",
+				"ni": .4175209692451059,
+				"v": [
+					.3766459092682003,
+					.4412441307156586,
+					.32063602647378214,
+					.3065260188640436,
+					.2893903404592239,
+					.27571380077697744
+				]
+			},
+			{
+				"ch": "}",
+				"ni": .557075884662091,
+				"v": [
+					.8461890223399813,
+					.09434973056439674,
+					.4889453517201811,
+					.3762916385077235,
+					.7833531274742669,
+					.049673744955304966
+				]
+			},
+			{
+				"ch": "~",
+				"ni": .27399248778559065,
+				"v": [
+					0,
+					0,
+					.5003790750568611,
+					.4718753366830232,
+					0,
+					0
+				]
+			}
+		],
+		lut: [
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			"`",
+			".",
+			".",
+			".",
+			".",
+			".",
+			".",
+			".",
+			"-",
+			"-",
+			"-",
+			"'",
+			"'",
+			"'",
+			"'",
+			"'",
+			",",
+			",",
+			",",
+			"_",
+			"_",
+			"_",
+			"_",
+			"_",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			":",
+			";",
+			";",
+			";",
+			";",
+			";",
+			";",
+			";",
+			";",
+			";",
+			";",
+			"\"",
+			"~",
+			"~",
+			"~",
+			"^",
+			"^",
+			"^",
+			"^",
+			"!",
+			"!",
+			"!",
+			"!",
+			"!",
+			"!",
+			"=",
+			"=",
+			"=",
+			"=",
+			"=",
+			"=",
+			"+",
+			"+",
+			"<",
+			">",
+			">",
+			">",
+			">",
+			">",
+			">",
+			">",
+			"|",
+			"|",
+			"|",
+			"|",
+			"|",
+			"|",
+			"|",
+			"|",
+			"r",
+			"r",
+			"r",
+			"?",
+			"?",
+			"?",
+			"/",
+			"/",
+			"/",
+			"L",
+			"L",
+			"L",
+			"*",
+			"*",
+			"v",
+			")",
+			"l",
+			"l",
+			"l",
+			"l",
+			"l",
+			"c",
+			"c",
+			"c",
+			"c",
+			"Y",
+			"x",
+			"z",
+			"t",
+			"i",
+			"[",
+			"u",
+			"J",
+			"J",
+			"f",
+			"{",
+			"4",
+			"1",
+			"j",
+			"F",
+			"F",
+			"F",
+			"o",
+			"o",
+			"o",
+			"o",
+			"o",
+			"Z",
+			"Z",
+			"C",
+			"e",
+			"e",
+			"V",
+			"V",
+			"V",
+			"h",
+			"h",
+			"k",
+			"a",
+			"3",
+			"3",
+			"9",
+			"9",
+			"X",
+			"P",
+			"P",
+			"P",
+			"w",
+			"w",
+			"w",
+			"A",
+			"A",
+			"5",
+			"U",
+			"q",
+			"p",
+			"K",
+			"K",
+			"H",
+			"H",
+			"H",
+			"#",
+			"#",
+			"G",
+			"G",
+			"O",
+			"O",
+			"O",
+			"D",
+			"D",
+			"g",
+			"g",
+			"g",
+			"g",
+			"0",
+			"0",
+			"0",
+			"8",
+			"&",
+			"&",
+			"R",
+			"R",
+			"R",
+			"%",
+			"%",
+			"%",
+			"%",
+			"%",
+			"Q",
+			"Q",
+			"Q",
+			"B",
+			"B",
+			"B",
+			"B",
+			"B",
+			"M",
+			"M",
+			"M",
+			"M",
+			"N",
+			"N",
+			"N",
+			"N",
+			"N",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"$",
+			"W",
+			"W",
+			"W",
+			"W",
+			"W",
+			"W",
+			"W",
+			"W",
+			"W",
+			"W",
+			"@",
+			"@"
+		]
+	};
+	/** Estilos que solo producen ASCII y que el paquete ofrece. */
+	var ESTILOS_PAQUETE = [
+		"shape",
+		"forma-tono",
+		"meas",
+		"r10",
+		"r70",
+		"edge"
+	];
+	/**
+	* Opción aceptable PROVISIONAL (de F3, no de F4): `shape` + `tramar(fs)>bordes(0.15)`.
+	* En F3 (90 col, σ = ½ celda) mejora el SSIM frente a `shape` sin preprocesar en el 91 % de
+	* las imágenes (+0,017 en validación), también de lejos (+0,026 a σ = 1) y apenas pierde de
+	* cerca (−0,003 a σ = 0). Medidas en resultados/20261203-174336-ronda2/.
+	* Cuando F4 elija ganador, cambiar solo esta constante.
+	*/
+	var OPCIONES_POR_DEFECTO = Object.freeze({
+		cols: 90,
+		estilo: "shape",
+		pre: "tramar(fs)>bordes(0.15)",
+		fondo: "term",
+		contraste: 0,
+		realce: 1.8,
+		pesoTono: .5
+	});
+	/** RGBA (p. ej. `ImageData.data` o los píxeles de sharp/pngjs) → luminancia 0..1 (Rec. 709, como la app). */
+	function desdeRGBA(datos, w, h) {
+		if (datos.length < w * h * 4) throw new Error(`Se esperaban ${w * h * 4} valores RGBA y hay ${datos.length}`);
+		const lum = new Float32Array(w * h);
+		for (let i = 0; i < w * h; i++) lum[i] = (.2126 * datos[i * 4] + .7152 * datos[i * 4 + 1] + .0722 * datos[i * 4 + 2]) / 255;
+		return {
+			w,
+			h,
+			lum
+		};
+	}
+	/** Convierte una imagen en gris a arte en texto. Devuelve la rejilla, los caracteres y el texto. */
+	function convertir(img, opciones = {}) {
+		const o = {
+			...OPCIONES_POR_DEFECTO,
+			...opciones
+		};
+		if (!ESTILOS_PAQUETE.includes(o.estilo)) throw new Error(`Estilo no disponible en el paquete: ${o.estilo}`);
+		if (!(o.cols >= 1)) throw new Error(`cols debe ser ≥ 1 (recibido ${o.cols})`);
+		const p = preparar(aplicarCadena(img, textoACadena(o.pre), { anchoCelda: img.w / o.cols }), {
+			con: o.contraste,
+			bg: o.fondo
+		});
+		return estiloPorId(o.estilo).convertir(p, {
+			cols: o.cols,
+			enh: o.realce,
+			pesoTono: o.pesoTono,
+			medidas: MEDIDAS
+		});
+	}
+	/** Atajo: solo el texto. */
+	function aArteTexto(img, opciones = {}) {
+		return convertir(img, opciones).text;
+	}
+	exports.ESTILOS_PAQUETE = ESTILOS_PAQUETE;
+	exports.MEDIDAS = MEDIDAS;
+	exports.OPCIONES_POR_DEFECTO = OPCIONES_POR_DEFECTO;
+	exports.PREPROCESADOS = PREPROCESADOS;
+	exports.aArteTexto = aArteTexto;
+	exports.cadenaATexto = cadenaATexto;
+	exports.convertir = convertir;
+	exports.desdeRGBA = desdeRGBA;
+	exports.textoACadena = textoACadena;
+	return exports;
+})({});
+
+</script>
+<script>
+(()=>{
+const R=document.documentElement,CFG=window.CFG,quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sistema=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';
+const CLAVES=['rot','txt','mono','dens','neg','luz','entrada','ind','ida','vuelta'];
+const q=new URLSearchParams(location.search);
+CLAVES.forEach(k=>R.dataset[k]=q.get(k)||CFG[k]);
+const movil=()=>innerWidth<820;
+
+/* ============ arte-texto-confianza: la única fuente de arte que sale de una imagen ============ */
+const OPC={estilo:'forma-tono',pre:'tramar(fs)>bordes(0.15)'};
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const medidas={};
+/* Deja en blanco las celdas que son todo papel (luminancia ≥ 0,98), como en PruebaAscii.tsx.
+   Con «positivo» (fondo term) el papel es el negro: se vacían las celdas todo negras. */
+function vaciar(img,res,term){const{C,R:F,cw,chh,y0}=res.rejilla,out=[];
+  for(let r=0;r<F;r++){let fila='';for(let c=0;c<C;c++){const x0=Math.floor(c*cw),x1=Math.min(img.w,Math.ceil((c+1)*cw)),ya=Math.max(0,Math.floor(y0+r*chh)),yb=Math.min(img.h,Math.ceil(y0+(r+1)*chh));
+    let papel=true;for(let y=ya;y<yb&&papel;y++)for(let x=x0;x<x1;x++){const v=img.lum[y*img.w+x];if(term?v>.02:v<.98){papel=false;break}}
+    fila+=papel?' ':res.chars[r*C+c]}out.push(fila.replace(/\s+$/,''))}
+  return out.join('\n')}
+/* Dibuja en negro sobre blanco y lo convierte. k = píxeles de imagen por ancho de celda. */
+function aArte(C,F,k,dibujar,nombre,soloPapel){
+  const W=C*k,H=F*2*k;cv.width=W;cv.height=H;cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.fillStyle=cx.strokeStyle='#000';
+  dibujar(cx,W,H);
+  const t0=performance.now(),img=ATC.desdeRGBA(cx.getImageData(0,0,W,H).data,W,H);
+  const term=!soloPapel&&R.dataset.t==='oscuro'&&R.dataset.neg==='positivo';
+  const res=ATC.convertir(img,{...OPC,cols:C,fondo:term?'term':'paper'});
+  const txt=vaciar(img,res,term);
+  if(nombre)medidas[nombre]=`${res.rejilla.C}×${res.rejilla.R} · ${(performance.now()-t0).toFixed(1)} ms`;
+  return txt}
+
+/* ============ fuentes y utilidades de dibujo ============ */
+const FUENTE={u:'900 {}px Unbounded',d:'900 {}px Doto',t:'400 {}px "Tilt Warp"'};
+const fRot=px=>FUENTE[R.dataset.rot].replace('{}',px);
+const fMono=px=>`800 ${px}px "JetBrains Mono"`;
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const lin=(x,x0,y0,x1,y1,st)=>{const g=x.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>g.addColorStop(o,c));return g};
+const rad=(x,a,b,r0,r1,st)=>{const g=x.createRadialGradient(a,b,r0,a,b,r1);st.forEach(([o,c])=>g.addColorStop(o,c));return g};
+/* texto de rótulo: mide, ajusta al ancho y lo pinta con un relleno */
+function medir(lineas,font){cx.font=font;let w=0,asc=0,des=0;lineas.forEach(t=>{const m=cx.measureText(t);w=Math.max(w,m.width);asc=Math.max(asc,m.actualBoundingBoxAscent);des=Math.max(des,m.actualBoundingBoxDescent)});return{w,asc,des}}
+function pintarLineas(x,lineas,fs,fill,izq,W,top){x.font=fRot(fs);x.fillStyle=fill;x.strokeStyle=fill;x.lineJoin='round';x.lineWidth=fs*.1;
+  const m=medir(lineas,fRot(fs)),paso=(m.asc+m.des)*1.06;x.font=fRot(fs);
+  lineas.forEach((t,i)=>{const X=izq?W*.01:(W-x.measureText(t).width)/2,Y=top+i*paso+m.asc;x.fillText(t,X,Y);if(R.dataset.rot==='d')x.strokeText(t,X,Y)})}
+
+/* ============ rótulo del hero (con una luz que se mueve) ============ */
+const DENS={fina:.75,media:1,gruesa:1.4};
+const tam=(esc,mov)=>Math.max(3,Math.round((movil()?mov:esc)*DENS[R.dataset.dens]*2)/2);
+let luz=[.22,.25];
+function rotulo(el){if(!el)return;const fs=tam(8,4.5),cw=fs*.6,C=Math.floor(el.parentElement.clientWidth/cw),k=3,W=C*k;
+  const lineas=el.dataset.lineas.split('|');const m=medir(lineas,fRot(100)),f=100*W*.98/m.w,paso=(m.asc+m.des)*1.06*f/100;
+  const H=lineas.length*paso+paso*.18,F=Math.ceil(H/(2*k));
+  el.style.setProperty('--fs',fs+'px');
+  el.textContent=aArte(C,F,k,(x,W,H)=>{const g=rad(x,W*luz[0],H*luz[1],0,W*.42,[[0,'#6e6e6e'],[.5,'#262626'],[1,'#000']]);
+    pintarLineas(x,lineas,f,g,false,W,(H-lineas.length*paso)/2+paso*.03)},'rótulo');
+  const cota=document.getElementById('cota');if(cota){const cc=Math.floor(el.parentElement.clientWidth/6.6),t=` ${C} col × ${F} filas · forma-tono · tramar(fs)>bordes(0.15) `,n=Math.max(0,cc-t.length-4);
+    cota.textContent='|<'+'-'.repeat(Math.floor(n/2))+t+'-'.repeat(Math.ceil(n/2))+'>|'}}
+/* titulares de sección */
+function titular(el){const fs=tam(5,3.5),cw=fs*.6,C=Math.floor(el.parentElement.clientWidth/cw),k=3,W=C*k;
+  const t=[el.dataset.texto];const m=medir(t,fRot(100));let f=100*W*.98/m.w;const tope=(+el.dataset.alto||170)*(movil()?.5:1)*k/cw;if(f>tope)f=tope;
+  const H=(m.asc+m.des)*f/100*1.12,F=Math.ceil(H/(2*k));el.style.setProperty('--fs',fs+'px');
+  el.textContent=aArte(C,F,k,(x,W,H)=>pintarLineas(x,t,f,lin(x,0,0,0,H,[[0,'#000'],[.55,'#111'],[1,'#7a7a7a']]),true,W,H*.04),'titular '+el.dataset.texto.toLowerCase())}
+
+/* ============ dibujos de los proyectos (dos lecturas: idea / detalle técnico) ============ */
+const DIB={
+rmimon1(x,W,H){const r=rng(7),s=H,cxm=W*.36,top=H*.42,bw=s*.52,bh=H*.48;
+  // arco del candado, abierto
+  x.lineWidth=s*.075;x.strokeStyle='#000';x.lineCap='butt';x.beginPath();const ar=bw*.3,cy=H*.27;
+  x.moveTo(cxm-ar,top+4);x.lineTo(cxm-ar,cy);x.arc(cxm,cy,ar,Math.PI,0);x.lineTo(cxm+ar,cy+ar*.35);x.stroke();
+  x.fillStyle=lin(x,cxm-bw/2,0,cxm+bw/2,0,[[0,'#000'],[.4,'#1c1c1c'],[.75,'#555'],[1,'#000']]);x.beginPath();x.roundRect(cxm-bw/2,top,bw,bh,s*.04);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(cxm,top+bh*.38,bw*.07,0,7);x.fill();x.fillRect(cxm-bw*.025,top+bh*.38,bw*.05,bh*.3);
+  // grieta
+  x.strokeStyle='#fff';x.lineWidth=s*.03;x.beginPath();let px=cxm+bw*.5,py=top+bh*.1;x.moveTo(px,py);for(let i=0;i<7;i++){px-=bw*.08;py+=bh*(.07+r()*.08);x.lineTo(px+(i%2?bw*.06:-bw*.02),py)}x.stroke();
+  // bytes que escapan por la grieta
+  for(let i=0;i<46;i++){const t=r(),bx=cxm+bw*.55+t*W*.52,by=top+bh*.15+(r()-.5)*H*.55*t,z=s*(.018+r()*.05)*(1-t*.5);x.fillStyle=`rgba(0,0,0,${.35+r()*.65})`;x.fillRect(bx,by,z,z)}},
+rmimon2(x,W,H){const f=H*.36;x.font=fMono(f);x.fillStyle=lin(x,0,0,W,0,[[0,'#000'],[.6,'#222'],[1,'#777']]);
+  x.fillText('AC ED',W*.04,H*.42);x.fillText('00 05',W*.04,H*.82);
+  x.font=fMono(H*.08);x.fillStyle='#000';['sr rmimon.Criatura','nivel 01 · reto-respuesta','nivel 02 · cliente ofuscado'].forEach((t,i)=>x.fillText(t,W*.62,H*(.3+i*.17)))},
+paralela1(x,W,H){const r=rng(3),n=22,m=11,dx=W/(n+1),dy=H/(m+1),ox=W*.6,oy=H*.55,R0=W*.36;
+  x.fillStyle=rad(x,ox,oy,0,R0*1.1,[[0,'rgba(0,0,0,.5)'],[.6,'rgba(0,0,0,.15)'],[1,'rgba(0,0,0,0)']]);x.fillRect(0,0,W,H);
+  for(let j=1;j<=m;j++)for(let i=1;i<=n;i++){const X=i*dx,Y=j*dy,d=Math.hypot(X-ox,(Y-oy)*1.6)+r()*dx*2;
+    x.beginPath();if(d<R0*.5){x.fillStyle='#000';x.arc(X,Y,dy*.4,0,7);x.fill()}else if(d<R0){x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=dy*.13;x.arc(X,Y,dy*.3,0,7);x.fill();x.stroke()}else{x.fillStyle='#000';x.arc(X,Y,dy*.16,0,7);x.fill()}}},
+paralela2(x,W,H){const fil=[['SEC',1],['OMP',4.1],['MPI',3.7],['CUDA',29]],h=H/fil.length;
+  fil.forEach(([n,v],i)=>{const y=i*h+h*.18,bh=h*.6;x.font=fMono(bh*.8);x.fillStyle='#000';x.fillText(n,W*.02,y+bh*.82);
+    const bw=Math.max(W*.012,W*.6*v/29);x.fillStyle=lin(x,W*.2,0,W*.2+bw,0,[[0,'#000'],[1,i===3?'#555':'#222']]);x.fillRect(W*.2,y,bw,bh);
+    x.fillStyle='#000';x.fillText(String(v).replace('.',',')+'×',W*.22+bw,y+bh*.82)})},
+movilidad1(x,W,H){const r=rng(11),ox=W*.5,oy=H*.5,Rr=H*.42,n=9;
+  for(let i=0;i<n;i++){const a0=i/n*Math.PI*2+.04,a1=(i+1)/n*Math.PI*2-.04;x.strokeStyle=i%3===0?'#000':i%3===1?'#555':'#2a2a2a';x.lineWidth=Rr*.12;x.beginPath();x.arc(ox,oy,Rr,a0,a1);x.stroke()}
+  for(let c=0;c<16;c++){const a=r()*Math.PI*2,b=a+.6+r()*(Math.PI*2-1.2),w=Rr*(.015+r()*.07);x.strokeStyle=`rgba(0,0,0,${.35+r()*.55})`;x.lineWidth=w;x.beginPath();
+    x.moveTo(ox+Math.cos(a)*Rr*.92,oy+Math.sin(a)*Rr*.92);x.quadraticCurveTo(ox,oy,ox+Math.cos(b)*Rr*.92,oy+Math.sin(b)*Rr*.92);x.stroke()}},
+movilidad2(x,W,H){const v=[.72,.7,.2,.08,.22,.45,.62,.66,.58,.6,.5,.56,.6,.58,.62,.68,.7,.74,.8,.78,.72,.7,.68,.74],b=H*.8,t=H*.08;
+  x.beginPath();x.moveTo(W*.04,b);v.forEach((y,i)=>x.lineTo(W*.04+i*W*.92/(v.length-1),b-(b-t)*y));x.lineTo(W*.96,b);x.closePath();
+  x.fillStyle=lin(x,0,t,0,b,[[0,'#000'],[.5,'#3a3a3a'],[1,'#9a9a9a']]);x.fill();
+  x.fillStyle='#000';x.fillRect(W*.04,b,W*.92,H*.015);x.font=fMono(H*.1);x.fillText('2020',W*.04,H*.97);x.fillText('2021',W*.52,H*.97)},
+drafty1(x,W,H){const ox=W*.27,oy=H*.48,Rr=H*.38;
+  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(ox+Rr*.15,oy+Rr*1.08,Rr*.9,Rr*.13,0,0,7);x.fill();
+  x.fillStyle=rad(x,ox-Rr*.35,oy-Rr*.4,Rr*.05,Rr*1.15,[[0,'#d8d8d8'],[.5,'#555'],[1,'#000']]);x.beginPath();x.arc(ox,oy,Rr,0,7);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=Rr*.05;x.beginPath();x.ellipse(ox,oy,Rr*.42,Rr,0,0,7);x.stroke();x.beginPath();x.moveTo(ox-Rr,oy);x.lineTo(ox+Rr,oy);x.stroke();
+  x.font=fRot(H*.42);x.fillStyle=lin(x,0,H*.25,0,H*.72,[[0,'#000'],[1,'#666']]);x.fillText('JWT',W*.53,H*.66)},
+drafty2(x,W,H){x.strokeStyle='#000';x.fillStyle='#000';const lw=Math.max(2,H*.025);x.lineWidth=lw;const cols=[8,4,2,1],cw=W*.22;
+  cols.forEach((n,c)=>{for(let i=0;i<n;i++){const y=(i+.5)*H/n,X=W*.03+c*cw;x.fillRect(X,y-H*.035,cw*.42,H*.07);
+    if(c<3&&i%2===0){const y2=(i+1.5)*H/n,Xm=X+cw*.42,Xn=X+cw*.75;x.beginPath();x.moveTo(Xm,y);x.lineTo(Xn,y);x.lineTo(Xn,y2);x.lineTo(Xm,y2);x.moveTo(Xn,(y+y2)/2);x.lineTo(X+cw,(y+y2)/2);x.stroke()}}});
+  x.font=fRot(H*.3);x.fillText('?',W*.03+3*cw+cw*.48,H*.62)},
+eco(x,W,H){const g=H*.82;x.fillStyle=lin(x,0,g,0,H,[[0,'#777'],[1,'#fff']]);x.fillRect(0,g,W,H-g);
+  x.fillStyle=lin(x,W*.08,0,W*.62,0,[[0,'#000'],[.6,'#333'],[1,'#888']]);x.beginPath();x.roundRect(W*.06,H*.42,W*.56,H*.3,H*.08);x.fill();x.beginPath();x.roundRect(W*.18,H*.2,W*.3,H*.28,H*.1);x.fill();
+  x.fillStyle='#fff';x.fillRect(W*.22,H*.26,W*.1,H*.14);x.fillRect(W*.34,H*.26,W*.1,H*.14);
+  [W*.17,W*.5].forEach(X=>{x.fillStyle='#000';x.beginPath();x.arc(X,H*.74,H*.12,0,7);x.fill();x.fillStyle='#999';x.beginPath();x.arc(X,H*.74,H*.05,0,7);x.fill()});
+  x.fillStyle='#000';x.fillRect(W*.82,H*.18,W*.08,H*.64);x.fillStyle='#fff';x.fillRect(W*.835,H*.24,W*.05,H*.14);
+  x.strokeStyle='#000';x.lineWidth=H*.03;x.beginPath();x.moveTo(W*.82,H*.5);x.bezierCurveTo(W*.74,H*.95,W*.66,H*.4,W*.62,H*.5);x.stroke()},
+uvash(x,W,H){x.font=fMono(H*.6);x.fillStyle=lin(x,0,0,W,0,[[0,'#000'],[1,'#555']]);x.fillText('uvash>',W*.03,H*.72);const w=x.measureText('uvash>').width;
+  x.fillStyle='#000';x.fillRect(W*.06+w,H*.24,H*.3,H*.52)},
+S(x,W,H){x.font=fRot(H*.9);const m=x.measureText('S');x.fillStyle=lin(x,0,0,0,H,[[0,'#000'],[1,'#555']]);x.fillText('S',(W-m.width)/2,H*.5+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}};
+function lamina(el){const fs=tam(+(el.dataset.fs||8),6),cw=fs*.6,C=Math.floor(el.parentElement.clientWidth/cw),k=4;
+  const F=Math.max(4,Math.round(C*cw*(+el.dataset.ar)/(fs*1.2))),id=el.dataset.dib+(el.dataset.lados==='2'?el.dataset.lado:'');
+  el.style.setProperty('--fs',fs+'px');el.textContent=aArte(C,F,k,DIB[id],id)}
+
+/* ============ fondo: grano de fotocopia (tóner) convertido por el paquete ============ */
+function fondo(){const f=document.getElementById('fondo');if(!f)return;const fs=12,cw=fs*.6,lh=fs*1.2,Wp=document.documentElement.clientWidth,Hp=document.body.scrollHeight;
+  const C=Math.ceil(Wp/cw),F=Math.ceil(Hp/lh),k=2;
+  f.textContent=aArte(C,F,k,(x,W,H)=>{const r=rng(42);
+    x.fillStyle=lin(x,0,0,W,0,[[0,'rgba(0,0,0,.35)'],[.012,'rgba(0,0,0,0)'],[.988,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.35)']]);x.fillRect(0,0,W,H);
+    const n=Math.round(C*F*.0035);for(let i=0;i<n;i++){const X=r()*W,Y=r()*H,cl=1+Math.floor(r()*4);for(let j=0;j<cl;j++){x.fillStyle=`rgba(0,0,0,${.3+r()*.6})`;x.beginPath();x.arc(X+(r()-.5)*k*6,Y+(r()-.5)*k*6,k*(.3+r()*1.2),0,7);x.fill()}}
+    for(let i=0;i<Math.round(F/40);i++){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,r()*H,W*(.3+r()*.7),k*.7)}},'fondo',true);
+  f.style.width=Wp+'px';f.style.height=Hp+'px'}
+
+/* ============ reglas y marcos ============ */
+const celda=el=>{const cs=getComputedStyle(el),s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:'+cs.font;s.textContent='M'.repeat(40);document.body.append(s);const w=s.getBoundingClientRect().width/40;s.remove();return[w,parseFloat(cs.lineHeight)]};
+function reglas(){const ind=R.dataset.ind==='si';document.querySelectorAll('.regla').forEach(el=>{const[cw]=celda(el),cols=Math.floor(el.clientWidth/cw);
+  const ini=`+-- ${el.dataset.etq} `,fin=ind?` ${el.dataset.mod||''} +`:'+';let mid='';
+  for(let i=0;i<cols-ini.length-fin.length;i++)mid+=ind?((ini.length+i)%10==0?'|':(ini.length+i)%5==0?"'":'-'):'-';el.textContent=ini+mid+fin})}
+function marco(el){let m=el.querySelector(':scope>.marco');if(!m){m=document.createElement('span');m.className='marco';m.setAttribute('aria-hidden','true');el.prepend(m)}
+  const[cw,lh]=celda(m),cols=Math.floor(el.clientWidth/cw),filas=Math.floor(el.clientHeight/lh);if(cols<4||filas<2){m.textContent='';return}
+  const ind=R.dataset.ind==='si',borde=ind?'(+)'+'-'.repeat(cols-6)+'(+)':'+'+'-'.repeat(cols-2)+'+',fila='|'+' '.repeat(cols-2)+'|';
+  m.textContent=[borde,...Array(filas-2).fill(fila),borde].join('\n');m.style.left=(el.clientWidth-cols*cw)/2+'px';m.style.top=(el.clientHeight-filas*lh)/2+'px'}
+const ro=new ResizeObserver(es=>es.forEach(e=>marco(e.target)));
+
+/* ============ pintar todo ============ */
+function arteTodo(){rotulo(document.getElementById('rotulo'));document.querySelectorAll('.titular .arte').forEach(titular);document.querySelectorAll('.lam .arte').forEach(lamina);informe()}
+function todo(){arteTodo();reglas();document.querySelectorAll('.caja').forEach(marco);requestAnimationFrame(()=>{fondo();informe()})}
+function informe(){const el=document.getElementById('medidas');if(el)el.textContent='arte-texto-confianza · forma-tono · tramar(fs)>bordes(0.15) · fondo '+(R.dataset.t==='oscuro'&&R.dataset.neg==='positivo'?'term':'paper')+'\n'+Object.entries(medidas).map(([k,v])=>k.padEnd(18,' ')+v).join('\n')}
+
+/* ============ tema ============ */
+const inv=document.getElementById('invertir');
+const fijar=t=>{R.dataset.t=t;inv.setAttribute('aria-pressed',String(t!==sistema));if(R.dataset.neg==='positivo'&&listo)arteTodo();informe()};
+let listo=false;fijar(q.get('t')||sistema);
+
+/* ============ luz del rótulo: sigue al puntero ============ */
+let pend=false,ultLuz=0,costeLuz=30;
+document.querySelector('.hero')?.addEventListener('pointermove',e=>{if(quieto||R.dataset.luz!=='raton'||!listo)return;const el=document.getElementById('rotulo'),b=el.getBoundingClientRect();
+  luz=[Math.min(1.1,Math.max(-.1,(e.clientX-b.left)/b.width)),Math.min(1.3,Math.max(-.3,(e.clientY-b.top)/b.height))];
+  if(pend)return;pend=true;const t=performance.now(),espera=Math.max(0,costeLuz*1.5+40-(t-ultLuz));setTimeout(()=>requestAnimationFrame(()=>{pend=false;ultLuz=performance.now();rotulo(el);costeLuz=performance.now()-ultLuz;informe()}),espera)});
+
+/* ============ girar: la segunda lectura de cada lámina ============ */
+document.querySelectorAll('.girar').forEach(b=>b.addEventListener('click',()=>{const lam=document.getElementById(b.getAttribute('aria-controls')),el=lam.querySelector('.arte'),otro=el.dataset.lado==='1'?'2':'1';
+  const cambia=()=>{el.dataset.lado=otro;lamina(el);lam.setAttribute('aria-label',lam.dataset['alt'+otro]);b.setAttribute('aria-pressed',String(otro==='2'));informe()};
+  if(quieto)return cambia();const P='perspective(900px) ';
+  lam.animate([{transform:P+'rotateX(0)'},{transform:P+'rotateX(90deg)'}],{duration:240,easing:'steps(6)'}).onfinish=()=>{cambia();lam.animate([{transform:P+'rotateX(-90deg)'},{transform:P+'rotateX(0)'}],{duration:300,easing:'steps(8)'})}}));
+
+/* ============ entrada: escaneo fila a fila ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);if(quieto||R.dataset.entrada!=='escaneo')return;
+  const filas=Math.max(4,Math.round(e.target.clientHeight/12));e.target.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:Math.min(1400,filas*40),easing:`steps(${filas})`})}}),{threshold:.15});
+const observar=()=>document.querySelectorAll('main .arte').forEach(e=>io.observe(e));
+
+/* ============ invertir (catálogo V1-V6) ============ */
+const enVista=b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+const pse=(p,kf,o)=>R.animate(kf,{...o,fill:'forwards',pseudoElement:`::view-transition-${p}(root)`});
+function vt(n,clase,anima){if(!document.startViewTransition)return fijar(n);if(clase)R.classList.add(clase);
+  const t=document.startViewTransition(()=>fijar(n));t.ready.then(anima).catch(()=>{});t.finished.finally(()=>clase&&R.classList.remove(clase))}
+function barrido(n,clase,banda,pasos,dur){const H=innerHeight,o={duration:dur,easing:`steps(${pasos})`};
+  vt(n,clase,()=>{pse('new',[{clipPath:`inset(0 0 ${H}px 0)`},{clipPath:'inset(0 0 0 0)'}],o);pse('old',[{clipPath:`inset(${banda}px 0 0 0)`},{clipPath:`inset(${H+banda}px 0 0 0)`}],o)})}
+const INV={
+  v1(n){const bs=[...document.querySelectorAll('[data-b]')],vis=bs.filter(enVista),P='perspective(1600px) ';
+    bs.filter(b=>!vis.includes(b)).forEach(b=>b.dataset.t=n);
+    vis.forEach((b,i)=>setTimeout(()=>{b.animate([{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],{duration:200,easing:'cubic-bezier(.6,0,1,1)'}).onfinish=()=>{
+      b.classList.add('canto');b.dataset.t=n;setTimeout(()=>b.classList.remove('canto'),70);
+      b.animate([{transform:P+'rotateY(-90deg)'},{transform:P+'rotateY(0)'}],{duration:260,easing:'cubic-bezier(0,0,.3,1.2)'})}},i*70));
+    setTimeout(()=>{fijar(n);bs.forEach(b=>delete b.dataset.t)},vis.length*70+560)},
+  v2(n){const c=document.createElement('div');c.className='cortina';const k=innerWidth<600?10:24;let max=0;
+    for(let i=0;i<k;i++){const d=document.createElement('div');d.style.background=n==='oscuro'?'#000':'#fff';const dl=Math.random()*260;max=Math.max(max,dl);
+      d.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:420,delay:dl,easing:'steps(12)',fill:'forwards'});c.append(d)}
+    document.body.append(c);setTimeout(()=>{c.classList.add('llena');fijar(n);c.animate([{opacity:1},{opacity:0}],{duration:160,easing:'steps(3)',fill:'forwards'}).onfinish=()=>c.remove()},max+440)},
+  v3(n){const f=Math.ceil(innerHeight/28);barrido(n,'vt-sel',28,f,f*45)},
+  v4(n,o){const r=o.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rd=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    vt(n,null,()=>pse('new',[{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${rd}px at ${x}px ${y}px)`}],{duration:900,easing:'steps(14)'}))},
+  v5(n){const o=document.createElement('div');o.className='ese';o.setAttribute('aria-hidden','true');const s=document.createElement('span');s.className='arte';o.append(s);document.body.append(o);
+    const fs=movil()?6:8,cw=fs*.6,lado=Math.min(innerHeight*.8,innerWidth*.9),C=Math.floor(lado/cw);s.style.setProperty('--fs',fs+'px');s.textContent=aArte(C,Math.floor(lado/(fs*1.2)),4,DIB.S,null,true);
+    o.animate([{opacity:0},{opacity:1}],{duration:160,easing:'steps(4)',fill:'forwards'});
+    s.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:1100,delay:160,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+    setTimeout(()=>fijar(n),710);setTimeout(()=>o.animate([{opacity:1},{opacity:0}],{duration:200,easing:'steps(4)',fill:'forwards'}).onfinish=()=>o.remove(),1420)},
+  v6(n){barrido(n,'vt-foto',Math.round(innerHeight*.14),24,900)}};
+let ocupado=false;
+function invertir(origen){if(ocupado)return;const n=R.dataset.t==='claro'?'oscuro':'claro';if(quieto)return fijar(n);
+  let a=R.dataset[n==='oscuro'?'ida':'vuelta'];if(a==='azar')a='v'+(1+Math.floor(Math.random()*6));
+  ocupado=true;setTimeout(()=>ocupado=false,1700);INV[a](n,origen)}
+inv.addEventListener('click',()=>invertir(inv));
+
+/* ============ panel de ajustes ============ */
+const V=[['v1','V1 moneda'],['v2','V2 ecualizador'],['v3','V3 selección'],['v4','V4 cascada'],['v5','V5 la S'],['v6','V6 fotocopia'],['azar','al azar']];
+const OP={rot:['rótulo',[['u','Unbounded'],['d','Doto'],['t','Tilt Warp']]],txt:['texto',[['fg','Familjen'],['sg','Schibsted'],['ss','Spline']]],mono:['mono (texto)',[['jb','JetBrains'],['az','Azeret'],['ss','Spline']]],
+  dens:['densidad',[['fina','fina'],['media','media'],['gruesa','gruesa']]],neg:['arte en oscuro',[['negativo','negativo exacto'],['positivo','se reconvierte']]],
+  luz:['luz del rótulo',[['raton','sigue al ratón'],['quieta','quieta']]],entrada:['entrada',[['escaneo','escaneo'],['nada','nada']]],ind:['industrial',[['no','no'],['si','sí']]],
+  ida:['invertir: ida',V],vuelta:['invertir: vuelta',V]};
+const TRIO={a:{rot:'u',txt:'fg',mono:'jb'},b:{rot:'d',txt:'sg',mono:'az'},c:{rot:'t',txt:'ss',mono:'ss'}};
+const panel=document.getElementById('panel'),abre=document.getElementById('ajustes');
+let h=`<div class="fila"><span>trío entero</span>${Object.keys(TRIO).map(k=>`<button class="btn" type="button" data-trio="${k}">[${k.toUpperCase()}]</button>`).join('')}</div>`;
+for(const k in OP)h+=`<div class="fila" role="group" aria-label="${OP[k][0]}" data-ctl="${k}"><span>${OP[k][0]}</span>${OP[k][1].map(([v,t])=>`<button class="btn" type="button" data-v="${v}">[${t}]</button>`).join('')}</div>`;
+h+=`<div class="fila"><button class="btn" type="button" id="probar">[ probar invertir ]</button><button class="btn" type="button" id="reset">[ recomendada ]</button></div><p id="medidas" aria-live="off"></p><p class="etq">La combinación queda en la dirección de la página: copia el enlace para compararla.</p>`;
+panel.insertAdjacentHTML('beforeend',h);
+function sincroniza(){panel.querySelectorAll('[data-ctl]').forEach(g=>g.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(R.dataset[g.dataset.ctl]===b.dataset.v))));
+  panel.querySelectorAll('[data-trio]').forEach(b=>{const t=TRIO[b.dataset.trio];b.setAttribute('aria-pressed',String(Object.keys(t).every(k=>R.dataset[k]===t[k])))});
+  const u=new URLSearchParams();CLAVES.forEach(k=>{if(R.dataset[k]!==CFG[k])u.set(k,R.dataset[k])});history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
+function cambia(){sincroniza();todo()}
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){R.dataset[b.closest('[data-ctl]').dataset.ctl]=b.dataset.v;cambia()}
+  else if(b.dataset.trio){Object.assign(R.dataset,TRIO[b.dataset.trio]);cambia()}
+  else if(b.id==='reset'){CLAVES.forEach(k=>R.dataset[k]=CFG[k]);cambia()}
+  else if(b.id==='probar')invertir(b)});
+abre.addEventListener('click',()=>{const a=panel.hidden;panel.hidden=!a;abre.setAttribute('aria-expanded',String(a))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;abre.setAttribute('aria-expanded','false');abre.focus()}});
+sincroniza();
+Promise.all(['900 40px Unbounded','900 40px Doto','40px "Tilt Warp"','800 16px "JetBrains Mono"','16px "JetBrains Mono"','16px "Azeret Mono"','16px "Spline Sans Mono"'].map(f=>document.fonts.load(f))).then(()=>{listo=true;todo();observar();document.querySelectorAll('.caja').forEach(c=>ro.observe(c));
+  new ResizeObserver(()=>{clearTimeout(window.__f);window.__f=setTimeout(fondo,150)}).observe(document.querySelector('main'))});
+let rz,w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;clearTimeout(rz);rz=setTimeout(todo,150)});
+})();
+
+</script>
+</body>
+</html>
