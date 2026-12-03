@@ -12,6 +12,7 @@
     "cv": "npm run build && node scripts/cv.mjs"
   },
   "dependencies": {
+    "arte-texto-confianza": "file:../../ASCII-paquete/dist/arte-texto-confianza-0.0.1-provisional.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
