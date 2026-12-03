@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { convertir, desdeRGBA } from 'arte-texto-confianza'
+import { convertir, desdeRGBA, type ImagenGris, type ResultadoTexto } from 'arte-texto-confianza'
 import perfil from '../data/perfil.json'
 import estilos from './PruebaAscii.module.css'
 
@@ -27,6 +27,40 @@ function dibujarOrigen(ctx: CanvasRenderingContext2D, rotulo: string): void {
   ctx.fillText(rotulo, 340, 230, ANCHO - 360)
 }
 
+/** Luminancia a partir de la cual un píxel cuenta como papel blanco. */
+const UMBRAL_BLANCO = 0.98
+
+/**
+ * Deja en blanco (espacio) las celdas cuya zona de la imagen es toda papel.
+ * Así el blanco no lleva ningún carácter sin tocar las opciones del paquete:
+ * el tramado por defecto rellena el blanco con «:» cuando el fondo es «paper».
+ */
+function vaciarBlanco(img: ImagenGris, res: ResultadoTexto): string {
+  const { C, R, cw, chh, y0 } = res.rejilla
+  const filas: string[] = []
+  for (let r = 0; r < R; r++) {
+    let fila = ''
+    for (let c = 0; c < C; c++) {
+      const x0 = Math.floor(c * cw)
+      const x1 = Math.min(img.w, Math.ceil((c + 1) * cw))
+      const ya = Math.max(0, Math.floor(y0 + r * chh))
+      const yb = Math.min(img.h, Math.ceil(y0 + (r + 1) * chh))
+      let todoBlanco = true
+      for (let y = ya; y < yb && todoBlanco; y++) {
+        for (let x = x0; x < x1; x++) {
+          if (img.lum[y * img.w + x] < UMBRAL_BLANCO) {
+            todoBlanco = false
+            break
+          }
+        }
+      }
+      fila += todoBlanco ? ' ' : res.chars[r * C + c]
+    }
+    filas.push(fila)
+  }
+  return filas.join('\n') + '\n'
+}
+
 export function PruebaAscii() {
   const lienzo = useRef<HTMLCanvasElement>(null)
   const [arte, setArte] = useState('')
@@ -44,9 +78,11 @@ export function PruebaAscii() {
       dibujarOrigen(ctx, rotulo)
       const { data } = ctx.getImageData(0, 0, ANCHO, ALTO)
       const inicio = performance.now()
-      const res = convertir(desdeRGBA(data, ANCHO, ALTO), { cols: COLUMNAS, fondo: 'paper' })
+      const img = desdeRGBA(data, ANCHO, ALTO)
+      const res = convertir(img, { cols: COLUMNAS, fondo: 'paper' })
+      const texto = vaciarBlanco(img, res)
       const ms = performance.now() - inicio
-      setArte(res.text)
+      setArte(texto)
       setInfo(`${res.rejilla.C} × ${res.rejilla.R} caracteres · estilo shape · ${ms.toFixed(1)} ms`)
     })
     return () => {
@@ -59,7 +95,7 @@ export function PruebaAscii() {
       <h1 className={estilos.titulo}>Prueba de arte-texto-confianza</h1>
       <p className={estilos.nota}>
         Una imagen dibujada en un canvas y convertida a texto con las opciones por defecto, salvo
-        fondo «paper».
+        fondo «paper». Las celdas que son todo papel blanco se dejan vacías.
       </p>
       <div className={estilos.pareja}>
         <figure className={estilos.figura}>
