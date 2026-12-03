@@ -6,6 +6,12 @@ import estilos from './PruebaAscii.module.css'
 const ANCHO = 720
 const ALTO = 400
 const COLUMNAS = 90
+const OPCIONES = {
+  cols: COLUMNAS,
+  estilo: 'forma-tono',
+  pre: 'tramar(fs)>bordes(0.15)',
+  fondo: 'paper',
+} as const
 
 /** Dibuja la imagen de origen: una esfera iluminada y el apellido, en negro sobre blanco. */
 function dibujarOrigen(ctx: CanvasRenderingContext2D, rotulo: string): void {
@@ -79,11 +85,11 @@ export function PruebaAscii() {
       const { data } = ctx.getImageData(0, 0, ANCHO, ALTO)
       const inicio = performance.now()
       const img = desdeRGBA(data, ANCHO, ALTO)
-      const res = convertir(img, { cols: COLUMNAS, fondo: 'paper' })
+      const res = convertir(img, OPCIONES)
       const texto = vaciarBlanco(img, res)
       const ms = performance.now() - inicio
       setArte(texto)
-      setInfo(`${res.rejilla.C} × ${res.rejilla.R} caracteres · estilo shape · ${ms.toFixed(1)} ms`)
+      setInfo(`${res.rejilla.C} × ${res.rejilla.R} caracteres · ${OPCIONES.estilo} · ${OPCIONES.pre} · ${ms.toFixed(1)} ms`)
     })
     return () => {
       cancelado = true
@@ -94,8 +100,8 @@ export function PruebaAscii() {
     <main className={estilos.pagina}>
       <h1 className={estilos.titulo}>Prueba de arte-texto-confianza</h1>
       <p className={estilos.nota}>
-        Una imagen dibujada en un canvas y convertida a texto con las opciones por defecto, salvo
-        fondo «paper». Las celdas que son todo papel blanco se dejan vacías.
+        Una imagen dibujada en un canvas y convertida a texto con estilo «forma-tono» (peso del
+        tono por defecto, 0,5), preprocesado «tramar(fs)&gt;bordes(0.15)» y fondo «paper». Las celdas que son todo papel blanco se dejan vacías.
       </p>
       <div className={estilos.pareja}>
         <figure className={estilos.figura}>
