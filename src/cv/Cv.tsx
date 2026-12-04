@@ -1,4 +1,5 @@
 import perfil from '../data/perfil.json'
+import { Asociaciones } from './Asociaciones'
 import { Cabecera } from './Cabecera'
 import { Experiencia } from './Experiencia'
 import { Formacion } from './Formacion'
@@ -18,7 +19,8 @@ export function Cv() {
       <Cabecera basicos={perfil.basics} />
       <Formacion estudios={perfil.education} />
       <Proyectos proyectos={perfil.projects} masProyectos={masProyectos} />
-      <Experiencia trabajos={perfil.work} voluntariados={perfil.volunteer} />
+      <Asociaciones voluntariados={perfil.volunteer} />
+      <Experiencia trabajos={perfil.work} />
       <Habilidades habilidades={perfil.skills} idiomas={perfil.languages} />
       <Otros logros={perfil.awards} intereses={perfil.interests} />
     </main>
