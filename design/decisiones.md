@@ -28,12 +28,12 @@ Palabras del usuario: «me gustan las de las tres direcciones de la ronda 2. Se 
 | C | Tilt Warp | — | Spline Sans Mono | `design/direcciones/ronda-2/c.html` |
 
 - Solo estas ocho familias. Se pueden mezclar entre tríos.
-- **Abierto**: qué trío manda.
+- **Abierto**: qué trío manda. El usuario lo elige en `design/tipografia/index.html` antes de la fase 5.
 
 ## Catálogo
 
 ### Animaciones para invertir el tema (claro ↔ negativo)
-El usuario quiere conservarlas todas para compararlas.
+El usuario quiere conservarlas todas para compararlas. **Favoritas (2026-12-04): V5, V4 y V3.** Además quiere dos modos de invertir: solo cambiar el color, o que se vea «justo al revés» (ver `eleccion.md`).
 
 | | Nombre | Qué hace | De dónde sale |
 |---|---|---|---|

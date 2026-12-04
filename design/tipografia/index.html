@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tipografía · elegir un juego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Familjen+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Doto:ROND,wght@100,900&family=Schibsted+Grotesk:wght@400;700;900&family=Azeret+Mono:wght@400;700&family=Tilt+Warp&family=Spline+Sans+Mono:wght@400;600&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Geist:wght@400;800&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+  :root { --papel:#FFFFFF; --tinta:#000000; --gris:#6B6B6B; --deco:#B8B8B8; --amarillo:#FFC400; --rojo:#D71921; }
+  .negativo { --papel:#000000; --tinta:#FFFFFF; --gris:#949494; --deco:#474747; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font-family:'JetBrains Mono', monospace; transition: background .2s, color .2s; }
+  header { max-width:1200px; margin:0 auto; padding:32px 24px 8px; }
+  header h1 { margin:0 0 8px; font-size:20px; }
+  header p { margin:0 0 6px; color:var(--gris); font-size:14px; max-width:75ch; line-height:1.5; }
+  button { font:inherit; font-size:13px; background:var(--papel); color:var(--tinta); border:1px solid var(--tinta); padding:6px 12px; cursor:pointer; margin-top:10px; }
+  button:hover, button:focus-visible { background:var(--amarillo); color:#000; outline:none; }
+  main { max-width:1200px; margin:0 auto; padding:16px 24px 64px; display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:24px; }
+  h2.grupo { grid-column:1/-1; margin:24px 0 0; font-size:13px; letter-spacing:.12em; color:var(--gris); font-weight:400; border-top:1px solid var(--deco); padding-top:12px; }
+  article { border:1px solid var(--tinta); border-radius:18px; padding:20px 22px 16px; display:flex; flex-direction:column; gap:10px; }
+  .cab { display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--gris); }
+  .cab b { color:var(--tinta); }
+  .punto { width:8px; height:8px; border-radius:50%; background:var(--rojo); display:inline-block; margin-right:6px; }
+  .rotulo { font-size:44px; line-height:.95; margin:4px 0 0; text-transform:uppercase; }
+  .titular { font-size:22px; margin:6px 0 0; }
+  .texto { font-size:16px; line-height:1.5; margin:0; }
+  .ficha { font-size:12.5px; line-height:1.6; margin:0; white-space:pre; border:1px dashed var(--deco); border-radius:12px; padding:8px 12px; overflow-x:auto; }
+  .fin { font-size:11px; color:var(--gris); margin:0; letter-spacing:.08em; }
+  .quien { font-size:12px; color:var(--gris); margin:4px 0 0; font-family:'JetBrains Mono', monospace; }
+  .texto span:hover, .titular:hover, .rotulo:hover { background:var(--amarillo); color:#000; }
+  .doto { font-variation-settings:'ROND' 100; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tipografía · elige un juego</h1>
+  <p>Cada tarjeta es un juego completo que ya encaja: rótulo, titular, texto y letra mono. Dime el número del que te guste o si quieres otra tanda.</p>
+  <p>Los juegos 1 a 6 usan solo las ocho familias de las rondas anteriores. Los juegos 7 a 9 son nuevos: cada uno es una sola familia con versión mono. Están por si quieres algo más unido.</p>
+  <p>El arte ASCII va siempre en JetBrains Mono, sea cual sea el juego, porque el paquete mide los glifos con ella.</p>
+  <button type="button" id="invertir">[ ver en negativo ]</button>
+</header>
+<main id="juegos"></main>
+<script>
+  const juegos = [
+    { grupo:'Con las ocho familias de siempre' },
+    { n:1, nombre:'Bloque', de:'ronda 2 · A', rot:"'Unbounded'", rotW:900, tit:"'Unbounded'", titW:700, txt:"'Familjen Grotesk'", mono:"'JetBrains Mono'" },
+    { n:2, nombre:'Matriz', de:'ronda 2 · B', rot:"'Doto'", rotW:900, doto:true, tit:"'Schibsted Grotesk'", titW:900, txt:"'Schibsted Grotesk'", mono:"'Azeret Mono'" },
+    { n:3, nombre:'Volcado', de:'ronda 2 · C', rot:"'Tilt Warp'", rotW:400, tit:"'Tilt Warp'", titW:400, txt:"'Spline Sans Mono'", mono:"'Spline Sans Mono'" },
+    { n:4, nombre:'Ficha', de:'ronda 3 · A', rot:"'Doto'", rotW:900, doto:true, tit:"'Schibsted Grotesk'", titW:700, txt:"'Schibsted Grotesk'", mono:"'JetBrains Mono'" },
+    { n:5, nombre:'Campo', de:'ronda 3 · B', rot:"'Unbounded'", rotW:900, tit:"'Unbounded'", titW:700, txt:"'Familjen Grotesk'", mono:"'Azeret Mono'" },
+    { n:6, nombre:'Peso y aire', de:'mezcla nueva', rot:"'Unbounded'", rotW:900, tit:"'Schibsted Grotesk'", titW:900, txt:"'Schibsted Grotesk'", mono:"'Spline Sans Mono'" },
+    { grupo:'Nuevas: una familia con su mono' },
+    { n:7, nombre:'Space', de:'Space Grotesk + Space Mono', rot:"'Space Grotesk'", rotW:700, tit:"'Space Grotesk'", titW:700, txt:"'Space Grotesk'", mono:"'Space Mono'" },
+    { n:8, nombre:'Plex', de:'IBM Plex Sans + Plex Mono', rot:"'IBM Plex Sans'", rotW:700, tit:"'IBM Plex Sans'", titW:700, txt:"'IBM Plex Sans'", mono:"'IBM Plex Mono'" },
+    { n:9, nombre:'Geist', de:'Geist + Geist Mono', rot:"'Geist'", rotW:800, tit:"'Geist'", titW:800, txt:"'Geist'", mono:"'Geist Mono'" },
+  ];
+  const ficha = 'MODELO   . portfolio\nFUNCIÓN  . enseñar proyectos\nORIGEN   . UVa → FIB-UPC\nMÓDULOS  . 06';
+  const caja = document.getElementById('juegos');
+  for (const j of juegos) {
+    if (j.grupo) { caja.insertAdjacentHTML('beforeend', `<h2 class="grupo">${j.grupo.toUpperCase()}</h2>`); continue; }
+    const nombreFuente = s => s.replaceAll("'", '');
+    caja.insertAdjacentHTML('beforeend', `
+      <article>
+        <div class="cab"><span><span class="punto" aria-hidden="true"></span><b>${String(j.n).padStart(2,'0')}</b> · ${j.nombre}</span><span>${j.de}</span></div>
+        <p class="rotulo${j.doto ? ' doto' : ''}" style="font-family:${j.rot};font-weight:${j.rotW}">San José</p>
+        <h3 class="titular" style="font-family:${j.tit};font-weight:${j.titW}">Proyectos</h3>
+        <p class="texto" style="font-family:${j.txt}"><span>Texto de ejemplo para ver cómo se lee un párrafo normal de la web.</span> <span>Así se verían las descripciones de los proyectos y la formación.</span></p>
+        <pre class="ficha" style="font-family:${j.mono}">${ficha}</pre>
+        <p class="fin" style="font-family:${j.mono}">-- END OF FILE --</p>
+        <p class="quien">${[...new Set([j.rot, j.tit, j.txt, j.mono].map(nombreFuente))].join(' · ')}</p>
+      </article>`);
+  }
+  document.getElementById('invertir').addEventListener('click', e => {
+    const neg = document.documentElement.classList.toggle('negativo');
+    e.currentTarget.textContent = neg ? '[ ver en claro ]' : '[ ver en negativo ]';
+  });
+</script>
+</body>
+</html>
