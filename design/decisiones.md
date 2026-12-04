@@ -28,7 +28,7 @@ Palabras del usuario: «me gustan las de las tres direcciones de la ronda 2. Se 
 | C | Tilt Warp | — | Spline Sans Mono | `design/direcciones/ronda-2/c.html` |
 
 - Solo estas ocho familias. Se pueden mezclar entre tríos.
-- **Abierto**: qué trío manda. El usuario lo elige en `design/tipografia/index.html` antes de la fase 5.
+- **Elegido el 2026-12-04: el trío A** (juego 1 «Bloque» de `design/tipografia/index.html`): **Unbounded 900 y 700** para el rótulo y los titulares, **Familjen Grotesk** para el texto y **JetBrains Mono** para el mono y el arte ASCII. Palabras del usuario: «Me gusta la ronda 2A.» Las otras cinco familias ya no se usan.
 
 ## Catálogo
 

@@ -45,3 +45,7 @@ Lo que le gusta, con sus palabras y lo que entiendo entre corchetes:
 - **Resaltado en amarillo:** «el texto de la página en su gran mayoría se pudiera pasar por encima. Me gustaba el detalle de que se ponga en amarillo.»
 - **Repositorios relacionados (ronda 3 B):** «está chulo de que estén relacionados entre sí los repositorios. Aunque me gusta más también que cada repositorio tenga un espacio un poco más grande. [...] una organización pequeña de los repositorios primero y luego muchos repositorios abajo, más en detalle de cada cosa.» [Arriba, un mapa pequeño con las relaciones. Debajo, una ficha más grande por repositorio.]
 - **Tipografía:** «Como antes de pasar, me gustaría elegir los tipos de letra [...] que las distintas opciones de tipo de letra encajen entre sí, no escoger 3 tipos de letras separados [...] Sino que me des varias que encajen entre sí y yo elija entre esas. Si no me convence, lo hacemos otra vez.» → `design/tipografia/index.html`.
+
+## Tipografía (2026-12-04) → elegida; la fase 5 queda para más adelante
+Palabras del usuario: «Me gusta la ronda 2A. Guárdalo también.» Se queda con el juego 1 «Bloque» de `design/tipografia/index.html`: Unbounded (rótulo y titulares), Familjen Grotesk (texto) y JetBrains Mono (mono y arte ASCII). Fijado en `decisiones.md`.
+Pide dar por cerrado este paso y no empezar la fase 5 todavía.
