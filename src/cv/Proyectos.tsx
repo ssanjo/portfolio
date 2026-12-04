@@ -5,11 +5,18 @@ import { Entrada } from './Entrada'
 import { Seccion } from './Seccion'
 import estilos from './Cv.module.css'
 
-type Props = { proyectos: Proyecto[] }
+type Props = { proyectos: Proyecto[]; masProyectos: string }
 
-export function Proyectos({ proyectos }: Props) {
+export function Proyectos({ proyectos, masProyectos }: Props) {
   return (
-    <Seccion titulo="Proyectos">
+    <Seccion
+      titulo="Proyectos"
+      extra={
+        <>
+          Más proyectos y detalles en <a href={masProyectos}>{urlCorta(masProyectos)}</a>
+        </>
+      }
+    >
       {proyectos.map((p, i) => (
         <Entrada
           key={p.name}

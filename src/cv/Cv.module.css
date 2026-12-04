@@ -38,6 +38,9 @@
 }
 
 .tituloSeccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   font-size: 10.5pt;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -81,4 +84,11 @@
 .lista {
   list-style: none;
   padding: 0;
+}
+
+.extra {
+  font-size: 10pt;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: 0;
 }

@@ -7,12 +7,17 @@ import { Otros } from './Otros'
 import { Proyectos } from './Proyectos'
 import estilos from './Cv.module.css'
 
+/** Web del portfolio (basics.url) cuando esté publicada; mientras, el perfil de GitHub. */
+const basicos: typeof perfil.basics & { url?: string } = perfil.basics
+const masProyectos =
+  basicos.url ?? perfil.basics.profiles.find((p) => p.network === 'GitHub')?.url ?? ''
+
 export function Cv() {
   return (
     <main className={estilos.cv}>
       <Cabecera basicos={perfil.basics} />
       <Formacion estudios={perfil.education} />
-      <Proyectos proyectos={perfil.projects} />
+      <Proyectos proyectos={perfil.projects} masProyectos={masProyectos} />
       <Experiencia trabajos={perfil.work} voluntariados={perfil.volunteer} />
       <Habilidades habilidades={perfil.skills} idiomas={perfil.languages} />
       <Otros logros={perfil.awards} intereses={perfil.interests} />
