@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "diseno-con-ia@diseno-con-ia": true
+  },
+  "extraKnownMarketplaces": {
+    "diseno-con-ia": {
+      "source": {
+        "source": "github",
+        "repo": "ssanjo/diseno-con-ia"
+      }
+    }
+  }
+}

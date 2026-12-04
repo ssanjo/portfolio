@@ -6,7 +6,7 @@ Estudiante de último curso de Ingeniería Informática en la Universidad de Val
 - npm run dev · npm run build · npm run lint
 - npm run shot → capturas con Playwright en screenshots/ (escritorio y móvil)
 - npm run cv → cv.pdf con Playwright
-- Diseño: plugin diseno-con-ia (repo aparte), comando /diseno-con-ia:diseno. Contexto para el brief en design/contexto.md.
+- Diseño: plugin diseno-con-ia (repo aparte, github.com/ssanjo/diseno-con-ia, declarado en .claude/settings.json), comando /diseno-con-ia:diseno. Para recibir una versión nueva: `claude plugin marketplace update diseno-con-ia` y `claude plugin update diseno-con-ia@diseno-con-ia --scope project`. Contexto para el brief en design/contexto.md.
 
 ## Reglas
 - Fuente única de datos: src/data/perfil.json (esquema JSON Resume). Nunca escribir datos personales a mano en componentes.
