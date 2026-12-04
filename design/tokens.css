@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap");
+
+/* ==========================================================================
+   Tokens · portfolio de caracteres
+   Fuente: design/decisiones.md (Fijo), design/eleccion.md («Rondas 3 y 4»,
+   «Tipografía», «Confirmaciones antes de la fase 5») y las páginas citadas.
+   Las líneas marcadas con [sistema] son decisiones del sistema: no salen de
+   esos archivos y se pueden revisar. Ver design/DESIGN.md.
+   ========================================================================== */
+
+:root {
+  /* ---------- Color: fijo (decisiones.md) ---------------------------------
+     Acentos: iguales en los dos temas y en los dos modos de invertir. */
+  --color-acento: #FFC400;          /* amarillo: resaltado, hover, foco, selección */
+  --color-sobre-acento: #000000;    /* siempre negro sobre amarillo (13,15:1) */
+  --color-senal: #D71921;           /* rojo: detalles (punto, cursor, nodos, cifras) */
+  --color-sobre-senal: #FFFFFF;     /* siempre blanco sobre rojo (5,18:1) */
+
+  /* ---------- Tema claro (por defecto) ---------- */
+  --color-fondo: #FFFFFF;           /* papel */
+  --color-texto: #000000;           /* tinta */
+  --color-texto-suave: #6B6B6B;     /* gris: etiquetas, tecnologías, notas */
+  --color-decoracion: #B8B8B8;      /* campo de caracteres, reglas; nunca texto */
+  /* Bloque en negativo: los «divs negros» que pesan sobre el campo gris */
+  --color-bloque: var(--color-texto);
+  --color-sobre-bloque: var(--color-fondo);
+  /* Detalle rojo con texto pequeño. En claro, rojo sobre papel (5,18:1).
+     En oscuro pasa a relleno rojo con texto blanco (ver tema oscuro). [sistema] */
+  --senal-texto: var(--color-senal);
+  --senal-relleno: transparent;
+
+  /* ---------- Tipografía: fija (trío A) ---------- */
+  --fuente-rotulo: "Unbounded", sans-serif;            /* 900 rótulo, 700 titulares */
+  --fuente-texto: "Familjen Grotesk", sans-serif;      /* texto que se lee */
+  --fuente-mono: "JetBrains Mono", monospace;          /* mono, marcos y todo el arte ASCII */
+
+  --peso-rotulo: 900;
+  --peso-titular: 700;
+  --peso-texto: 400;
+  --peso-texto-medio: 500;   /* frase del hero, subtítulos */
+  --peso-mono: 400;
+  --peso-mono-fuerte: 700;   /* botones, nombres de proyecto en mono, ASCII del rótulo */
+
+  /* Escala: base 18 px, razón 1,5 (ronda-2/a.html). Valores de móvil a escritorio. */
+  --texto-xs: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);     /* 11-12 px · etiquetas mono */
+  --texto-sm: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);     /* 12-13 px · mono, botones, tecnologías */
+  --texto-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);       /* 16-18 px · párrafos */
+  --texto-md: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);        /* 20-26 px · subtítulos, frase del contacto */
+  --texto-lg: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);           /* 22-32 px · frase del hero */
+  --texto-xl: clamp(2rem, 1.5rem + 2vw, 3rem);                 /* 32-48 px · titulares Unbounded 700 */
+  --texto-2xl: clamp(2.5rem, 6vw, 4.5rem);                     /* 40-72 px · h2 Unbounded 900 sin ASCII */
+  --texto-display: clamp(4rem, 2.5rem + 6vw, 7rem);            /* 64-112 px · rótulo cuando no va en ASCII */
+
+  --interlineado-rotulo: 0.9;
+  --interlineado-titular: 1.05;
+  --interlineado-frase: 1.2;
+  --interlineado-subtitulo: 1.3;
+  --interlineado-mono: 1.5;
+  --interlineado-texto: 1.55;
+
+  --tracking-rotulo: -0.04em;
+  --tracking-titular: -0.02em;
+  --tracking-etiqueta-industrial: 0.08em;   /* mayúsculas espaciadas del acabado industrial */
+
+  --medida-texto: 60ch;       /* párrafos largos */
+  --medida-ficha: 52ch;       /* texto dentro de una ficha */
+  --medida-frase: 26ch;       /* frase del hero */
+
+  /* ---------- Celdas ASCII (tamaño de carácter / alto de fila) ----------
+     El arte se mide en JetBrains Mono: no cambiar la fuente del arte. */
+  --ascii-rotulo: 10px;            /* rótulo del hero (5 px en móvil) */
+  --ascii-titular: 7px;            /* titulares de sección (4.5 px en móvil) */
+  --ascii-campo: 12px;             /* campo de fondo */
+  --ascii-campo-fila: 14px;
+  --ascii-marco: 14px;             /* marcos de las cajas */
+  --ascii-marco-fila: 18px;
+  --ascii-regla: 13px;             /* reglas de sección */
+  --ascii-regla-fila: 20px;
+  --ascii-arte: 13px;              /* diagramas y dibujos (11 px en móvil) */
+  --ascii-arte-fila: 1.35;
+
+  /* Campo de caracteres: la tercera superficie (ronda-3/b.html) */
+  --campo-densidad: 0.5;           /* fracción de celdas con carácter («denso») */
+  --campo-densidad-rotulo: 0.42;   /* alrededor del rótulo */
+  --campo-caracteres: ".:-=+*/\\|";
+  --campo-vivo-intervalo: 140ms;   /* cada cuánto cambian caracteres del campo */
+  --campo-vivo-cambios: 40;        /* cuántos caracteres cambian por tick */
+
+  /* ---------- Espacio ---------- */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 14px;
+  --espacio-4: 18px;     /* hueco de la rejilla */
+  --espacio-5: 28px;     /* margen lateral, interior de ventana */
+  --espacio-6: 34px;     /* interior de caja con marco */
+  --espacio-7: 56px;
+  --espacio-8: 90px;     /* entre secciones (60 px en móvil) */
+  --espacio-9: 150px;    /* aire máximo entre bloques sueltos */
+
+  --margen-pagina: clamp(12px, 3vw, 28px);
+  --hueco-rejilla: var(--espacio-4);
+  --columnas: 12;
+  --ancho-max: 1500px;           /* contenedor de la página */
+  --ancho-ventana: 640px;        /* ventana del hero */
+  --ancho-cabecera-seccion: 820px;
+  --corte-movil: 820px;          /* referencia; las media queries no leen variables */
+
+  /* ---------- Radios, bordes, sombras ---------- */
+  --radio-0: 0;                  /* lo normal: cajas rectas, el marco lo dibujan los caracteres */
+  --radio-pastilla: 999px;       /* botón «invertir» lleno (ronda-2/a.html) */
+  --radio-industrial: 9px;       /* [sistema] papel bajo un marco ╭─╮: media fila de marco */
+  --borde: 1px solid var(--color-texto);
+  --borde-suave: 1px dashed var(--color-decoracion);
+  --sombra-dura: 6px 6px 0 var(--color-decoracion);   /* panel flotante, sin desenfoque */
+
+  /* Foco: contorno de tinta con halo amarillo, visible en los dos temas */
+  --foco-contorno: 3px solid var(--color-texto);
+  --foco-separacion: 2px;
+  --foco-halo: 0 0 0 7px var(--color-acento);
+
+  /* ---------- Movimiento ----------
+     Firma: casi todo va a saltos (steps), como una impresora o un escáner. */
+  --duracion-instante: 70ms;       /* retraso entre bloques en cadena */
+  --duracion-corta: 160ms;         /* aparecer/desaparecer capas */
+  --duracion-media: 420ms;
+  --duracion-larga: 900ms;         /* cascada V4, entrada «se escribe» */
+  --duracion-giro: 1100ms;         /* la S de V5 */
+  --duracion-parpadeo: 1.6s;       /* lucecitas rojas */
+  --duracion-pincel: 600ms;
+
+  --curva-salida: cubic-bezier(0, 0, 0.3, 1.2);
+  --curva-entrada: cubic-bezier(0.6, 0, 1, 1);
+  --curva-giro: cubic-bezier(0.7, 0, 0.2, 1);
+  --curva-moneda: cubic-bezier(0.7, 0, 0.3, 1);
+  --pasos-cascada: steps(14);
+  --pasos-escribe: steps(36);
+  --pasos-recarga: steps(14);
+  --pasos-desvanecer: steps(4);
+  --pasos-parpadeo: steps(1);
+
+  /* Invertir: catálogo V1-V6 (decisiones.md). Favorita y por defecto: V4 Cascada
+     (ida por decisión del usuario, vuelta [sistema]). V5 y V3 como opción. */
+  --v1-retraso-bloque: 70ms;
+  --v1-media-vuelta: 200ms;
+  --v1-vuelta: 260ms;
+  --v2-columnas: 24;               /* 10 en móvil */
+  --v2-duracion: 420ms;
+  --v2-pasos: steps(12);
+  --v3-alto-fila: 28px;
+  --v3-ms-por-fila: 45ms;
+  --v4-duracion: 900ms;
+  --v4-pasos: steps(14);
+  --v5-entrada: 160ms;
+  --v5-duracion: 1100ms;
+  --v5-cambio-tema: 710ms;         /* el tema cambia a mitad del giro */
+  --v6-duracion: 900ms;
+  --v6-pasos: steps(24);
+  --v6-franja: 14vh;
+  --invertir-bloqueo: 1700ms;      /* no se puede volver a pulsar antes */
+
+  /* Hueco para el objeto 3D de caracteres. La forma la da el usuario más adelante. */
+  --objeto-fps: 24;                /* máximo de fotogramas por segundo */
+  --objeto-hueco: clamp(240px, 32vw, 460px);   /* [sistema] lado del hueco cuadrado en el hero */
+
+  color-scheme: light;
+}
+
+/* ---------- Tema oscuro: el negativo exacto de los neutros ---------- */
+[data-tema="oscuro"] {
+  --color-fondo: #000000;
+  --color-texto: #FFFFFF;
+  --color-texto-suave: #949494;
+  --color-decoracion: #474747;
+  --senal-texto: var(--color-sobre-senal);   /* rojo sobre negro da 4,05:1: pasa a relleno */
+  --senal-relleno: var(--color-senal);
+  color-scheme: dark;
+}
+
+/* Sin elección guardada, sigue al sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    --color-fondo: #000000;
+    --color-texto: #FFFFFF;
+    --color-texto-suave: #949494;
+    --color-decoracion: #474747;
+    --senal-texto: var(--color-sobre-senal);
+    --senal-relleno: var(--color-senal);
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Móvil (corte de ronda-3: 820 px) ---------- */
+@media (max-width: 820px) {
+  :root {
+    --ascii-rotulo: 5px;
+    --ascii-titular: 4.5px;
+    --ascii-arte: 11px;
+    --espacio-6: 20px;
+    --espacio-8: 60px;
+    --v2-columnas: 10;
+  }
+}
+
+/* ---------- Movimiento reducido: versión estática completa ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-instante: 0ms;
+    --duracion-corta: 0ms;
+    --duracion-media: 0ms;
+    --duracion-larga: 0ms;
+    --duracion-giro: 0ms;
+    --duracion-pincel: 0ms;
+    --duracion-parpadeo: 0s;       /* el punto rojo se queda encendido */
+    --v1-retraso-bloque: 0ms;
+    --v1-media-vuelta: 0ms;
+    --v1-vuelta: 0ms;
+    --v2-duracion: 0ms;
+    --v3-ms-por-fila: 0ms;
+    --v4-duracion: 0ms;
+    --v5-entrada: 0ms;
+    --v5-duracion: 0ms;
+    --v5-cambio-tema: 0ms;
+    --v6-duracion: 0ms;
+    --invertir-bloqueo: 0ms;
+    --campo-vivo-intervalo: 0ms;   /* 0 = campo quieto */
+    --campo-vivo-cambios: 0;
+    --objeto-fps: 0;               /* 0 = un fotograma fijo */
+  }
+}

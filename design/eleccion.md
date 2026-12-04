@@ -49,3 +49,12 @@ Lo que le gusta, con sus palabras y lo que entiendo entre corchetes:
 ## Tipografía (2026-12-04) → elegida; la fase 5 queda para más adelante
 Palabras del usuario: «Me gusta la ronda 2A. Guárdalo también.» Se queda con el juego 1 «Bloque» de `design/tipografia/index.html`: Unbounded (rótulo y titulares), Familjen Grotesk (texto) y JetBrains Mono (mono y arte ASCII). Fijado en `decisiones.md`.
 Pide dar por cerrado este paso y no empezar la fase 5 todavía.
+
+## Confirmaciones antes de la fase 5 (2026-12-04)
+- **Fondo gris:** confirmado. Es el campo de caracteres de B · Campo (`design/direcciones/ronda-3/b.html`), que se lee como gris. Es una tercera superficie hecha de caracteres, no un gris liso.
+- **Dos formas de invertir:** palabras del usuario: «que se pueda cambiar el color entre blanco o negro o en negativo (blanco o negro)». [Hay dos modos. En el primero, el tema pasa de blanco a negro como un modo oscuro normal. En el segundo, la página se ve en negativo, partiendo del blanco o del negro.]
+
+## Revisión del sistema (2026-12-04)
+- **Animación de invertir:** «A mí la que más me gustaba era la onda expansiva, la animación.» [V4 Cascada pasa a ser la favorita y la animación por defecto. Que se use también en la vuelta lo decide el sistema.]
+- **Objeto 3D:** «Estaba pensando en un objeto más complejo. Tendría que diseñarlo yo quizá o darte una idea dibujada y enseñarte cómo gira y que lo pudieras rellenar. Eso más adelante vemos [...] Quédate con la idea de que tiene que haber un hueco para algún objeto 3D moviéndose.» → Solo se reserva el hueco. La forma la dará el usuario más adelante; el sistema no elige ninguna.
+- **Acentos al invertir:** confirma que el amarillo y el rojo se quedan igual en los dos modos (color y negativo), como dice lo fijado.

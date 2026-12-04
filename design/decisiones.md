@@ -33,7 +33,7 @@ Palabras del usuario: «me gustan las de las tres direcciones de la ronda 2. Se 
 ## Catálogo
 
 ### Animaciones para invertir el tema (claro ↔ negativo)
-El usuario quiere conservarlas todas para compararlas. **Favoritas (2026-12-04): V5, V4 y V3.** Además quiere dos modos de invertir: solo cambiar el color, o que se vea «justo al revés» (ver `eleccion.md`).
+El usuario quiere conservarlas todas para compararlas. ~~Favoritas (2026-12-04): V5, V4 y V3.~~ **Desde la revisión del sistema (2026-12-04): V4 Cascada es la favorita y la animación por defecto; V5 y V3 quedan como opción.** Palabras del usuario: «A mí la que más me gustaba era la onda expansiva, la animación.» Además quiere dos modos de invertir: cambiar el tema de blanco a negro, o ver la página en negativo, partiendo del blanco o del negro (ver `eleccion.md`, «Confirmaciones antes de la fase 5»).
 
 | | Nombre | Qué hace | De dónde sale |
 |---|---|---|---|
