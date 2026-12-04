@@ -2,33 +2,354 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Samuel San José Faulín",
-    "label": "",
-    "image": "",
-    "email": "",
-    "url": "",
-    "summary": "",
+    "label": "Estudiante de Ingeniería Informática",
+    "email": "samuel.san-jose23@estudiantes.uva.es",
+    "emailPersonal": "ssanjo15@gmail.com",
+    "summary": "Estudio el último curso de Ingeniería Informática en la Universidad de Valladolid y este año estoy de intercambio en la FIB-UPC. Me interesan la ciberseguridad y la computación de alto rendimiento. Organizo CTF en la asociación Sugus y he paralelizado simulaciones con OpenMP, MPI y CUDA.",
     "location": {
-      "city": "",
-      "countryCode": ""
+      "city": "Barcelona",
+      "countryCode": "ES"
     },
     "profiles": [
-      { "network": "GitHub", "username": "", "url": "" },
-      { "network": "LinkedIn", "username": "", "url": "" }
+      {
+        "network": "GitHub",
+        "username": "ssanjo",
+        "url": "https://github.com/ssanjo"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "samuel-san-josé-faulín-73a38936b",
+        "url": "https://www.linkedin.com/in/samuel-san-josé-faulín-73a38936b/"
+      }
     ]
   },
-  "work": [],
-  "volunteer": [],
-  "education": [],
-  "awards": [],
-  "certificates": [],
+  "work": [
+    {
+      "name": "Playcode",
+      "position": "Docente en un campamento de robótica",
+      "startDate": "2026",
+      "endDate": "2026",
+      "summary": "Verano de 2026.",
+      "highlights": [
+        "Enseñé robótica a grupos de entre 6 y 16 años."
+      ]
+    },
+    {
+      "name": "Alcampo",
+      "position": "Cajero reponedor",
+      "startDate": "2025-09",
+      "endDate": "2025-09"
+    },
+    {
+      "name": "Clases particulares",
+      "position": "Profesor particular",
+      "startDate": "2024",
+      "endDate": "2026",
+      "summary": "Cursos 24/25 y 25/26.",
+      "highlights": [
+        "Di clases de Matemática Discreta y Fundamentos de Computación, de primero de Ingeniería Informática de la UVa.",
+        "Di clases de matemáticas a un alumno de 12 años."
+      ]
+    },
+    {
+      "name": "Frutería familiar",
+      "position": "Ayudante",
+      "summary": "Varios veranos."
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "Sugus, asociación de ciberseguridad de la UVa",
+      "position": "Delegado de actividades",
+      "url": "https://sugusuva.es",
+      "startDate": "2025",
+      "summary": "Desde el curso 25/26.",
+      "highlights": [
+        "Diseñé RMImon, un reto con Java RMI para el CTF de la 47CON 2026, y ayudé a organizar el CTF y el evento.",
+        "Ayudé a montar, trasladar y documentar un servidor Proxmox cedido por la UVa para las actividades de la asociación, la investigación y los TFG (curso 25/26)."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad de Valladolid",
+      "studyType": "Grado",
+      "area": "Ingeniería Informática",
+      "startDate": "2023",
+      "endDate": "2027"
+    },
+    {
+      "institution": "FIB · Universitat Politècnica de Catalunya",
+      "studyType": "Intercambio SICUE",
+      "area": "Ingeniería Informática",
+      "summary": "Último curso.",
+      "startDate": "2026",
+      "endDate": "2027"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Primer puesto en la parte técnica de Locked Shields Partners' Run, con el equipo de la UVa y la Universidad de Zaragoza",
+      "date": "2026-03-26",
+      "awarder": "CCDCOE (OTAN)"
+    },
+    {
+      "title": "Clasificado para la final nacional del concurso de programación Ada Byron",
+      "date": "2026",
+      "summary": "En 2025 y 2026; en 2026, con el equipo «Sugus UVa»."
+    },
+    {
+      "title": "Ganador del TPC3, Torneo de Programación de Comportamientos",
+      "date": "2026-03-13",
+      "awarder": "Google Developer Group Universidad de Valladolid",
+      "summary": "Torneo por equipos en la Escuela de Ingeniería Informática: se programa en Python el comportamiento de un personaje."
+    },
+    {
+      "title": "Ganador del CTF de Sugus",
+      "date": "2025",
+      "summary": "En 2024 y 2025."
+    },
+    {
+      "title": "Medalla de plata en la Olimpiada de Física (fase de Palencia)",
+      "date": "2023"
+    },
+    {
+      "title": "Mención honorífica en la Olimpiada Matemática Española",
+      "date": "2023",
+      "awarder": "RSME"
+    },
+    {
+      "title": "7.º puesto en la Olimpiada Matemática Española (fase del distrito de la UVa)",
+      "date": "2022",
+      "awarder": "RSME"
+    },
+    {
+      "title": "Medalla de oro en la Olimpiada Matemática de 4.º de ESO de Castilla y León",
+      "date": "2021"
+    },
+    {
+      "title": "Medalla de oro en la Olimpiada Matemática de 2.º de ESO de Palencia",
+      "date": "2019"
+    },
+    {
+      "title": "Participante en ESTALMAT (estímulo del talento matemático)",
+      "date": "2019",
+      "summary": "1.º y 2.º de ESO."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Goethe-Zertifikat B1 (alemán)",
+      "date": "2022",
+      "issuer": "Goethe-Institut"
+    },
+    {
+      "name": "Certificado de participación en Locked Shields Partners' Run (Blue Team UVa)",
+      "date": "2026",
+      "issuer": "CCDCOE (OTAN)"
+    }
+  ],
   "publications": [],
-  "skills": [],
-  "languages": [],
-  "interests": [],
+  "skills": [
+    {
+      "name": "Lenguajes",
+      "keywords": [
+        "Java",
+        "C",
+        "Python",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "name": "Paralelismo y HPC",
+      "keywords": [
+        "OpenMP",
+        "MPI",
+        "CUDA"
+      ]
+    },
+    {
+      "name": "Web y datos",
+      "keywords": [
+        "Java EE (Servlets, JSP)",
+        "D3.js",
+        "pandas",
+        "MariaDB"
+      ]
+    },
+    {
+      "name": "Seguridad",
+      "keywords": [
+        "Java RMI",
+        "JWT",
+        "bcrypt",
+        "ProGuard",
+        "CTF"
+      ]
+    },
+    {
+      "name": "Herramientas",
+      "keywords": [
+        "Docker",
+        "Git",
+        "Gradle",
+        "Maven",
+        "JUnit",
+        "Linux",
+        "Proxmox"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Castellano",
+      "fluency": "Nativo"
+    },
+    {
+      "language": "Inglés",
+      "fluency": "B2"
+    },
+    {
+      "language": "Alemán",
+      "fluency": "B1 (Goethe-Institut)"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Videojuegos competitivos",
+      "keywords": [
+        "Jugador y entrenador de equipos",
+        "Primer puesto en la 4.ª división española de League of Legends (2024)"
+      ]
+    },
+    {
+      "name": "Juegos de mesa y de rol"
+    }
+  ],
   "references": [],
-  "projects": [],
+  "projects": [
+    {
+      "name": "RMImon",
+      "description": "Reto CTF de dos niveles con Java RMI para la 47CON de Sugus.",
+      "highlights": [
+        "Diseñé un reto CTF de dos niveles en el que el servidor se fía de los objetos RMI serializados que le manda el cliente.",
+        "Implementé autenticación por reto-respuesta con nonce de un solo uso y caducidad, y tokens HMAC revocables.",
+        "Protegí el cliente con cifrado, anti-debug y ofuscación con ProGuard y VMProtect."
+      ],
+      "keywords": [
+        "Java 21",
+        "Java RMI",
+        "Gradle",
+        "Docker",
+        "ProGuard"
+      ],
+      "startDate": "2026",
+      "url": "https://github.com/ssanjo/RMImon",
+      "roles": [
+        "Individual"
+      ],
+      "entity": "Sugus"
+    },
+    {
+      "name": "Computación paralela",
+      "description": "Simulación de apagones en cascada paralelizada con OpenMP, MPI y CUDA.",
+      "highlights": [
+        "Paralelicé una simulación de apagones en cascada sobre una red de un millón de estaciones con OpenMP, MPI y CUDA: speedups de 4,1×, 3,7× y 29× frente a la secuencial (Ryzen 5 5600 y RTX 2060).",
+        "Solapé comunicación y cálculo en MPI con halos Isend/Irecv, y reduje la contención en CUDA con reducciones en memoria compartida.",
+        "Verifiqué con un script que las tres versiones dan el mismo resultado que la secuencial."
+      ],
+      "keywords": [
+        "C",
+        "OpenMP",
+        "MPI",
+        "CUDA"
+      ],
+      "startDate": "2026-03",
+      "endDate": "2026-05",
+      "url": "https://github.com/ssanjo/computacion-paralela-uva",
+      "roles": [
+        "Individual, sobre el código base de los profesores"
+      ],
+      "entity": "Universidad de Valladolid"
+    },
+    {
+      "name": "Movilidad urbana",
+      "description": "Dashboard de movilidad municipal en España con datos abiertos.",
+      "highlights": [
+        "Desarrollé un dashboard de movilidad municipal en España (2020-2021) con D3.js y cuatro vistas enlazadas: mapa, diagrama de cuerdas, serie temporal y comparación por comunidad.",
+        "Construí en Python el pipeline que cruza datos abiertos del MITMA, el INE y el IGN, y reduje 129 MB de datos diarios a 668 KB."
+      ],
+      "keywords": [
+        "JavaScript",
+        "D3.js",
+        "Python",
+        "pandas"
+      ],
+      "url": "https://github.com/ssanjo/movilidad-urbana-desi",
+      "roles": [
+        "Individual"
+      ],
+      "entity": "Universidad de Valladolid"
+    },
+    {
+      "name": "Drafty",
+      "description": "Web de competiciones deportivas en equipo.",
+      "highlights": [
+        "Implementé la autenticación con JWT en cookies HttpOnly y SameSite.",
+        "Desarrollé la capa de datos con DAO y consultas preparadas: unas 4.800 de las 9.200 líneas del proyecto."
+      ],
+      "keywords": [
+        "Java EE",
+        "JSP",
+        "MariaDB",
+        "JWT"
+      ],
+      "startDate": "2025",
+      "url": "https://github.com/ssanjo/Drafty",
+      "roles": [
+        "Equipo de 4"
+      ],
+      "entity": "Universidad de Valladolid"
+    },
+    {
+      "name": "EcoRideSharing",
+      "description": "Modelo de parkings con cargadores y vehículos.",
+      "highlights": [
+        "Modelé parkings con plazas, cargadores y una jerarquía de vehículos, con unas 2.480 líneas cubiertas por 4.760 de tests JUnit."
+      ],
+      "keywords": [
+        "Java",
+        "JUnit",
+        "Maven"
+      ],
+      "startDate": "2025",
+      "url": "https://github.com/ssanjo/entrega2-mirdelb-samsanj",
+      "roles": [
+        "En pareja"
+      ],
+      "entity": "Universidad de Valladolid"
+    },
+    {
+      "name": "UVash",
+      "description": "Shell de Unix en C.",
+      "highlights": [
+        "Implementé una shell con modo por lotes, redirección y ejecución en paralelo con fork(), execvp() y wait()."
+      ],
+      "keywords": [
+        "C",
+        "POSIX"
+      ],
+      "startDate": "2025-03",
+      "url": "https://github.com/ssanjo/ESO",
+      "roles": [
+        "Individual"
+      ],
+      "entity": "Universidad de Valladolid"
+    }
+  ],
   "meta": {
     "version": "v1.0.0",
-    "lastModified": ""
+    "lastModified": "2026-12-04"
   }
 }

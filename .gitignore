@@ -33,3 +33,6 @@ design/referencias/*/
 design/moodboard/capturas/
 design/inspiracion/
 design/**/*.png
+
+# Documentos personales (certificados): solo en local
+privado/

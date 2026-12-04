@@ -3,25 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV</title>
+    <title>CV · Samuel San José Faulín</title>
     <style>
       @page {
         size: A4;
-        margin: 15mm;
+        margin: 12mm 14mm;
       }
+      html,
       body {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 10.5pt;
-        color: #000;
-        background: #fff;
         margin: 0;
+        background: #fff;
+        color: #000;
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>CV</h1>
-      <p>Pendiente: se generará desde src/data/perfil.json con la skill /cv.</p>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/cv/main.tsx"></script>
   </body>
 </html>

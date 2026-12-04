@@ -2,22 +2,26 @@
 Fuente de datos: src/data/perfil.json (esquema JSON Resume)
 Reglas de los textos: skill estilo-textos. Privacidad (CLAUDE.md): nada de teléfono ni dirección; el repo es público.
 
-Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil.json (que solo tiene el nombre).
+Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil.json (que entonces solo tenía el nombre). Punto de paso «contenido real» el 2026-12-04: datos dados por el usuario y pasados a perfil.json.
 
 | Sección | Pieza | Cantidad | Longitud | Estado | Notas |
 |---|---|---|---|---|---|
 | Presentación | nombre | 1 | — | lista | `basics.name` |
-| Presentación | titular (`basics.label`) | 1 | 4-8 palabras | falta | qué es y hace (por ejemplo, «Ingeniero informático»), sin hablar de prácticas |
-| Presentación | trabajos que busca (opcional) | 0-1 | 1 línea | falta | solo si el usuario quiere; si no, no aparece |
-| Presentación | resumen (`basics.summary`) | 1 | 2-3 frases | falta | se puede redactar del brief; el enfoque lo decide el usuario |
-| Presentación | ciudad (`basics.location`) | 1 | 1 palabra | falta | solo ciudad |
-| Contacto | email público (`basics.email`) | 1 | — | falta | lo da el usuario; repo público |
-| Contacto | GitHub y LinkedIn (`basics.profiles`) | 2 | — | falta | usuario y URL |
-| Proyectos | nombre, descripción, tecnologías, enlace, papel (`projects`) | 6 | RMImon y Computación paralela: 3-4 líneas; Movilidad urbana, Drafty y EcoRideSharing: 2-3; UVash: 1-2 | falta | borradores posibles desde REPOS.md y el brief; enlaces y fechas los confirma el usuario |
-| Formación | Ingeniería Informática UVa + intercambio SICUE FIB-UPC (`education`) | 2 | 1 línea cada una | falta | fechas de inicio y fin las da el usuario |
-| Experiencia | trabajos, voluntariado, asociaciones (`work`, `volunteer`) | 0-3 | 1-2 líneas | falta | ¿hay? (por ejemplo, la asociación del CTF de RMImon) |
-| Logros | premios, concursos, CTF, becas, matrículas de honor (`awards`) | 0-4 | 1 línea cada uno | falta | los da el usuario, con fecha y quién lo otorga |
-| Títulos | certificados y cursos con título (`certificates`) | 0-4 | 1 línea cada uno | falta | nombre, entidad, fecha y enlace de verificación si lo hay; los idiomas oficiales van también en Idiomas |
-| Habilidades | lenguajes y tecnologías agrupados (`skills`) | 3-5 grupos | una línea por grupo | falta | borrador desde las tecnologías de los proyectos |
-| Idiomas | idioma y nivel (`languages`) | 2-3 | — | falta | lo da el usuario |
-| Enlaces | CV en PDF | 1 | — | falta | sale de `npm run cv` cuando perfil.json esté completo |
+| Presentación | titular (`basics.label`) | 1 | 4-8 palabras | lista | «Estudiante de Ingeniería Informática» |
+| Presentación | trabajos que busca (opcional) | 0 | — | no aparece | el usuario no lo ha pedido |
+| Presentación | resumen (`basics.summary`) | 1 | 3 frases | lista | |
+| Presentación | ciudad (`basics.location`) | 1 | 1 palabra | lista | Barcelona |
+| Contacto | emails (`basics.email`, `basics.emailPersonal`) | 2 | — | lista | UVa como profesional y Gmail como personal; los dos públicos |
+| Contacto | GitHub y LinkedIn (`basics.profiles`) | 2 | — | lista | |
+| Proyectos | nombre, descripción, viñetas, tecnologías, enlace, papel (`projects`) | 6 | RMImon y Computación paralela: 3 viñetas; Movilidad urbana y Drafty: 2; EcoRideSharing y UVash: 1 | lista | enlaces a GitHub; hoy solo ESO es público y el usuario hará públicos los seis. Sin cifras de uso de RMImon ni puestos en los concursos (no hay datos) |
+| Proyectos | arte-texto-confianza, diseno-con-ia y este portfolio | 0-3 | — | pendiente | el usuario los hará públicos; falta decidir si salen como proyectos |
+| Formación | UVa 2023-2027 y SICUE en la FIB-UPC 2026-2027 (`education`) | 2 | 1 línea cada una | lista | |
+| Experiencia | Playcode, Alcampo, clases particulares y frutería familiar (`work`) | 4 | 1-2 líneas | lista | |
+| Voluntariado | Sugus, delegado de actividades (`volunteer`) | 1 | 2 viñetas | lista | |
+| Logros | Locked Shields, Ada Byron, TPC3 del GDG UVa, CTF de Sugus, olimpiadas y ESTALMAT (`awards`) | 10 | 1 línea cada uno | lista | fechas de las olimpiadas y ESTALMAT calculadas por año de nacimiento y confirmadas por el usuario; TPC3 sale del cartel del torneo (13 de marzo de 2026) |
+| Voluntariado | fecha de inicio como delegado en Sugus | 1 | — | lista | desde el curso 25/26 |
+| Títulos | Goethe B1 y certificado de Locked Shields (`certificates`) | 2 | 1 línea cada uno | lista | los PDF están en `privado/certificados/`, fuera de git |
+| Habilidades | 5 grupos (`skills`) | 5 | una línea por grupo | lista | salen de las tecnologías de los proyectos |
+| Idiomas | castellano, inglés B2 y alemán B1 (`languages`) | 3 | — | lista | |
+| Intereses | videojuegos competitivos, juegos de mesa y de rol (`interests`) | 2 | 1 línea | lista | |
+| Enlaces | CV en PDF | 1 | — | falta | sale de `npm run cv` |
