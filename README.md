@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Portfolio · Samuel San José Faulín
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **En proceso.** La web todavía no está construida. Ahora mismo el repositorio contiene el diseño y los prototipos.
 
-Currently, two official plugins are available:
+Web personal y CV imprimible, hechos con React, Vite y TypeScript. Los datos salen de un único archivo, `src/data/perfil.json`, con el esquema JSON Resume.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estado
 
-## React Compiler
+El diseño va por la fase de layouts. Hay siete propuestas de página completa, todas dibujadas con caracteres ASCII:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Ronda | Concepto | Página |
+|---|---|---|
+| 1 | Flujos | [design/layouts/ronda-1/flujos/](design/layouts/ronda-1/flujos/index.html) |
+| 1 | Hoja industrial | [design/layouts/ronda-1/hoja-industrial/](design/layouts/ronda-1/hoja-industrial/index.html) |
+| 1 | Hilos en paralelo | [design/layouts/ronda-1/hilos/](design/layouts/ronda-1/hilos/index.html) |
+| 1 | Captura la bandera | [design/layouts/ronda-1/bandera/](design/layouts/ronda-1/bandera/index.html) |
+| 2 | Shell que se transforma | [design/layouts/ronda-2/shell/](design/layouts/ronda-2/shell/index.html) |
+| 2 | Objeto serializado | [design/layouts/ronda-2/objeto-serializado/](design/layouts/ronda-2/objeto-serializado/index.html) |
+| 2 | Doble lectura | [design/layouts/ronda-2/doble-lectura/](design/layouts/ronda-2/doble-lectura/index.html) |
 
-## Expanding the Oxlint configuration
+Para verlas, clona el repositorio y abre cada `index.html` en el navegador. Cada carpeta tiene un `notas.md` que explica la idea.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Comandos
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+npm run dev     # servidor de desarrollo
+npm run build   # compilación
+npm run cv      # genera cv.pdf
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Licencia
+
+[MIT](LICENSE)
