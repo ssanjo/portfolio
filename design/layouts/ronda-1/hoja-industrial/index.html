@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="es" data-industrial="si" data-invertir="color">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel San José Faulín · hoja 1/1</title>
+<link rel="stylesheet" href="../../../tokens.css">
+<style>
+/* Hoja industrial: la página es un plano de diseño industrial europeo.
+   Marco con zonas (A-B-C… / 1-8), plano de conjunto con lista de piezas,
+   detalles por proyecto, tabla de revisiones, notas generales y cajetín.
+   Solo tokens de design/tokens.css. Las cadenas de abajo son contenido
+   (caracteres de línea), no valores de diseño. */
+:root{
+  --linea-h:"────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
+  --linea-v:"│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│\A│";
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--color-fondo);color:var(--color-texto);font-family:var(--fuente-texto)}
+body{margin:0;font-size:var(--texto-base);line-height:var(--interlineado-texto);font-weight:var(--peso-texto)}
+::selection{background:var(--color-acento);color:var(--color-sobre-acento)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:var(--foco-contorno);outline-offset:var(--foco-separacion);box-shadow:var(--foco-halo)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+pre,.mono,.etq,.tira,.regla,.marco-dib,.buses,.datos,.cab{font-variant-ligatures:none}
+pre{margin:0;font-family:var(--fuente-mono)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+.mono{font-family:var(--fuente-mono)}
+.suave{color:var(--color-texto-suave)}
+.etq{font-family:var(--fuente-mono);font-size:var(--texto-xs);letter-spacing:var(--tracking-etiqueta-industrial);text-transform:uppercase;color:var(--color-texto-suave)}
+.senal{color:var(--senal-texto);background:var(--senal-relleno);padding:0 .25em}
+.saltar{position:absolute;left:var(--espacio-2);top:-100px;z-index:50;background:var(--color-bloque);color:var(--color-sobre-bloque);padding:var(--espacio-2) var(--espacio-3);font-family:var(--fuente-mono)}
+.saltar:focus{top:var(--espacio-2)}
+
+/* ---------- cabecera ---------- */
+.cab{position:sticky;top:0;z-index:30;background:var(--color-fondo);font-family:var(--fuente-mono);font-size:var(--texto-sm)}
+.cab-fila{display:flex;flex-wrap:wrap;align-items:center;gap:var(--espacio-2) var(--espacio-4);padding:var(--espacio-2) var(--margen-pagina)}
+.cab-id{font-weight:var(--peso-mono-fuerte);margin-right:auto}
+.cab-id span{font-weight:var(--peso-mono);color:var(--color-texto-suave)}
+.nav{display:flex;flex-wrap:wrap;gap:var(--espacio-1) var(--espacio-3)}
+.nav a{text-decoration:none;padding:0 var(--espacio-1)}
+.nav a:hover{background:var(--color-acento);color:var(--color-sobre-acento)}
+.nav a .z{color:var(--color-texto-suave)}
+.nav a:hover .z{color:var(--color-sobre-acento)}
+.nav a.activo::before{content:"● ";color:var(--color-senal)}
+.ajustes{display:flex;align-items:center;gap:var(--espacio-1);font-size:var(--texto-xs)}
+.ajustes .etq{margin:0 var(--espacio-1) 0 var(--espacio-2)}
+.ajustes button{font:inherit;color:var(--color-texto-suave);background:none;border:0;padding:var(--espacio-1);cursor:pointer}
+.ajustes button[aria-pressed="true"]{color:var(--color-texto);text-decoration:underline;text-underline-offset:.25em}
+.ajustes button:hover{background:var(--color-acento);color:var(--color-sobre-acento)}
+.invertir{font:inherit;font-weight:var(--peso-mono-fuerte);background:var(--color-bloque);color:var(--color-sobre-bloque);border:0;border-radius:var(--radio-pastilla);padding:var(--espacio-2) var(--espacio-4);cursor:pointer}
+.invertir:hover{background:var(--color-acento);color:var(--color-sobre-acento)}
+.relleno{display:block;overflow:hidden;white-space:nowrap;flex:1 1 0;min-width:0}
+.cab-regla{font-size:var(--ascii-regla);line-height:1;color:var(--color-texto);padding:0 var(--margen-pagina)}
+
+/* ---------- la hoja: marco con zonas ---------- */
+.hoja{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;margin:var(--espacio-4) var(--margen-pagina) var(--espacio-7)}
+.tira{font-family:var(--fuente-mono);font-size:var(--ascii-regla);line-height:var(--ascii-regla-fila);color:var(--color-texto-suave);white-space:pre;overflow:hidden;background:var(--color-fondo);user-select:none}
+.tira b{color:var(--color-texto);font-weight:var(--peso-mono-fuerte)}
+.tira-v{width:3ch}
+.tira-h{height:var(--ascii-regla-fila);display:flex}
+.tira-h .seg{flex:1 1 0;display:flex;min-width:0}
+.tira-h .seg .relleno{flex:1 1 0}
+.esquina{font-family:var(--fuente-mono);font-size:var(--ascii-regla);line-height:var(--ascii-regla-fila);color:var(--color-texto);background:var(--color-fondo);text-align:center}
+.lienzo{position:relative;overflow:hidden;padding:var(--espacio-7) var(--espacio-5) var(--espacio-8)}
+#campo{position:absolute;inset:0;overflow:hidden;font-size:var(--ascii-campo);line-height:var(--ascii-campo-fila);color:var(--color-decoracion);white-space:pre;user-select:none;pointer-events:none;z-index:0}
+.lienzo>*:not(#campo){position:relative;z-index:1}
+
+/* ---------- piezas comunes ---------- */
+.rejilla{display:grid;grid-template-columns:repeat(var(--columnas),minmax(0,1fr));gap:var(--hueco-rejilla)}
+.ventana{position:relative;background:var(--color-fondo);padding:var(--espacio-6);border-radius:var(--radio-industrial)}
+.marco-dib{position:absolute;inset:0;pointer-events:none;font-family:var(--fuente-mono);font-size:var(--ascii-marco);line-height:var(--ascii-marco-fila);color:var(--color-texto);white-space:pre;user-select:none}
+.mf{position:absolute;left:0;right:0;display:flex;overflow:hidden;height:var(--ascii-marco-fila)}
+.mf-a{top:0}.mf-b{bottom:0}
+.mf-l,.mf-r{position:absolute;top:var(--ascii-marco-fila);bottom:var(--ascii-marco-fila);overflow:hidden}
+.mf-l{left:0}.mf-r{right:0}
+.marco-dib b{color:var(--color-senal);font-weight:var(--peso-mono-fuerte)}
+.marco-dib i{font-style:normal;background:var(--color-fondo);color:var(--color-texto-suave)}
+.regla{display:flex;white-space:nowrap;overflow:hidden;font-family:var(--fuente-mono);font-size:var(--ascii-regla);line-height:var(--ascii-regla-fila);background:var(--color-fondo);padding:0 var(--espacio-2)}
+.regla .relleno{color:var(--color-texto-suave)}
+.regla .n{color:var(--senal-texto);background:var(--senal-relleno)}
+.seccion{margin-top:var(--espacio-8)}
+.titular-ascii{margin:var(--espacio-5) 0 var(--espacio-5);font-size:var(--ascii-titular);line-height:var(--ascii-titular)}
+.titular-ascii pre,.rotulo pre{line-height:inherit;white-space:pre;user-select:none}
+.titular-ascii .p{background:var(--color-fondo);color:var(--color-texto)}
+.rotulo{font-size:var(--ascii-rotulo);line-height:var(--ascii-rotulo);font-weight:var(--peso-mono-fuerte)}
+.rotulo .n{background:var(--color-bloque);color:var(--color-sobre-bloque)}
+.escribe{animation:escribe var(--duracion-larga) var(--pasos-escribe) both}
+@keyframes escribe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cota{display:flex;align-items:center;gap:0;font-family:var(--fuente-mono);font-size:var(--texto-xs);white-space:nowrap;overflow:hidden;color:var(--color-texto);margin-bottom:var(--espacio-2)}
+.cota span{background:var(--color-fondo);padding:0 var(--espacio-1)}
+.cota .relleno{background:none;padding:0;flex:1}
+
+.boton{display:inline-block;font-family:var(--fuente-mono);font-size:var(--texto-sm);font-weight:var(--peso-mono-fuerte);text-decoration:none;padding:var(--espacio-1) var(--espacio-1);white-space:nowrap}
+.boton:hover{background:var(--color-acento);color:var(--color-sobre-acento)}
+.boton--lleno{background:var(--color-bloque);color:var(--color-sobre-bloque);padding:var(--espacio-2) var(--espacio-3)}
+.botones{display:flex;flex-wrap:wrap;gap:var(--espacio-2) var(--espacio-3);align-items:center}
+
+.luz{display:inline-block;color:var(--color-senal);animation:parpadeo var(--duracion-parpadeo) var(--pasos-parpadeo) infinite}
+.luz:nth-of-type(2n){animation-delay:calc(var(--duracion-parpadeo) * -0.3)}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* resaltado amarillo, sin transición */
+.res:hover,.resalta{background:var(--color-acento)!important;color:var(--color-sobre-acento)!important}
+.res:hover *,.resalta *{color:var(--color-sobre-acento)!important}
+.res:hover .pos,.resalta .pos{background:var(--color-senal)!important;color:var(--color-sobre-senal)!important}
+.res:hover .marco-dib b,.resalta .marco-dib b{color:var(--color-sobre-acento)!important}
+.res:hover .marco-dib i,.resalta .marco-dib i{background:var(--color-acento)!important}
+.res:hover .boton--lleno,.resalta .boton--lleno{background:var(--color-sobre-acento)!important;color:var(--color-acento)!important}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:repeat(var(--columnas),minmax(0,1fr));gap:var(--hueco-rejilla)}
+.hero .rotulo-zona{grid-column:1/8;grid-row:1}
+.hueco-objeto{grid-column:1/8;grid-row:2;width:var(--objeto-hueco);aspect-ratio:1;justify-self:center}
+.hero .ventana{grid-column:8/13;grid-row:1/3;max-width:var(--ancho-ventana);justify-self:end;align-self:start;width:100%}
+.hero h1{font-family:var(--fuente-rotulo);font-weight:var(--peso-titular);font-size:var(--texto-xl);line-height:var(--interlineado-titular);letter-spacing:var(--tracking-titular);margin:var(--espacio-3) 0}
+.hero .label{font-weight:var(--peso-texto-medio);font-size:var(--texto-lg);line-height:var(--interlineado-frase);max-width:var(--medida-frase)}
+.hero .resumen{margin-top:var(--espacio-4);max-width:var(--medida-texto)}
+.hero .donde{font-family:var(--fuente-mono);font-size:var(--texto-sm);margin:var(--espacio-4) 0}
+.hero .botones{margin-top:var(--espacio-2)}
+.diedro{display:flex;gap:var(--espacio-4);align-items:center;margin-top:var(--espacio-5);flex-wrap:wrap}
+.diedro pre{font-size:var(--texto-xs);line-height:1.15;color:var(--color-texto)}
+
+/* ---------- plano de conjunto ---------- */
+.conjunto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--espacio-6);align-items:start}
+.conjunto h3,.bloque-t{font-family:var(--fuente-mono);font-size:var(--texto-sm);font-weight:var(--peso-mono-fuerte);letter-spacing:var(--tracking-etiqueta-industrial);text-transform:uppercase;margin-bottom:var(--espacio-3)}
+.buses{font-size:var(--ascii-arte);line-height:var(--ascii-arte-fila);white-space:pre;overflow:hidden}
+.buses .globo{font-weight:var(--peso-mono-fuerte)}
+.buses .globo .pos{color:var(--senal-texto);background:var(--senal-relleno)}
+.buses .eti{color:var(--color-texto-suave)}
+.pos{font-family:var(--fuente-mono);font-weight:var(--peso-mono-fuerte);color:var(--senal-texto);background:var(--senal-relleno)}
+
+.tabla{width:100%;border-collapse:collapse;font-size:var(--texto-sm)}
+.tabla th{font-family:var(--fuente-mono);font-weight:var(--peso-mono);text-align:left;font-size:var(--texto-xs);letter-spacing:var(--tracking-etiqueta-industrial);text-transform:uppercase;color:var(--color-texto-suave)}
+.tabla th,.tabla td{position:relative;padding:var(--espacio-3) var(--espacio-3) var(--espacio-3) 0;vertical-align:top}
+.tabla tr>*::before{content:var(--linea-h);position:absolute;left:0;right:0;top:calc(var(--ascii-marco) / -2);overflow:hidden;white-space:nowrap;font-family:var(--fuente-mono);font-size:var(--ascii-marco);line-height:1;color:var(--color-decoracion);pointer-events:none}
+.tabla tbody tr:hover td{background:var(--color-acento);color:var(--color-sobre-acento)}
+.tabla tbody tr:hover td *{color:var(--color-sobre-acento)}
+.tabla .m{font-family:var(--fuente-mono);color:var(--color-texto-suave);font-size:var(--texto-xs)}
+.tabla a{font-weight:var(--peso-texto-medio)}
+.tabla .c{font-family:var(--fuente-mono);white-space:nowrap}
+
+/* ---------- detalles (fichas de proyecto) ---------- */
+.detalles{margin-top:var(--espacio-7);row-gap:var(--espacio-7)}
+.pieza{grid-column:span 6;display:flex;flex-direction:column;gap:var(--espacio-4)}
+.pieza--ancha{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--espacio-4) var(--espacio-6);align-items:start}
+.pieza--ancha.espejo{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.pieza--ancha.espejo .dibujo{order:2}
+.pieza--5{grid-column:span 5}.pieza--7{grid-column:span 7}
+.pieza--tira{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--espacio-4) var(--espacio-6);align-items:center}
+.pieza-cab{display:flex;flex-wrap:wrap;gap:var(--espacio-1) var(--espacio-3);align-items:baseline}
+.pieza h3{overflow-wrap:break-word;hyphens:auto;font-family:var(--fuente-rotulo);font-weight:var(--peso-titular);font-size:var(--texto-xl);line-height:var(--interlineado-titular);letter-spacing:var(--tracking-titular)}
+.pieza--chica h3{font-size:var(--texto-lg)}
+.pieza .funcion{font-weight:var(--peso-texto-medio);font-size:var(--texto-md);line-height:var(--interlineado-subtitulo);max-width:var(--medida-ficha);margin-top:var(--espacio-2)}
+.pieza--chica .funcion{font-size:var(--texto-base)}
+.vinetas{display:grid;gap:var(--espacio-2);max-width:var(--medida-ficha);grid-template-columns:minmax(0,1fr)}
+.vinetas li{padding-left:2.2ch;position:relative}
+.vinetas li::before{content:"─›";position:absolute;left:0;font-family:var(--fuente-mono);color:var(--color-texto-suave)}
+.dibujo pre{font-size:var(--ascii-arte);line-height:var(--ascii-arte-fila);white-space:pre;overflow:hidden}
+.dibujo figcaption{margin-top:var(--espacio-2)}
+.dibujo .x{background:var(--color-senal);color:var(--color-sobre-senal)}
+.dibujo .r{color:var(--senal-texto);background:var(--senal-relleno)}
+.datos{font-family:var(--fuente-mono);font-size:var(--texto-sm);display:grid;gap:var(--espacio-1);max-width:var(--medida-ficha);grid-template-columns:minmax(0,1fr)}
+.datos div{min-width:0;display:flex;gap:var(--espacio-1);align-items:baseline}
+.datos dt{white-space:nowrap;color:var(--color-texto-suave);letter-spacing:var(--tracking-etiqueta-industrial)}
+.datos .puntos{flex:1 1 0;min-width:2ch;overflow:hidden;white-space:nowrap;color:var(--color-decoracion)}
+.datos dd{text-align:right;text-transform:uppercase;max-width:65%}
+
+/* ---------- revisiones, materiales, notas ---------- */
+.rev-zona{align-items:start}
+.rev-zona>.ventana:first-child{grid-column:span 8}
+.rev-zona>.lado{grid-column:span 4;display:grid;gap:var(--hueco-rejilla)}
+.tabla .letra{font-family:var(--fuente-mono);font-weight:var(--peso-mono-fuerte);font-size:var(--texto-base)}
+.tabla .sub{display:block;color:var(--color-texto-suave);font-size:var(--texto-sm)}
+.materiales{display:grid;gap:var(--espacio-3);font-size:var(--texto-sm)}
+.materiales dt{font-family:var(--fuente-mono);font-size:var(--texto-xs);letter-spacing:var(--tracking-etiqueta-industrial);text-transform:uppercase;color:var(--color-texto-suave)}
+.notas{margin-top:var(--hueco-rejilla)}
+.notas ol{margin:0;padding:0;list-style:none;columns:2;column-gap:var(--espacio-7);counter-reset:n}
+.notas li{break-inside:avoid;display:grid;grid-template-columns:4ch minmax(0,1fr);padding:var(--espacio-2) 0;counter-increment:n}
+.notas li::before{content:counter(n, decimal-leading-zero) ".";font-family:var(--fuente-mono);font-size:var(--texto-sm);color:var(--color-texto-suave)}
+.notas .m{font-family:var(--fuente-mono);font-size:var(--texto-xs);color:var(--color-texto-suave)}
+
+/* ---------- contacto: el cajetín ---------- */
+.contacto-zona{align-items:end}
+.frase{grid-column:span 4;font-size:var(--texto-md);font-weight:var(--peso-texto-medio);line-height:var(--interlineado-subtitulo)}
+.contacto-zona>.ventana{grid-column:span 8}
+.cajetin{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font-family:var(--fuente-mono)}
+.celda{position:relative;padding:var(--espacio-3) var(--espacio-3) var(--espacio-3) var(--espacio-4);min-width:0}
+.celda::before{content:var(--linea-h);position:absolute;left:0;right:0;top:calc(var(--ascii-marco) / -2);overflow:hidden;white-space:nowrap;font-size:var(--ascii-marco);line-height:1;color:var(--color-texto)}
+.celda::after{content:var(--linea-v);white-space:pre;position:absolute;left:0;top:0;bottom:0;overflow:hidden;font-size:var(--ascii-marco);line-height:1.1;color:var(--color-texto)}
+.celda .etq{display:block;margin-bottom:var(--espacio-1)}
+.celda .v{font-size:var(--texto-sm);overflow-wrap:anywhere}
+.celda a.v{font-weight:var(--peso-mono-fuerte)}
+.celda a.v:hover{background:var(--color-acento);color:var(--color-sobre-acento)}
+.celda--titulo .v{font-family:var(--fuente-rotulo);font-weight:var(--peso-titular);font-size:var(--texto-md);line-height:var(--interlineado-titular)}
+.s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}.s1{grid-column:span 1}
+.celda pre{font-size:var(--texto-xs);line-height:1.15}
+.eof{margin-top:var(--espacio-8)}
+.eof .n{font-weight:var(--peso-mono-fuerte)}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--espacio-2);font-family:var(--fuente-mono);font-size:var(--texto-xs);background:var(--color-fondo);padding:var(--espacio-2);color:var(--color-texto-suave)}
+
+/* V5: capa de la S */
+#capa-s{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+#capa-s[hidden]{display:none}
+#capa-s pre{font-size:var(--ascii-titular);line-height:var(--ascii-titular);font-weight:var(--peso-mono-fuerte)}
+#capa-s .p{background:var(--color-bloque);color:var(--color-sobre-bloque)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- móvil ---------- */
+@media (max-width:1100px){
+  .conjunto{grid-template-columns:1fr}
+  .rev-zona>.ventana:first-child,.rev-zona>.lado{grid-column:1/-1}
+  .rev-zona>.lado{grid-template-columns:1fr 1fr}
+  .frase,.contacto-zona>.ventana{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .cab-id span{display:none}
+  .nav{order:3;width:100%}
+  .ajustes{order:4;width:100%}
+  .hoja{margin-top:var(--espacio-2)}
+  .lienzo{padding:var(--espacio-5) var(--espacio-3) var(--espacio-8)}
+  .rejilla,.hero{grid-template-columns:minmax(0,1fr)}
+  .rejilla>*,.hero>*{grid-column:1/-1!important;grid-row:auto!important}
+  .hero .ventana{margin-top:0;justify-self:stretch}
+  .hueco-objeto{justify-self:center}
+  .pieza--ancha,.pieza--ancha.espejo,.pieza--tira{grid-template-columns:minmax(0,1fr)}
+  .pieza--ancha.espejo .dibujo{order:0}
+  .rev-zona>.lado{grid-template-columns:1fr}
+  .notas ol{columns:1}
+  .tabla,.tabla tbody{display:block;width:100%}
+  .tabla thead{display:none}
+  .tabla tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--espacio-3);position:relative;padding:var(--espacio-2) 0}
+  .tabla tr::before{content:var(--linea-h);position:absolute;left:0;right:0;top:calc(var(--ascii-marco) / -2);overflow:hidden;white-space:nowrap;font-family:var(--fuente-mono);font-size:var(--ascii-marco);line-height:1;color:var(--color-decoracion)}
+  .tabla td{padding:var(--espacio-1) 0}
+  .tabla td::before{content:none!important}
+  .tabla td:nth-child(n+3){grid-column:2}
+  .cajetin{grid-template-columns:1fr 1fr}
+  .cajetin .s6,.cajetin .s4,.cajetin .s3{grid-column:span 2}
+  .cajetin .s2,.cajetin .s1{grid-column:span 1}
+  .datos dd{max-width:60%}
+  .tira-v{width:2ch}
+  .pieza h3{font-size:var(--texto-lg)}
+  .hero h1{font-size:var(--texto-xl)}
+  .pieza>*,.pieza--ancha>*>*{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .luz{animation:none}
+  .escribe{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cab">
+  <div class="cab-fila">
+    <div class="cab-id">SSF <span>· hoja 1/1 · esc. 1:1 · sistema europeo</span></div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#proyectos" data-nav="proyectos"><span class="z" data-zona-de="proyectos"></span> proyectos</a>
+      <a href="#trayectoria" data-nav="trayectoria"><span class="z" data-zona-de="trayectoria"></span> formación</a>
+      <a href="#contacto" data-nav="contacto"><span class="z" data-zona-de="contacto"></span> contacto</a>
+    </nav>
+    <div class="ajustes" role="group" aria-label="Cómo se invierte la página">
+      <span class="etq">modo</span>
+      <button type="button" data-modo="color" aria-pressed="true">color</button>
+      <button type="button" data-modo="negativo" aria-pressed="false">negativo</button>
+      <span class="etq">anim.</span>
+      <button type="button" data-anim="v4" aria-pressed="true" title="Cascada">V4</button>
+      <button type="button" data-anim="v5" aria-pressed="false" title="La S que gira">V5</button>
+      <button type="button" data-anim="v3" aria-pressed="false" title="Selección">V3</button>
+    </div>
+    <button type="button" class="invertir" id="invertir"><span aria-hidden="true">( </span>invertir ◐<span aria-hidden="true"> )</span></button>
+  </div>
+  <div class="cab-regla" aria-hidden="true"><span class="relleno" data-c="═"></span></div>
+</header>
+
+<div class="hoja">
+  <div class="esquina" aria-hidden="true">┌</div>
+  <div class="tira tira-h" id="tira-arriba" aria-hidden="true"></div>
+  <div class="esquina" aria-hidden="true">┐</div>
+  <div class="tira tira-v" id="tira-izq" aria-hidden="true"></div>
+
+  <main class="lienzo" id="principal">
+    <pre id="campo" aria-hidden="true"></pre>
+
+    <!-- ============ HERO: vista principal ============ -->
+    <section class="hero" id="hero" aria-labelledby="nombre">
+      <div class="rotulo-zona">
+        <div class="cota" aria-hidden="true"><span>|◀</span><span class="relleno" data-c="─"></span><span id="cota-rotulo">vista principal</span><span class="relleno" data-c="─"></span><span>▶|</span></div>
+        <div class="rotulo" data-ascii="SAMUEL|SAN JOSÉ|FAULÍN" data-texto="RMIMON·OPENMP·MPI·CUDA·D3.JS·JWT·JUNIT·POSIX·ARTE·EN·TEXTO·" data-tam="--ascii-rotulo" data-clase="n" data-peso="900" data-alto="0.56" aria-hidden="true"></div>
+      </div>
+      <div class="hueco-objeto" data-objeto aria-hidden="true"></div>
+      <div class="ventana res" data-marco data-etiqueta="VISTA 01">
+        <p class="etq">Hoja 1/1 · vista principal · <span data-zona-de="hero"></span></p>
+        <h1 id="nombre">Samuel San José Faulín</h1>
+        <p class="label">Estudiante de Ingeniería Informática</p>
+        <p class="resumen">Estudio el último curso de Ingeniería Informática en la Universidad de Valladolid y este año estoy de intercambio en la FIB-UPC. Me interesan la ciberseguridad y la computación de alto rendimiento. Organizo CTF en la asociación Sugus y he paralelizado simulaciones con OpenMP, MPI y CUDA.</p>
+        <p class="donde"><span class="luz" aria-hidden="true">●</span> Barcelona · curso 2026-27</p>
+        <div class="botones">
+          <a class="boton boton--lleno" href="mailto:samuel.san-jose23@estudiantes.uva.es"><span aria-hidden="true">( </span>escribirme →<span aria-hidden="true"> )</span></a>
+          <a class="boton" href="https://github.com/ssanjo"><span aria-hidden="true">( </span>github<span aria-hidden="true"> )</span></a>
+          <a class="boton" href="cv.pdf"><span aria-hidden="true">( </span>cv.pdf<span aria-hidden="true"> )</span></a>
+          <a class="boton" href="https://www.linkedin.com/in/samuel-san-josé-faulín-73a38936b/"><span aria-hidden="true">( </span>linkedin<span aria-hidden="true"> )</span></a>
+        </div>
+        <div class="diedro">
+<pre aria-hidden="true">+-._          .-"""-.
+|   `-._     /  .-.  \
+|-·-·-·-|-·-|-·(   )·-|
+|    _.-'    \  '-'  /
++-.-'         '-...-'</pre>
+          <p class="etq">Sistema europeo<br>primer diedro</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 · PROYECTOS ============ -->
+    <section class="seccion" id="proyectos" aria-labelledby="t-proyectos">
+      <div class="regla" aria-hidden="true"><span>+== </span><span class="n">01</span><span> · plano de conjunto y lista de piezas · zona <span data-zona-de="proyectos"></span> </span><span class="relleno" data-c="----+----|"></span><span>+</span></div>
+      <h2 class="sr" id="t-proyectos">Proyectos</h2>
+      <div class="titular-ascii" data-ascii="PROYECTOS" data-texto="PROYECTOS·" data-tam="--ascii-titular" data-clase="p" data-peso="900" aria-hidden="true"></div>
+
+      <div class="ventana" data-marco data-etiqueta="CONJUNTO">
+        <div class="conjunto">
+          <div>
+            <h3>Plano de conjunto</h3>
+            <pre class="buses" id="buses" aria-hidden="true"></pre>
+            <p class="etq" style="margin-top:var(--espacio-3)">Las líneas unen las piezas que comparten tecnología</p>
+          </div>
+          <div>
+            <h3>Lista de piezas</h3>
+            <table class="tabla" id="bom">
+              <thead><tr><th scope="col">Pos.</th><th scope="col">Denominación</th><th scope="col">Función</th><th scope="col">Material</th></tr></thead>
+              <tbody>
+                <tr data-pos="01"><td class="c"><span class="pos">01</span></td><td><a href="#p01">RMImon</a></td><td>Reto CTF de dos niveles con Java RMI para la 47CON de Sugus.</td><td class="m">Java 21 · Java RMI · Gradle · Docker · ProGuard</td></tr>
+                <tr data-pos="02"><td class="c"><span class="pos">02</span></td><td><a href="#p02">Computación paralela</a></td><td>Simulación de apagones en cascada paralelizada con OpenMP, MPI y CUDA.</td><td class="m">C · OpenMP · MPI · CUDA</td></tr>
+                <tr data-pos="03"><td class="c"><span class="pos">03</span></td><td><a href="#p03">Movilidad urbana</a></td><td>Dashboard de movilidad municipal en España con datos abiertos.</td><td class="m">JavaScript · D3.js · Python · pandas</td></tr>
+                <tr data-pos="04"><td class="c"><span class="pos">04</span></td><td><a href="#p04">Drafty</a></td><td>Web de competiciones deportivas en equipo.</td><td class="m">Java EE · JSP · MariaDB · JWT</td></tr>
+                <tr data-pos="05"><td class="c"><span class="pos">05</span></td><td><a href="#p05">EcoRideSharing</a></td><td>Modelo de parkings con cargadores y vehículos.</td><td class="m">Java · JUnit · Maven</td></tr>
+                <tr data-pos="06"><td class="c"><span class="pos">06</span></td><td><a href="#p06">UVash</a></td><td>Shell de Unix en C.</td><td class="m">C · POSIX</td></tr>
+                <tr data-pos="07"><td class="c"><span class="pos">07</span></td><td><a href="#p07">Arte en texto con confianza</a></td><td>Conversor de imágenes a arte ASCII que elige cada carácter por su forma.</td><td class="m">TypeScript · React · Web Worker · Vitest · Playwright</td></tr>
+                <tr data-pos="08"><td class="c"><span class="pos">08</span></td><td><a href="#p08">diseno-con-ia</a></td><td>Plugin de Claude Code para diseñar una web en ocho fases con agentes aislados.</td><td class="m">Claude Code · Agentes de IA · Node.js · Playwright</td></tr>
+                <tr data-pos="09"><td class="c"><span class="pos">09</span></td><td><a href="#p09">Portfolio</a></td><td>Esta web y el CV en PDF, generados desde un único perfil.json.</td><td class="m">React · Vite · TypeScript · CSS Modules · Playwright</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="rejilla detalles">
+        <!-- 01 RMImon -->
+        <article class="pieza pieza--ancha ventana res" id="p01" data-pos="01" data-marco data-etiqueta="DETALLE 01 · ESC 2:1" aria-labelledby="h01">
+          <figure class="dibujo" role="img" aria-label="Esquema de RMImon: el cliente ofuscado envía un objeto RMI serializado y el servidor lo deserializa confiando en él.">
+<pre aria-hidden="true">CLIENTE (ofuscado)     SERVIDOR
++------------+         +------------+
+| ProGuard   | objeto  | readObject |
+| VMProtect  | ------> | confía     |
++------------+   RMI   +------------+
+   <span class="r">ac ed 00 05</span> 73 72 00 0f ..sr..
+
+A -·-·-·-·-·-·-·-·-·-·-·-·-·-·-·-·- A
+reto -> nonce (un uso, caduca)
+     -> token HMAC revocable
+nivel 01 o-----------------o nivel 02</pre>
+            <figcaption class="etq">Corte A-A · objeto serializado</figcaption>
+          </figure>
+          <div class="vinetas-col" style="display:grid;gap:var(--espacio-4)">
+            <div class="pieza-cab"><span class="pos">01</span><span class="etq">Detalle 01 · zona <span data-zona-de="p01"></span></span><span class="luz" aria-hidden="true">●</span></div>
+            <div><h3 id="h01">RMImon</h3><p class="funcion">Reto CTF de dos niveles con Java RMI para la 47CON de Sugus.</p></div>
+            <ul class="vinetas">
+              <li>Diseñé un reto CTF de dos niveles en el que el servidor se fía de los objetos RMI serializados que le manda el cliente.</li>
+              <li>Implementé autenticación por reto-respuesta con nonce de un solo uso y caducidad, y tokens HMAC revocables.</li>
+              <li>Protegí el cliente con cifrado, anti-debug y ofuscación con ProGuard y VMProtect.</li>
+            </ul>
+            <dl class="datos">
+              <div><dt>MODELO</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>RMImon</dd></div>
+              <div><dt>ORIGEN</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Sugus</dd></div>
+              <div><dt>AUTORÍA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Individual</dd></div>
+              <div><dt>FECHA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>2026</dd></div>
+              <div><dt>MÓDULOS</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Java 21 · Java RMI · Gradle · Docker · ProGuard</dd></div>
+            </dl>
+            <div class="botones"><a class="boton boton--lleno" href="https://github.com/ssanjo/RMImon"><span aria-hidden="true">( </span>abrir el repositorio →<span aria-hidden="true"> )</span></a></div>
+          </div>
+        </article>
+
+        <!-- 02 Computación paralela -->
+        <article class="pieza pieza--ancha espejo ventana res" id="p02" data-pos="02" data-marco data-etiqueta="DETALLE 02 · ESC 1:1 000 000" aria-labelledby="h02">
+          <figure class="dibujo" role="img" aria-label="Red de estaciones con nodos caídos en rojo y barras de speedup: OpenMP 4,1×, MPI 3,7× y CUDA 29× frente a la secuencial.">
+<pre aria-hidden="true">o--o--o--o--<span class="x">x</span>--o--o--o   1 000 000
+|  |  |  |  |  |  |  |   estaciones
+o--o--<span class="x">x</span>--<span class="x">x</span>--<span class="x">x</span>--o--o--o
+|  |  |  |  |  |  |  |   <span class="x">x</span> caída
+o--o--o--<span class="x">x</span>--o--o--o--o
+
+secuencial  #                    1,0×
+OpenMP      ###                  4,1×
+MPI         ###                  3,7×
+CUDA        ####################  29×
+            Ryzen 5 5600 · RTX 2060</pre>
+            <figcaption class="etq">Speedup frente a la versión secuencial</figcaption>
+          </figure>
+          <div style="display:grid;gap:var(--espacio-4)">
+            <div class="pieza-cab"><span class="pos">02</span><span class="etq">Detalle 02 · zona <span data-zona-de="p02"></span></span><span class="luz" aria-hidden="true">●</span></div>
+            <div><h3 id="h02">Computación paralela</h3><p class="funcion">Simulación de apagones en cascada paralelizada con OpenMP, MPI y CUDA.</p></div>
+            <ul class="vinetas">
+              <li>Paralelicé una simulación de apagones en cascada sobre una red de un millón de estaciones con OpenMP, MPI y CUDA: speedups de 4,1×, 3,7× y 29× frente a la secuencial (Ryzen 5 5600 y RTX 2060).</li>
+              <li>Solapé comunicación y cálculo en MPI con halos Isend/Irecv, y reduje la contención en CUDA con reducciones en memoria compartida.</li>
+              <li>Verifiqué con un script que las tres versiones dan el mismo resultado que la secuencial.</li>
+            </ul>
+            <dl class="datos">
+              <div><dt>MODELO</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Computación paralela</dd></div>
+              <div><dt>ORIGEN</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Universidad de Valladolid</dd></div>
+              <div><dt>AUTORÍA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Individual, sobre el código base de los profesores</dd></div>
+              <div><dt>FECHA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>marzo-mayo 2026</dd></div>
+              <div><dt>MÓDULOS</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>C · OpenMP · MPI · CUDA</dd></div>
+            </dl>
+            <div class="botones"><a class="boton boton--lleno" href="https://github.com/ssanjo/computacion-paralela-uva"><span aria-hidden="true">( </span>abrir el repositorio →<span aria-hidden="true"> )</span></a></div>
+          </div>
+        </article>
+
+        <!-- 03 Movilidad -->
+        <article class="pieza ventana res" id="p03" data-pos="03" data-marco data-etiqueta="DETALLE 03" aria-labelledby="h03">
+          <div class="pieza-cab"><span class="pos">03</span><span class="etq">Detalle 03 · zona <span data-zona-de="p03"></span></span><span class="luz" aria-hidden="true">●</span></div>
+          <div><h3 id="h03">Movilidad urbana</h3><p class="funcion">Dashboard de movilidad municipal en España con datos abiertos.</p></div>
+          <figure class="dibujo" role="img" aria-label="Diagrama de cuerdas en caracteres y el pipeline que reduce 129 MB de datos diarios a 668 KB.">
+<pre aria-hidden="true">        .-'''''''-.
+     o'             'o
+   /   \           /   \
+  o-----\---------/-----o
+  |      \       /      |
+  o-------\-----/-------o
+   \       \   /       /
+     o.     \ /     .o
+        '-.. X ..-'
+129 MB --- pipeline ---> 668 KB</pre>
+            <figcaption class="etq">Mapa · cuerdas · serie · comparación</figcaption>
+          </figure>
+          <ul class="vinetas">
+            <li>Desarrollé un dashboard de movilidad municipal en España (2020-2021) con D3.js y cuatro vistas enlazadas: mapa, diagrama de cuerdas, serie temporal y comparación por comunidad.</li>
+            <li>Construí en Python el pipeline que cruza datos abiertos del MITMA, el INE y el IGN, y reduje 129 MB de datos diarios a 668 KB.</li>
+          </ul>
+          <dl class="datos">
+            <div><dt>ORIGEN</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Universidad de Valladolid</dd></div>
+            <div><dt>AUTORÍA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Individual</dd></div>
+            <div><dt>MÓDULOS</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>JavaScript · D3.js · Python · pandas</dd></div>
+          </dl>
+          <div class="botones"><a class="boton" href="https://github.com/ssanjo/movilidad-urbana-desi"><span aria-hidden="true">( </span>abrir el repositorio →<span aria-hidden="true"> )</span></a></div>
+        </article>
+
+        <!-- 04 Drafty -->
+        <article class="pieza ventana res" id="p04" data-pos="04" data-marco data-etiqueta="DETALLE 04" aria-labelledby="h04">
+          <div class="pieza-cab"><span class="pos">04</span><span class="etq">Detalle 04 · zona <span data-zona-de="p04"></span></span><span class="luz" aria-hidden="true">●</span></div>
+          <div><h3 id="h04">Drafty</h3><p class="funcion">Web de competiciones deportivas en equipo.</p></div>
+          <figure class="dibujo" role="img" aria-label="Flujo de Drafty: el navegador inicia sesión, recibe un JWT en una cookie HttpOnly y SameSite, y la capa de datos consulta MariaDB con consultas preparadas.">
+<pre aria-hidden="true">navegador              servidor
+  | -- POST login -----> |
+  | &lt;- Set-Cookie: jwt   |
+  |    HttpOnly; SameSite |
+  | -- petición+cookie > |--> DAO
+                              |
+          consultas preparadas
+                              v
+                           MariaDB
+4.800 / 9.200 líneas [#####.....]</pre>
+            <figcaption class="etq">Sesión y capa de datos</figcaption>
+          </figure>
+          <ul class="vinetas">
+            <li>Implementé la autenticación con JWT en cookies HttpOnly y SameSite.</li>
+            <li>Desarrollé la capa de datos con DAO y consultas preparadas: unas 4.800 de las 9.200 líneas del proyecto.</li>
+          </ul>
+          <dl class="datos">
+            <div><dt>ORIGEN</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Universidad de Valladolid</dd></div>
+            <div><dt>AUTORÍA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Equipo de 4</dd></div>
+            <div><dt>FECHA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>2025</dd></div>
+            <div><dt>MÓDULOS</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Java EE · JSP · MariaDB · JWT</dd></div>
+          </dl>
+          <div class="botones"><a class="boton" href="https://github.com/ssanjo/Drafty"><span aria-hidden="true">( </span>abrir el repositorio →<span aria-hidden="true"> )</span></a></div>
+        </article>
+
+        <!-- 05 EcoRideSharing -->
+        <article class="pieza pieza--5 pieza--chica ventana res" id="p05" data-pos="05" data-marco data-etiqueta="DET. 05" aria-labelledby="h05">
+          <div class="pieza-cab"><span class="pos">05</span><span class="etq">Detalle 05 · zona <span data-zona-de="p05"></span></span><span class="luz" aria-hidden="true">●</span></div>
+          <div><h3 id="h05">EcoRideSharing</h3><p class="funcion">Modelo de parkings con cargadores y vehículos.</p></div>
+          <figure class="dibujo" role="img" aria-label="Plano de plazas y cargadores, y barras de líneas: unas 2.480 de código y 4.760 de tests.">
+<pre aria-hidden="true"> [P][P][C][C][P][P][C]  P plaza
+                        C cargador
+ código  ##########           2.480
+ tests   ###################  4.760</pre>
+          </figure>
+          <ul class="vinetas"><li>Modelé parkings con plazas, cargadores y una jerarquía de vehículos, con unas 2.480 líneas cubiertas por 4.760 de tests JUnit.</li></ul>
+          <p class="etq">En pareja · 2025 · Java · JUnit · Maven</p>
+          <div class="botones"><a class="boton" href="https://github.com/ssanjo/entrega2-mirdelb-samsanj"><span aria-hidden="true">( </span>repositorio →<span aria-hidden="true"> )</span></a></div>
+        </article>
+
+        <!-- 06 UVash -->
+        <article class="pieza pieza--7 pieza--chica ventana res" id="p06" data-pos="06" data-marco data-etiqueta="DET. 06" aria-labelledby="h06">
+          <div class="pieza-cab"><span class="pos">06</span><span class="etq">Detalle 06 · zona <span data-zona-de="p06"></span></span><span class="luz" aria-hidden="true">●</span></div>
+          <div><h3 id="h06">UVash</h3><p class="funcion">Shell de Unix en C.</p></div>
+          <figure class="dibujo" role="img" aria-label="Esquema de la shell: una orden con redirección y dos en paralelo, que se lanzan con fork y execvp y se esperan con wait.">
+<pre aria-hidden="true"> &gt; ls -l &gt; lista.txt
+ &gt; sort a.txt &amp; wc -l b.txt &amp;
+             fork()
+           +---+---+
+        execvp   execvp
+           +-wait()+</pre>
+          </figure>
+          <ul class="vinetas"><li>Implementé una shell con modo por lotes, redirección y ejecución en paralelo con fork(), execvp() y wait().</li></ul>
+          <p class="etq">Individual · marzo 2025 · C · POSIX</p>
+          <div class="botones"><a class="boton" href="https://github.com/ssanjo/ESO"><span aria-hidden="true">( </span>repositorio →<span aria-hidden="true"> )</span></a></div>
+        </article>
+
+        <!-- 07 Arte en texto -->
+        <article class="pieza pieza--7 ventana res" id="p07" data-pos="07" data-marco data-etiqueta="DETALLE 07" aria-labelledby="h07">
+          <div class="pieza-cab"><span class="pos">07</span><span class="etq">Detalle 07 · zona <span data-zona-de="p07"></span></span><span class="luz" aria-hidden="true">●</span></div>
+          <div><h3 id="h07">Arte en texto con confianza</h3><p class="funcion">Conversor de imágenes a arte ASCII que elige cada carácter por su forma.</p></div>
+          <figure class="dibujo" role="img" aria-label="Una esfera sombreada con caracteres y la comparación de SSIM: 0,770 por forma frente a 0,750 de la rampa de grises.">
+            <pre aria-hidden="true" id="esfera"></pre>
+<pre aria-hidden="true"> SSIM
+ forma  0,770  ###################
+ rampa  0,750  ##################</pre>
+          </figure>
+          <ul class="vinetas">
+            <li>Desarrollé un conversor de imágenes a arte ASCII que elige cada carácter por su forma, comparando cada celda con los 95 glifos ASCII.</li>
+            <li>Medí 10 estilos con SSIM y ECM sobre reconstrucciones desenfocadas. «Por forma» es el mejor en las 7 imágenes de prueba: SSIM de 0,770 frente a 0,750 de la rampa de grises.</li>
+            <li>Porté a React y TypeScript un prototipo mío de una sola página, con el cálculo en un Web Worker.</li>
+          </ul>
+          <dl class="datos">
+            <div><dt>AUTORÍA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>Personal, en curso</dd></div>
+            <div><dt>FECHA</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>2026</dd></div>
+            <div><dt>MÓDULOS</dt><span class="puntos" data-c="." aria-hidden="true"></span><dd>TypeScript · React · Web Worker · Vitest · Playwright</dd></div>
+          </dl>
+          <div class="botones"><a class="boton" href="https://github.com/ssanjo/arte-texto-confianza"><span aria-hidden="true">( </span>abrir el repositorio →<span aria-hidden="true"> )</span></a></div>
+        </article>
+
+        <!-- 08 diseno-con-ia -->
+        <article class="pieza pieza--5 ventana res" id="p08" data-pos="08" data-marco data-etiqueta="DETALLE 08" aria-labelledby="h08">
+          <div class="pieza-cab"><span class="pos">08</span><span class="etq">Detalle 08 · zona <span data-zona-de="p08"></span></span><span class="luz" aria-hidden="true">●</span></div>
+          <div><h3 id="h08">diseno-con-ia</h3><p class="funcion">Plugin de Claude Code para diseñar una web en ocho fases con agentes aislados.</p></div>
+          <figure class="dibujo" role="img" aria-label="Ocho fases en cadena, cada una con un agente aislado.">
+<pre aria-hidden="true"> (1)-(2)-(3)-(4)-(5)-(6)-(7)-(8)
+  |   |   |   |   |   |   |   |
+ [a] [a] [a] [a] [a] [a] [a] [a]
+  a = un agente aislado por fase</pre>
+          </figure>
+          <ul class="vinetas">
+            <li>Diseñé un plugin de Claude Code que lleva el diseño de una web por ocho fases, cada una con un agente aislado que solo ve sus archivos.</li>
+            <li>Automaticé con Playwright las capturas de webs de referencia y la medición de sus fuentes, colores y movimiento.</li>
+            <li>Lo uso para diseñar este portfolio.</li>
+          </ul>
+          <p class="etq">Personal · 2026 · Claude Code · Agentes de IA · Node.js · Playwright</p>
+          <div class="botones"><a class="boton" href="https://github.com/ssanjo/diseno-con-ia"><span aria-hidden="true">( </span>repositorio →<span aria-hidden="true"> )</span></a></div>
+        </article>
+
+        <!-- 09 Portfolio -->
+        <article class="pieza pieza--tira pieza--chica ventana res" id="p09" data-pos="09" data-marco data-etiqueta="DET. 09" aria-labelledby="h09">
+          <div class="pieza-cab"><span class="pos">09</span><span class="luz" aria-hidden="true">●</span></div>
+          <div>
+            <h3 id="h09">Portfolio <span class="etq">· esta hoja · zona <span data-zona-de="p09"></span></span></h3>
+            <p class="funcion">Esta web y el CV en PDF, generados desde un único perfil.json.</p>
+            <ul class="vinetas" style="margin-top:var(--espacio-2)"><li>Genero la web y el CV en PDF a partir de un único perfil.json con el esquema JSON Resume.</li></ul>
+            <p class="etq" style="margin-top:var(--espacio-2)">Personal · 2026 · React · Vite · TypeScript · CSS Modules · Playwright</p>
+          </div>
+          <figure class="dibujo" role="img" aria-label="perfil.json genera la web y el CV en PDF.">
+<pre aria-hidden="true"> perfil.json --+--> web
+               +--> cv.pdf</pre>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 02 · FORMACIÓN Y EXPERIENCIA ============ -->
+    <section class="seccion" id="trayectoria" aria-labelledby="t-tray">
+      <div class="regla" aria-hidden="true"><span>+== </span><span class="n">02</span><span> · tabla de revisiones · zona <span data-zona-de="trayectoria"></span> </span><span class="relleno" data-c="----+----|"></span><span>+</span></div>
+      <h2 class="sr" id="t-tray">Formación y experiencia</h2>
+      <div class="titular-ascii" data-ascii="FORMACIÓN|Y EXPERIENCIA" data-texto="REVISIONES·" data-tam="--ascii-titular" data-clase="p" data-peso="900" aria-hidden="true"></div>
+
+      <div class="rejilla rev-zona">
+        <div class="ventana" data-marco data-etiqueta="REVISIONES">
+          <p class="bloque-t">Tabla de revisiones</p>
+          <table class="tabla">
+            <thead><tr><th scope="col">Rev.</th><th scope="col">Fecha</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+              <tr><td class="letra">G</td><td class="c">2026-27</td><td><strong>Intercambio SICUE · Ingeniería Informática</strong><span class="sub">FIB · Universitat Politècnica de Catalunya. Último curso.</span></td></tr>
+              <tr><td class="letra">F</td><td class="c">2026</td><td><strong>Docente en un campamento de robótica · Playcode</strong><span class="sub">Verano de 2026. Enseñé robótica a grupos de entre 6 y 16 años.</span></td></tr>
+              <tr><td class="letra">E</td><td class="c">25/26 —</td><td><strong>Vocal de actividades · Sugus, asociación de ciberseguridad de la UVa</strong><span class="sub">Diseñé RMImon, un reto con Java RMI para el CTF de la 47CON 2026, y ayudé a organizar el CTF y el evento.</span><span class="sub">Ayudé a montar, trasladar y documentar un servidor Proxmox cedido por la UVa para las actividades de la asociación, la investigación y los TFG (curso 25/26).</span></td></tr>
+              <tr><td class="letra">D</td><td class="c">2025-09</td><td><strong>Cajero reponedor · Alcampo</strong></td></tr>
+              <tr><td class="letra">C</td><td class="c">2024-26</td><td><strong>Profesor particular · Clases particulares</strong><span class="sub">Cursos 24/25 y 25/26. Di clases de Matemática Discreta y Fundamentos de Computación (1.º de Ingeniería Informática, UVa).</span><span class="sub">Di clases de matemáticas a un alumno de 12 años.</span></td></tr>
+              <tr><td class="letra">B</td><td class="c">2023-27</td><td><strong>Grado en Ingeniería Informática</strong><span class="sub">Universidad de Valladolid.</span></td></tr>
+              <tr><td class="letra">A</td><td class="c">—</td><td><strong>Ayudante · Frutería familiar</strong><span class="sub">Varios veranos.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lado">
+          <div class="ventana res" data-marco data-etiqueta="MATERIALES">
+            <p class="bloque-t">Especificación de materiales</p>
+            <dl class="materiales">
+              <div><dt>Lenguajes</dt><dd>Java · C · Python · JavaScript · SQL</dd></div>
+              <div><dt>Paralelismo y HPC</dt><dd>OpenMP · MPI · CUDA</dd></div>
+              <div><dt>Web y datos</dt><dd>Java EE (Servlets, JSP) · D3.js · pandas · MariaDB</dd></div>
+              <div><dt>Seguridad</dt><dd>Java RMI · JWT · bcrypt · ProGuard · CTF</dd></div>
+              <div><dt>Herramientas</dt><dd>Docker · Git · Gradle · Maven · JUnit · Linux · Proxmox</dd></div>
+            </dl>
+          </div>
+          <div class="ventana res" data-marco data-etiqueta="DATOS">
+            <p class="bloque-t">Datos complementarios</p>
+            <dl class="materiales">
+              <div><dt>Idiomas</dt><dd>Castellano, nativo · Inglés, B2 · Alemán, B1 (Goethe-Institut)</dd></div>
+              <div><dt>Títulos</dt><dd>Goethe-Zertifikat B1 (alemán), Goethe-Institut, 2022 · Certificado de participación en Locked Shields Partners' Run (Blue Team UVa), CCDCOE (OTAN), 2026</dd></div>
+              <div><dt>Intereses</dt><dd>Videojuegos competitivos: jugador y entrenador de equipos; primer puesto en la 4.ª división española de League of Legends (2024) · Juegos de mesa y de rol</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="ventana notas" data-marco data-etiqueta="NOTAS">
+        <p class="bloque-t">Notas generales · logros</p>
+        <ol>
+          <li><span>Primer puesto en la parte técnica de Locked Shields Partners' Run, con el equipo de la UVa y la Universidad de Zaragoza <span class="m">· CCDCOE (OTAN) · 2026-03-26</span></span></li>
+          <li><span>Clasificado para la final nacional del concurso de programación Ada Byron <span class="m">· en 2025 y 2026; en 2026, con el equipo «Sugus UVa»</span></span></li>
+          <li><span>Ganador del TPC3, Torneo de Programación de Comportamientos <span class="m">· Google Developer Group Universidad de Valladolid · 2026-03-13</span></span></li>
+          <li><span>Ganador del CTF de Sugus <span class="m">· en 2024 y 2025</span></span></li>
+          <li><span>Medalla de plata en la Olimpiada de Física (fase de Palencia) <span class="m">· 2023</span></span></li>
+          <li><span>Mención honorífica en la Olimpiada Matemática Española <span class="m">· RSME · 2023</span></span></li>
+          <li><span>7.º puesto en la Olimpiada Matemática Española (fase del distrito de la UVa) <span class="m">· RSME · 2022</span></span></li>
+          <li><span>Medalla de oro en la Olimpiada Matemática de 4.º de ESO de Castilla y León <span class="m">· 2021</span></span></li>
+          <li><span>Medalla de oro en la Olimpiada Matemática de 2.º de ESO de Palencia <span class="m">· 2019</span></span></li>
+          <li><span>Participante en ESTALMAT (estímulo del talento matemático) <span class="m">· 1.º y 2.º de ESO · 2019</span></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 03 · CONTACTO: cajetín ============ -->
+    <section class="seccion" id="contacto" aria-labelledby="t-contacto">
+      <div class="regla" aria-hidden="true"><span>+== </span><span class="n">03</span><span> · cajetín · zona <span data-zona-de="contacto"></span> </span><span class="relleno" data-c="----+----|"></span><span>+</span></div>
+      <h2 class="sr" id="t-contacto">Contacto</h2>
+      <div class="titular-ascii" data-ascii="ESCRÍBEME" data-texto="ESCRÍBEME·" data-tam="--ascii-titular" data-clase="p" data-peso="900" aria-hidden="true"></div>
+
+      <div class="rejilla contacto-zona">
+        <p class="frase ventana" data-marco data-pendiente>[pendiente: frase de contacto, 1-2 líneas]</p>
+        <div class="ventana" data-marco data-etiqueta="CAJETÍN">
+          <div class="cajetin">
+            <div class="celda celda--titulo s6"><span class="etq">Título</span><span class="v">Portfolio · Samuel San José Faulín</span></div>
+            <div class="celda s4"><span class="etq">Dibujado por</span><span class="v">Samuel San José Faulín · Estudiante de Ingeniería Informática</span></div>
+            <div class="celda s2"><span class="etq">Lugar</span><span class="v">Barcelona</span></div>
+            <div class="celda s3"><span class="etq">Correo · UVa</span><a class="v" href="mailto:samuel.san-jose23@estudiantes.uva.es">samuel.san-jose23@estudiantes.uva.es</a></div>
+            <div class="celda s3"><span class="etq">Correo · personal</span><a class="v" href="mailto:ssanjo15@gmail.com">ssanjo15@gmail.com</a></div>
+            <div class="celda s2"><span class="etq">GitHub</span><a class="v" href="https://github.com/ssanjo">ssanjo</a></div>
+            <div class="celda s2"><span class="etq">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/samuel-san-josé-faulín-73a38936b/">samuel-san-josé-faulín</a></div>
+            <div class="celda s2"><span class="etq">CV</span><a class="v" href="cv.pdf">cv.pdf</a></div>
+            <div class="celda s1"><span class="etq">Escala</span><span class="v">1:1</span></div>
+            <div class="celda s1"><span class="etq">Hoja</span><span class="v">1/1</span></div>
+            <div class="celda s2"><span class="etq">Sistema</span>
+<pre aria-hidden="true">+-._      .-"-.
+|   |-·-·(  o  )
++-.-'     '-.-'</pre><span class="sr">Sistema europeo, primer diedro</span></div>
+            <div class="celda s2"><span class="etq">Rev.</span><span class="v">2026-12-04</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regla eof" aria-hidden="true"><span>+== </span><span class="n senal">EOF</span><span> </span><span class="relleno" data-c="="></span><span>+</span></div>
+      <p class="pie"><span>Samuel San José Faulín · Barcelona</span><span>hoja 1/1 · dibujada con caracteres</span></p>
+    </section>
+  </main>
+
+  <div class="tira tira-v" id="tira-der" aria-hidden="true"></div>
+  <div class="esquina" aria-hidden="true">└</div>
+  <div class="tira tira-h" id="tira-abajo" aria-hidden="true"></div>
+  <div class="esquina" aria-hidden="true">┘</div>
+</div>
+
+<div id="capa-s" hidden aria-hidden="true"><pre></pre></div>
+
+<script>
+(() => {
+  const R = document.documentElement, $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const tok = n => getComputedStyle(R).getPropertyValue(n).trim();
+  const ms = n => { const v = tok(n); return v.endsWith('ms') ? parseFloat(v) : (parseFloat(v) * 1000 || 0); };
+  const px = n => parseFloat(tok(n));
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const medidas = {};
+  function anchoCelda(p) {
+    if (medidas[p]) return medidas[p];
+    const s = document.createElement('span');
+    s.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-family:var(--fuente-mono);font-size:' + p + 'px';
+    s.textContent = 'M'.repeat(200); document.body.appendChild(s);
+    const w = s.getBoundingClientRect().width / 200; s.remove(); return (medidas[p] = w);
+  }
+  const L = $('.lienzo');
+
+  /* ---------- rellenos de una línea ---------- */
+  function rellenos() { $$('[data-c]').forEach(e => { e.textContent = e.dataset.c.repeat(Math.ceil(600 / e.dataset.c.length)); }); }
+
+  /* ---------- tema e invertir ---------- */
+  const sisOscuro = matchMedia('(prefers-color-scheme: dark)');
+  try { const g = localStorage.getItem('tema'); if (g) R.dataset.tema = g; } catch (e) {}
+  const actual = () => R.dataset.tema || (sisOscuro.matches ? 'oscuro' : 'claro');
+  let anim = 'v4', ocupado = false;
+  function aplicar(t) { R.dataset.tema = t; try { localStorage.setItem('tema', t); } catch (e) {} }
+  $$('[data-modo]').forEach(b => b.addEventListener('click', () => { R.dataset.invertir = b.dataset.modo; $$('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+  $$('[data-anim]').forEach(b => b.addEventListener('click', () => { anim = b.dataset.anim; $$('[data-anim]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+
+  $('#invertir').addEventListener('click', async e => {
+    if (ocupado) return;
+    const nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    const b = e.currentTarget.getBoundingClientRect();
+    if (quieto.matches || (anim !== 'v5' && !document.startViewTransition)) { aplicar(nuevo); return; }
+    ocupado = true; setTimeout(() => (ocupado = false), ms('--invertir-bloqueo'));
+    if (anim === 'v5') return giraS(nuevo);
+    const vt = document.startViewTransition(() => aplicar(nuevo));
+    await vt.ready;
+    if (anim === 'v4') {
+      const x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      R.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: ms('--v4-duracion'), easing: tok('--v4-pasos'), pseudoElement: '::view-transition-new(root)' });
+    } else {
+      const filas = Math.ceil(innerHeight / px('--v3-alto-fila'));
+      R.animate({ clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] },
+        { duration: filas * ms('--v3-ms-por-fila'), easing: `steps(${filas})`, pseudoElement: '::view-transition-new(root)' });
+    }
+  });
+
+  function giraS(nuevo) {
+    const capa = $('#capa-s'), pre = capa.firstElementChild;
+    const p = px('--ascii-titular'), cw = anchoCelda(p);
+    const cols = Math.floor(Math.min(innerWidth, innerHeight * 0.9) * 0.8 / cw);
+    const { grid } = raster(['S'], cols, cw, p, Math.floor(innerHeight * 0.8 / p), 900);
+    pre.innerHTML = pintar(grid, 'S', 'p');
+    capa.hidden = false;
+    const ent = ms('--v5-entrada'), dur = ms('--v5-duracion');
+    capa.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ent, easing: tok('--pasos-desvanecer'), fill: 'forwards' });
+    pre.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], { duration: dur, delay: ent, easing: tok('--curva-giro'), fill: 'forwards' });
+    setTimeout(() => aplicar(nuevo), ent + ms('--v5-cambio-tema'));
+    setTimeout(() => { capa.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ent, easing: tok('--pasos-desvanecer'), fill: 'forwards' }).onfinish = () => { capa.hidden = true; pre.getAnimations().forEach(a => a.cancel()); }; }, ent + dur);
+  }
+
+  /* ---------- rasterizar texto en celdas ---------- */
+  function raster(lineas, cols, cw, rh, maxFilas, peso) {
+    const W = Math.max(1, Math.round(cols * cw)), fam = tok('--fuente-rotulo');
+    const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+    x.font = `${peso} 100px ${fam}`;
+    const maxw = Math.max(...lineas.map(l => x.measureText(l).width));
+    let F = 100 * W * 0.995 / maxw;
+    const alto = f => lineas.length * f + f * 0.2;
+    if (maxFilas && alto(F) > maxFilas * rh) F = maxFilas * rh / (lineas.length + 0.2);
+    const filas = Math.ceil(alto(F) / rh);
+    c.width = W; c.height = filas * rh;
+    x.font = `${peso} ${F}px ${fam}`; x.fillStyle = 'white';
+    lineas.forEach((l, i) => x.fillText(l, 0, F * 0.2 + i * F + F * 0.8));
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    const v = (px_, py) => d[(Math.min(c.height - 1, Math.floor(py)) * c.width + Math.min(W - 1, Math.floor(px_))) * 4];
+    const grid = [];
+    for (let r = 0; r < filas; r++) {
+      const fila = [];
+      for (let k = 0; k < cols; k++) {
+        const cx = k * cw + cw / 2, y0 = r * rh;
+        fila.push((v(cx, y0 + rh * .3) + v(cx, y0 + rh * .5) + v(cx, y0 + rh * .7)) / 3 > 110);
+      }
+      grid.push(fila);
+    }
+    // quitar filas vacías de abajo
+    while (grid.length && !grid[grid.length - 1].some(Boolean)) grid.pop();
+    return { grid };
+  }
+  function pintar(grid, texto, cls) {
+    let k = 0;
+    return grid.map(fila => {
+      let s = '', run = '', dentro = null;
+      const vaciar = () => { if (!run) return; s += dentro ? `<span class="${cls}">${esc(run)}</span>` : run; run = ''; };
+      fila.forEach(v => { if (v !== dentro) { vaciar(); dentro = v; } run += v ? texto[(k++) % texto.length] : ' '; });
+      vaciar(); return s.replace(/ +$/, '');
+    }).join('\n');
+  }
+  function asciis() {
+    $$('[data-ascii]').forEach(el => {
+      const p = px(el.dataset.tam), cw = anchoCelda(p);
+      const cols = Math.floor(el.clientWidth / cw);
+      const maxFilas = el.dataset.alto ? Math.floor(innerHeight * +el.dataset.alto / p) : 0;
+      const { grid } = raster(el.dataset.ascii.split('|'), cols, cw, p, maxFilas, +el.dataset.peso);
+      el.innerHTML = '<pre>' + pintar(grid, el.dataset.texto, el.dataset.clase) + '</pre>';
+      if (el.classList.contains('rotulo')) $('#cota-rotulo').textContent = ` ${cols} col × ${grid.length} filas `;
+    });
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !quieto.matches) { e.target.classList.add('escribe'); io.unobserve(e.target); }
+  }), { threshold: 0 });
+
+  /* ---------- campo de caracteres ---------- */
+  let campoA = null, filasA = [], dens = 0.5, juego = '.:-=+*/\\|';
+  const hash = (a, b) => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
+  function campo() {
+    const pre = $('#campo'), p = px('--ascii-campo'), cw = anchoCelda(p), rh = px('--ascii-campo-fila');
+    const raw = tok('--campo-caracteres'); juego = raw.replace(/^["']|["']$/g, '').replace(/\\\\/g, '\\') || juego;
+    dens = parseFloat(tok('--campo-densidad')) || 0.5;
+    const densR = parseFloat(tok('--campo-densidad-rotulo')) || dens;
+    const cols = Math.ceil(L.clientWidth / cw), filas = Math.ceil(L.scrollHeight / rh);
+    const heroF = Math.ceil(($('#hero').offsetTop + $('#hero').offsetHeight) / rh);
+    const lineas = [];
+    for (let r = 0; r < filas; r++) {
+      const d = r < heroF ? densR : dens; let s = '';
+      for (let c = 0; c < cols; c++) s += hash(c, r) < d ? juego[Math.floor(hash(c + 977, r + 31) * juego.length)] : ' ';
+      lineas.push(s);
+    }
+    filasA = lineas.slice(0, heroF).map(l => l.split(''));
+    pre.textContent = '';
+    campoA = document.createTextNode(lineas.slice(0, heroF).join('\n') + '\n');
+    pre.append(campoA, document.createTextNode(lineas.slice(heroF).join('\n')));
+  }
+  let heroVisible = true;
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe($('#hero'));
+  const intervalo = ms('--campo-vivo-intervalo'), cambios = parseInt(tok('--campo-vivo-cambios')) || 0;
+  if (intervalo > 0 && cambios > 0 && !quieto.matches) setInterval(() => {
+    if (!heroVisible || document.hidden || !campoA || !filasA.length) return;
+    for (let i = 0; i < cambios; i++) {
+      const f = filasA[Math.floor(Math.random() * filasA.length)], c = Math.floor(Math.random() * f.length);
+      f[c] = Math.random() < dens ? juego[Math.floor(Math.random() * juego.length)] : ' ';
+    }
+    campoA.data = filasA.map(f => f.join('')).join('\n') + '\n';
+  }, intervalo);
+
+  /* ---------- marcos con esquinas redondas y tornillos ----------
+     Las líneas se hacen con rellenos que se recortan, no contando celdas:
+     así no importa el ancho real de los caracteres de caja. */
+  const LV = '│\n'.repeat(400), LH = '─'.repeat(400);
+  function marcos() {
+    $$('[data-marco]').forEach(el => {
+      if (el.querySelector(':scope > .marco-dib')) return;
+      const et = el.dataset.etiqueta ? '<i> ' + esc(el.dataset.etiqueta) + ' </i>' : '';
+      const d = document.createElement('div'); d.className = 'marco-dib'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<div class="mf mf-a"><span>╭─(<b>+</b>)─</span>' + et + '<span class="relleno">' + LH + '</span><span>(<b>+</b>)─╮</span></div>' +
+        '<div class="mf-l">' + LV + '</div><div class="mf-r">' + LV + '</div>' +
+        '<div class="mf mf-b"><span>╰─(<b>+</b>)</span><span class="relleno">' + LH + '</span><span>(<b>+</b>)─╯</span></div>';
+      el.prepend(d);
+    });
+  }
+
+  /* ---------- tiras de zonas del marco de la hoja ---------- */
+  const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  let zh = 500, zw = 100;
+  function tiras() {
+    const H = L.offsetHeight, W = L.offsetWidth, rh = px('--ascii-regla-fila'), cw = anchoCelda(px('--ascii-regla'));
+    const movil = innerWidth <= 820, n = Math.max(2, Math.round(H / (movil ? 720 : 560))), m = movil ? 4 : 8;
+    zh = H / n; zw = W / m;
+    const filas = Math.floor(H / rh), v = [];
+    for (let r = 0; r < filas; r++) {
+      const z = Math.floor((r + .5) * rh / zh), zp = Math.floor((r - .5) * rh / zh);
+      if (r > 0 && z !== zp) v.push('-+-');
+      else if (r === Math.floor((z + .5) * zh / rh)) v.push(' <b>' + LETRAS[z] + '</b> ');
+      else v.push(' | ');
+    }
+    $('#tira-izq').innerHTML = v.join('\n'); $('#tira-der').innerHTML = v.join('\n');
+    const hz = (arriba) => {
+      let s = '';
+      for (let i = 1; i <= m; i++) {
+        s += '<span class="seg"><span class="relleno">' + LH + '</span><b>' + i + '</b><span class="relleno">' + LH + '</span></span>';
+        if (i < m) s += '<span>' + (i === m / 2 ? (arriba ? '▼' : '▲') : '+') + '</span>';
+      }
+      return s;
+    };
+    $('#tira-arriba').innerHTML = hz(true); $('#tira-abajo').innerHTML = hz(false);
+    // zona de cada pieza
+    const lr = L.getBoundingClientRect();
+    $$('[data-zona-de]').forEach(s => {
+      const t = document.getElementById(s.dataset.zonaDe); if (!t) return;
+      const b = t.getBoundingClientRect();
+      const letra = LETRAS[Math.min(LETRAS.length - 1, Math.floor((b.top - lr.top + 1) / zh))];
+      s.textContent = letra + (Math.floor((b.left - lr.left + 1) / zw) + 1);
+    });
+  }
+
+  /* ---------- plano de conjunto: buses ---------- */
+  const BUSES = [['JAVA', [1, 4, 5]], ['SEGURIDAD', [1, 4]], ['C', [2, 6]], ['REDES', [2, 3]], ['REACT · TS', [7, 9]], ['PLAYWRIGHT', [7, 8, 9]]];
+  function buses() {
+    const pre = $('#buses'), cw = anchoCelda(px('--ascii-arte'));
+    const disp = Math.floor(pre.clientWidth / cw), estrecho = disp < 48, lab = estrecho ? 6 : 11;
+    const paso = estrecho ? 3 : Math.max(4, Math.min(7, Math.floor((disp - lab - 3) / 9)));
+    const col = i => lab + 1 + (i - 1) * paso, ancho = col(9) + 3, CORTO = { 'JAVA': 'JAVA', 'SEGURIDAD': 'SEG.', 'C': 'C', 'REDES': 'RED', 'REACT · TS': 'R+TS', 'PLAYWRIGHT': 'PW' };
+    const out = [];
+    const vert = () => { const a = Array(ancho).fill(' '); for (let i = 1; i <= 9; i++) a[col(i)] = '|'; return a; };
+    BUSES.forEach(([nom, ms_]) => {
+      out.push(vert().join(''));
+      const a = vert(); const ini = col(Math.min(...ms_)), fin = col(Math.max(...ms_));
+      for (let c = lab - 1; c <= fin; c++) a[c] = c >= ini ? '-' : (c === lab - 1 ? ' ' : '·');
+      ms_.forEach(i => (a[col(i)] = '@'));
+      const etq = (estrecho ? CORTO[nom] : nom).padEnd(lab - 1, ' ').slice(0, lab - 1);
+      out.push('<span class="eti">' + esc(etq) + '</span>' + esc(a.slice(lab - 1).join('').replace(/^ /, ' ')).replace(/^/, ''));
+    });
+    out.push(vert().join(''));
+    let g = ' '.repeat(lab - 1);
+    for (let i = 1; i <= 9; i++) {
+      const n = String(i).padStart(2, '0');
+      const target = col(i) - (estrecho ? 0 : 1); while ((g.replace(/<[^>]+>/g, '')).length < target) g += ' ';
+      g += estrecho ? `<span class="globo" data-pos="${n}"><span class="pos">${n}</span></span>` : `<span class="globo" data-pos="${n}">(<span class="pos">${n}</span>)</span>`;
+    }
+    out.push(g);
+    pre.innerHTML = out.join('\n');
+  }
+  // resaltar la misma pieza en el plano, la lista y la ficha
+  let actualPos = null;
+  function resaltar(pos) {
+    if (pos === actualPos) return; actualPos = pos;
+    $$('.resalta').forEach(e => e.classList.remove('resalta'));
+    if (pos) $$(`[data-pos="${pos}"]`).forEach(e => { if (!e.matches('tr')) e.classList.add('resalta'); else e.querySelectorAll('td').forEach(td => td.classList.add('resalta')); });
+  }
+  document.addEventListener('mouseover', e => { const t = e.target.closest('[data-pos]'); resaltar(t ? t.dataset.pos : null); });
+  document.addEventListener('focusin', e => { const t = e.target.closest('[data-pos]'); resaltar(t ? t.dataset.pos : null); });
+
+  /* ---------- esfera en caracteres (pieza 07) ---------- */
+  function esfera() {
+    const rampa = ' .:-=+*#%@', filas = 11, cols = 26, out = [];
+    for (let r = 0; r < filas; r++) {
+      let s = ' ';
+      for (let c = 0; c < cols; c++) {
+        const x = (c - cols / 2 + .5) / (cols / 2), y = (r - filas / 2 + .5) / (filas / 2), d = x * x + y * y;
+        if (d > 1) { s += ' '; continue; }
+        const z = Math.sqrt(1 - d), l = Math.max(0, -x * .5 - y * .55 + z * .67);
+        s += rampa[Math.min(rampa.length - 1, 1 + Math.floor(l * (rampa.length - 1)))];
+      }
+      out.push(s.replace(/ +$/, ''));
+    }
+    $('#esfera').textContent = out.join('\n');
+  }
+
+  /* ---------- sección activa ---------- */
+  const navs = $$('[data-nav]');
+  const obNav = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    navs.forEach(a => { const si = a.dataset.nav === e.target.id; a.classList.toggle('activo', si); a.toggleAttribute('aria-current', si); });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['proyectos', 'trayectoria', 'contacto'].forEach(id => obNav.observe(document.getElementById(id)));
+
+  /* ---------- montar ---------- */
+  function todo() { rellenos(); asciis(); buses(); marcos(); tiras(); campo(); }
+  let t = 0;
+  const pronto = () => { clearTimeout(t); t = setTimeout(todo, 150); };
+  Promise.all([document.fonts.load('900 100px Unbounded'), document.fonts.load('400 13px "JetBrains Mono"'), document.fonts.ready]).finally(() => {
+    esfera(); todo();
+    $$('[data-ascii]').forEach(el => io.observe(el));
+    let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; pronto(); } });
+    
+  });
+})();
+</script>
+</body>
+</html>
