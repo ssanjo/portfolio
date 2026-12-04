@@ -346,6 +346,65 @@
         "Individual"
       ],
       "entity": "Universidad de Valladolid"
+    },
+    {
+      "name": "Arte en texto con confianza",
+      "description": "Conversor de imágenes a arte ASCII que elige cada carácter por su forma.",
+      "highlights": [
+        "Desarrollé un conversor de imágenes a arte ASCII que elige cada carácter por su forma, comparando cada celda con los 95 glifos ASCII.",
+        "Medí 10 estilos con SSIM y ECM sobre reconstrucciones desenfocadas. «Por forma» es el mejor en las 7 imágenes de prueba: SSIM de 0,770 frente a 0,750 de la rampa de grises.",
+        "Porté a React y TypeScript un prototipo mío de una sola página, con el cálculo en un Web Worker."
+      ],
+      "keywords": [
+        "TypeScript",
+        "React",
+        "Web Worker",
+        "Vitest",
+        "Playwright"
+      ],
+      "startDate": "2026",
+      "url": "https://github.com/ssanjo/arte-texto-confianza",
+      "roles": [
+        "Personal, en curso"
+      ]
+    },
+    {
+      "name": "diseno-con-ia",
+      "description": "Plugin de Claude Code para diseñar una web en ocho fases con agentes aislados.",
+      "highlights": [
+        "Diseñé un plugin de Claude Code que lleva el diseño de una web por ocho fases, cada una con un agente aislado que solo ve sus archivos.",
+        "Automaticé con Playwright las capturas de webs de referencia y la medición de sus fuentes, colores y movimiento.",
+        "Lo uso para diseñar este portfolio."
+      ],
+      "keywords": [
+        "Claude Code",
+        "Agentes de IA",
+        "Node.js",
+        "Playwright"
+      ],
+      "startDate": "2026",
+      "url": "https://github.com/ssanjo/diseno-con-ia",
+      "roles": [
+        "Personal"
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "description": "Esta web y el CV en PDF, generados desde un único perfil.json.",
+      "highlights": [
+        "Genero la web y el CV en PDF a partir de un único perfil.json con el esquema JSON Resume."
+      ],
+      "keywords": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "CSS Modules",
+        "Playwright"
+      ],
+      "startDate": "2026",
+      "roles": [
+        "Personal"
+      ]
     }
   ],
   "meta": {

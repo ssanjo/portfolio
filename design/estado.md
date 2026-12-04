@@ -1,11 +1,11 @@
 # Estado del diseño
-Fase actual: Punto de paso · contenido real (antes de la fase 6)
-Siguiente paso: completar el contenido (design/contenido.md y src/data/perfil.json). El usuario aprueba los borradores y da el contenido por bueno (punto de decisión 4); lo que siga faltando queda como «falta» con su longitud. Después, fase 6: acordar 2-4 conceptos de layout.
+Fase actual: 6 · Layouts
+Siguiente paso: acordar con el usuario 2-4 conceptos de layout (de los siete del brief o nuevos) y lanzar un director-arte por concepto en paralelo. El usuario elige uno (punto de decisión 5).
 
 | Fase | Estado | Ronda vigente | Decisión |
 |---|---|---|---|
 | 1 Brief | hecha | — | aprobado el 2026-12-02 |
-| Contenido | casi aprobado | — | 2026-12-04: datos del usuario en perfil.json y CV de una página (cv.html). Pendiente: si arte-texto-confianza, diseno-con-ia y este portfolio salen como proyectos |
+| Contenido | aprobado | — | aprobado el 2026-12-04: todo en perfil.json (9 proyectos: 6 en el CV y 3 solo en la web); CV de una página |
 | 2 Referencias | hecha | — | aprobadas las 5 webs y las 5 imágenes, el 2026-12-02 |
 | 3 Moodboard | hecha | ronda-3 | mezcla de A y C, toda la web en ASCII, color como detalle oculto (2026-12-02) |
 | 4 Dirección | hecha | ronda-3 + ronda-4 | 2026-12-04: no elige una página; se queda con piezas de varias (eleccion.md, «Rondas 3 y 4») |

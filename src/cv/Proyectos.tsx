@@ -1,6 +1,6 @@
 import type { Proyecto } from './tipos'
 import { anios, urlCorta } from './fechas'
-import { VINETAS_POR_PROYECTO } from './recorte'
+import { PROYECTOS_EN_CV, VINETAS_POR_PROYECTO } from './recorte'
 import { Entrada } from './Entrada'
 import { Seccion } from './Seccion'
 import estilos from './Cv.module.css'
@@ -17,16 +17,21 @@ export function Proyectos({ proyectos, masProyectos }: Props) {
         </>
       }
     >
-      {proyectos.map((p, i) => (
+      {proyectos.slice(0, PROYECTOS_EN_CV).map((p, i) => (
         <Entrada
           key={p.name}
           titulo={
             <>
               {p.name}
-              <span className={estilos.detalle}> · {p.keywords.join(', ')} · </span>
-              <a href={p.url} className={estilos.enlace}>
-                {urlCorta(p.url)}
-              </a>
+              <span className={estilos.detalle}> · {p.keywords.join(', ')}</span>
+              {p.url && (
+                <>
+                  <span className={estilos.detalle}> · </span>
+                  <a href={p.url} className={estilos.enlace}>
+                    {urlCorta(p.url)}
+                  </a>
+                </>
+              )}
             </>
           }
           fechas={anios(p.startDate, p.endDate)}

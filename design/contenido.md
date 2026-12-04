@@ -2,7 +2,7 @@
 Fuente de datos: src/data/perfil.json (esquema JSON Resume)
 Reglas de los textos: skill estilo-textos. Privacidad (CLAUDE.md): nada de teléfono ni dirección; el repo es público.
 
-Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil.json (que entonces solo tenía el nombre). Punto de paso «contenido real» el 2026-12-04: datos dados por el usuario y pasados a perfil.json.
+Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil.json (que entonces solo tenía el nombre). Punto de paso «contenido real» el 2026-12-04: datos dados por el usuario y pasados a perfil.json. **Aprobado por el usuario el 2026-12-04 (punto de decisión 4).**
 
 | Sección | Pieza | Cantidad | Longitud | Estado | Notas |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil
 | Contacto | emails (`basics.email`, `basics.emailPersonal`) | 2 | — | lista | UVa como profesional y Gmail como personal; los dos públicos |
 | Contacto | GitHub y LinkedIn (`basics.profiles`) | 2 | — | lista | |
 | Proyectos | nombre, descripción, viñetas, tecnologías, enlace, papel (`projects`) | 6 | RMImon y Computación paralela: 3 viñetas; Movilidad urbana y Drafty: 2; EcoRideSharing y UVash: 1 | lista | enlaces a GitHub; hoy solo ESO es público y el usuario hará públicos los seis. Sin cifras de uso de RMImon ni puestos en los concursos (no hay datos) |
-| Proyectos | arte-texto-confianza, diseno-con-ia y este portfolio | 0-3 | — | pendiente | el usuario los hará públicos; falta decidir si salen como proyectos |
+| Proyectos | Arte en texto con confianza, diseno-con-ia y Portfolio (`projects` 7-9) | 3 | Arte en texto y diseno-con-ia: 3 viñetas; Portfolio: 1 | lista | solo en la web, no en el CV (src/cv/recorte.ts). Portfolio sin enlace hasta que tenga repo; su viñeta se amplía cuando la web esté hecha |
 | Formación | UVa 2023-2027 y SICUE en la FIB-UPC 2026-2027 (`education`) | 2 | 1 línea cada una | lista | |
 | Experiencia | Playcode, Alcampo, clases particulares y frutería familiar (`work`) | 4 | 1-2 líneas | lista | |
 | Voluntariado | Sugus, delegado de actividades (`volunteer`) | 1 | 2 viñetas | lista | |
@@ -24,4 +24,4 @@ Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil
 | Habilidades | 5 grupos (`skills`) | 5 | una línea por grupo | lista | salen de las tecnologías de los proyectos |
 | Idiomas | castellano, inglés B2 y alemán B1 (`languages`) | 3 | — | lista | |
 | Intereses | videojuegos competitivos, juegos de mesa y de rol (`interests`) | 2 | 1 línea | lista | |
-| Enlaces | CV en PDF | 1 | — | falta | sale de `npm run cv` |
+| Enlaces | CV en PDF | 1 | 1 página | lista | se genera con `npm run cv` desde perfil.json; enlaza a basics.url cuando la web esté publicada |
