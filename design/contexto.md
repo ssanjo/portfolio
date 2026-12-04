@@ -22,4 +22,5 @@ Reclutadores y responsables técnicos de empresas que ofrecen prácticas. Dedica
 ## Proyecto técnico (para la fase 7)
 - Stack: React + Vite + TypeScript con CSS Modules, sin librerías de UI (reglas completas en CLAUDE.md).
 - Dónde están los datos del contenido: src/data/perfil.json (esquema JSON Resume).
+- Reglas de los textos: skill estilo-textos.
 - Cómo capturar la web: `npm run shot` → screenshots/desktop.png y screenshots/mobile.png.
