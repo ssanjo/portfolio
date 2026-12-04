@@ -7,7 +7,8 @@ Inventario hecho el 2026-12-04 a partir de design/contexto.md, el brief y perfil
 | Sección | Pieza | Cantidad | Longitud | Estado | Notas |
 |---|---|---|---|---|---|
 | Presentación | nombre | 1 | — | lista | `basics.name` |
-| Presentación | titular (`basics.label`) | 1 | 4-8 palabras | falta | qué prácticas busca |
+| Presentación | titular (`basics.label`) | 1 | 4-8 palabras | falta | qué es y hace (por ejemplo, «Ingeniero informático»), sin hablar de prácticas |
+| Presentación | trabajos que busca (opcional) | 0-1 | 1 línea | falta | solo si el usuario quiere; si no, no aparece |
 | Presentación | resumen (`basics.summary`) | 1 | 2-3 frases | falta | se puede redactar del brief; el enfoque lo decide el usuario |
 | Presentación | ciudad (`basics.location`) | 1 | 1 palabra | falta | solo ciudad |
 | Contacto | email público (`basics.email`) | 1 | — | falta | lo da el usuario; repo público |

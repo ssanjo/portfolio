@@ -13,7 +13,7 @@ No puede parecer:
 - **Aburrido**: CV pasado a web, lista plana de proyectos.
 
 ## Contenido (en este orden de importancia)
-1. **Presentación breve** y forma de contacto: nombre, estudiante de último curso de Ingeniería Informática (UVa), de intercambio SICUE en la FIB-UPC, busca prácticas.
+1. **Presentación breve** y forma de contacto: nombre, estudiante de último curso de Ingeniería Informática (UVa), de intercambio SICUE en la FIB-UPC. Opcional: una línea con los trabajos que busca (cambio del 2026-12-04: no se habla de prácticas en la web).
 2. **Seis proyectos**, por orden de importancia:
    1. **RMImon**: reto CTF de dos niveles con Java RMI para una asociación universitaria; el fallo está en que el servidor se fía de los objetos serializados del cliente. Autenticación reto-respuesta, cliente ofuscado. Java 21, Gradle, Docker.
    2. **Computación paralela**: simulación de apagones en cascada sobre una red de un millón de estaciones, paralelizada con OpenMP, MPI y CUDA. Speedups de 4,1×, 3,7× y 29× frente a la secuencial.
